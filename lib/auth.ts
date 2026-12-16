@@ -14,7 +14,10 @@ export const SITE_COOKIE = "cppem_site";
 const COOKIE: Record<Kind, string> = { admin: "cppem_admin", site: SITE_COOKIE };
 const SETTING: Record<Kind, string> = { admin: "admin_password", site: "site_password" };
 const TTL_SECONDS: Record<Kind, number> = { admin: 7 * 86400, site: 24 * 3600 };
-const MAX_FAILS = 5;
+// Senhas erradas permitidas por endereço de internet em WINDOW_MIN minutos. A senha do SITE é de todos e a equipe
+// entra pela mesma internet (o escritório), então o limite dela é alto: erros de gente diferente se somam.
+// O painel tem uma pessoa só e protege mais coisa, por isso o limite é baixo.
+const MAX_FAILS: Record<Kind, number> = { site: 30, admin: 5 };
 const WINDOW_MIN = 15;
 
 export const MIN_PASSWORD = 8;
@@ -42,11 +45,16 @@ async function clientIp() {
 /** Confere a senha e, se certa, abre a sessão (cookie). Devolve null se deu certo, ou a mensagem de erro. */
 export async function login(kind: Kind, password: string): Promise<string | null> {
   const ip = await clientIp();
-  const fails = await query<{ n: string }>(
-    `select count(*) n from login_attempts where kind = $1 and ip = $2 and created_at > now() - interval '${WINDOW_MIN} minutes'`,
+  const [fails] = await query<{ n: string; espera: string | null }>(
+    `select count(*) n, ceil(extract(epoch from (min(created_at) + interval '${WINDOW_MIN} minutes' - now())) / 60) espera
+       from login_attempts where kind = $1 and ip = $2 and created_at > now() - interval '${WINDOW_MIN} minutes'`,
     [kind, ip],
   );
-  if (Number(fails[0].n) >= MAX_FAILS) return `Muitas tentativas. Espere ${WINDOW_MIN} minutos e tente de novo.`;
+  if (Number(fails.n) >= MAX_FAILS[kind]) {
+    // a trava termina quando a tentativa mais antiga sai da janela, não só depois de 15 minutos cheios
+    const min = Math.min(Math.max(Number(fails.espera) || 1, 1), WINDOW_MIN);
+    return `Muitas tentativas erradas. Tente de novo em ${min} minuto${min > 1 ? "s" : ""}.`;
+  }
 
   const stored = await getSetting<{ hash: string }>(SETTING[kind]);
   if (!stored || !password || !verifyHash(password, stored.hash)) {
@@ -56,7 +64,8 @@ export async function login(kind: Kind, password: string): Promise<string | null
 
   const token = crypto.randomBytes(32).toString("base64url");
   await query("delete from sessions where expires_at < now()");
-  await query("delete from login_attempts where created_at < now() - interval '1 day'");
+  // entrou: as senhas erradas anteriores daquele endereço deixam de contar (e as muito antigas são limpas)
+  await query("delete from login_attempts where (kind = $1 and ip = $2) or created_at < now() - interval '1 day'", [kind, ip]);
   await query("insert into sessions (token_hash, kind, expires_at) values ($1, $2, now() + ($3 || ' seconds')::interval)", [sha(token), kind, String(TTL_SECONDS[kind])]);
   (await cookies()).set(COOKIE[kind], token, {
     httpOnly: true,
