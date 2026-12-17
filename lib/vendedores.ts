@@ -6,28 +6,32 @@ import type { Brand } from "@/lib/catalog";
 /*
  * Vendedores do card "Quem está vendendo agora?" da página de Links.
  *
- * A etiqueta vai no link copiado como `?src=v-<nome>`. A Guru guarda esse valor
+ * A etiqueta vai no link copiado como `?src=v-<código>`. A Guru guarda esse valor
  * na venda (trackings.source), e o Jarvis usa a etiqueta para lançar a venda no
  * Conta Azul já com o vendedor certo. Por isso a lista vem do Jarvis, que é
  * onde etiqueta → vendedor do CA está cadastrado
  * (GET https://jarvis.cppem.com.br/api/vendedores/etiquetas).
  *
  * Se o Jarvis estiver fora do ar, vale a lista abaixo, que espelha o cadastro
- * de 04/12/2026: o vendedor nunca fica sem conseguir copiar o próprio link.
+ * de 17/12/2026: o vendedor nunca fica sem conseguir copiar o próprio link.
+ *
+ * Desde 17/12/2026 a etiqueta é um código (`v-j47q`), não o nome: com
+ * `?src=v-victor` no checkout os clientes estranhavam e desconfiavam. As
+ * etiquetas antigas continuam valendo no Jarvis para os links já enviados.
  */
 export type Vendedor = { etiqueta: string; nome: string; brand: Brand };
 
 const JARVIS_URL = "https://jarvis.cppem.com.br/api/vendedores/etiquetas";
 
 const RESERVA: Vendedor[] = [
-  { etiqueta: "v-erika", nome: "Erika Magalhães", brand: "CPPEM" },
-  { etiqueta: "v-julya", nome: "Julya Cabral", brand: "CPPEM" },
-  { etiqueta: "v-talyta", nome: "Talyta Rebeca", brand: "CPPEM" },
-  { etiqueta: "v-giovana", nome: "Giovana Mirela", brand: "Colégio" },
-  { etiqueta: "v-lilliane", nome: "Lilliane Limeira", brand: "Unicive" },
-  { etiqueta: "v-luana", nome: "Luana Vitória", brand: "Unicive" },
-  { etiqueta: "v-pablo", nome: "Pablo Choi", brand: "Unicive" },
-  { etiqueta: "v-victor", nome: "Victor Willyans", brand: "Unicive" },
+  { etiqueta: "v-7rpv", nome: "Erika Magalhães", brand: "CPPEM" },
+  { etiqueta: "v-m2we", nome: "Julya Cabral", brand: "CPPEM" },
+  { etiqueta: "v-sy3t", nome: "Talyta Rebeca", brand: "CPPEM" },
+  { etiqueta: "v-z4zk", nome: "Giovana Mirela", brand: "Colégio" },
+  { etiqueta: "v-4t27", nome: "Lilliane Limeira", brand: "Unicive" },
+  { etiqueta: "v-fw5k", nome: "Luana Vitória", brand: "Unicive" },
+  { etiqueta: "v-246w", nome: "Pablo Choi", brand: "Unicive" },
+  { etiqueta: "v-j47q", nome: "Victor Willyans", brand: "Unicive" },
 ];
 
 /** O Jarvis escreve a marca como na Guru ("Cppem"); aqui a tela usa "CPPEM". */
@@ -52,7 +56,9 @@ async function buscar(): Promise<Vendedor[]> {
   return lista;
 }
 
-const buscarComCache = unstable_cache(buscar, ["vendedores-jarvis"], { revalidate: 300 });
+/** Tag do cache da lista: o botão "Atualizar agora" (app/links/actions.ts) expira junto com o catálogo. */
+export const VENDEDORES_TAG = "vendedores-jarvis";
+const buscarComCache = unstable_cache(buscar, ["vendedores-jarvis"], { revalidate: 300, tags: [VENDEDORES_TAG] });
 
 export async function getVendedores(): Promise<Vendedor[]> {
   try {
