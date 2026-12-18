@@ -36,7 +36,7 @@ export function FieldInput({ field, value }: { field: Field; value?: unknown }) 
     case "bool":
       return (
         <label className="flex min-h-10 items-center gap-2.5 text-sm font-semibold text-ink">
-          <input type="checkbox" name={field.name} defaultChecked={value === undefined ? true : Boolean(value)} className="h-5 w-5 accent-[var(--gold)]" />
+          <input type="checkbox" name={field.name} defaultChecked={value === undefined ? true : Boolean(value)} className="h-5 w-5 accent-[var(--accent)]" />
           {field.label}
         </label>
       );
@@ -47,7 +47,7 @@ export function FieldInput({ field, value }: { field: Field; value?: unknown }) 
           <div className="flex flex-wrap gap-x-4 gap-y-1">
             {field.options?.map((o) => (
               <label key={o} className="flex min-h-10 items-center gap-2 text-sm text-ink">
-                <input type="checkbox" name={field.name} value={o} defaultChecked={((value as string[]) ?? []).includes(o)} className="h-5 w-5 accent-[var(--gold)]" />
+                <input type="checkbox" name={field.name} value={o} defaultChecked={((value as string[]) ?? []).includes(o)} className="h-5 w-5 accent-[var(--accent)]" />
                 {o}
               </label>
             ))}
@@ -75,7 +75,7 @@ export function FieldInput({ field, value }: { field: Field; value?: unknown }) 
     <label className={`block ${wide ? "sm:col-span-2" : ""}`}>
       <span className="mb-1.5 block text-sm font-semibold text-ink">
         {field.label}
-        {field.required && <span className="text-gold-light"> *</span>}
+        {field.required && <span className="text-accent-light"> *</span>}
       </span>
       {control}
       {field.hint && <span className="mt-1 block text-xs text-muted">{field.hint}</span>}
@@ -104,7 +104,7 @@ export function RowForm({ entity, row, parentId, back }: { entity: Entity; row?:
       <input type="hidden" name="__back" value={back} />
       <Fields fields={entity.fields} row={row} />
       <div className="flex flex-wrap items-center gap-2">
-        <button type="submit" className="gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
+        <button type="submit" className="accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
           <span className="text-xs">{row ? "Salvar alterações" : `Adicionar ${entity.singular}`}</span>
         </button>
         {row && (
@@ -130,8 +130,8 @@ export function ItemCard({ entity, row, parentId, back, children }: { entity: En
           <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-ink">{entity.summary(row)}</span>
           {entity.sub && <span className="block truncate text-xs text-soft">{entity.sub(row)}</span>}
         </span>
-        <span className="ui-label flex-none text-xs text-gold-light group-open:hidden">Editar</span>
-        <span className="ui-label hidden flex-none text-xs text-gold-light group-open:inline">Fechar</span>
+        <span className="ui-label flex-none text-xs text-accent-light group-open:hidden">Editar</span>
+        <span className="ui-label hidden flex-none text-xs text-accent-light group-open:inline">Fechar</span>
       </summary>
       <div className="space-y-6 border-t border-line p-4 sm:p-5">
         <RowForm entity={entity} row={row} parentId={parentId} back={back} />
@@ -144,8 +144,8 @@ export function ItemCard({ entity, row, parentId, back, children }: { entity: En
 /** Bloco "Adicionar", recolhido por padrão. */
 export function NewCard({ entity, parentId, back }: { entity: Entity; parentId?: string; back: string }) {
   return (
-    <details className="group rounded-xl border border-line-active bg-gold/5">
-      <summary className="ui-label flex min-h-12 cursor-pointer list-none items-center px-4 text-sm text-gold-pale sm:px-5 [&::-webkit-details-marker]:hidden">
+    <details className="group rounded-xl border border-line-active bg-accent/5">
+      <summary className="ui-label flex min-h-12 cursor-pointer list-none items-center px-4 text-sm text-accent-pale sm:px-5 [&::-webkit-details-marker]:hidden">
         + Adicionar {entity.singular}
       </summary>
       <div className="border-t border-line p-4 sm:p-5">

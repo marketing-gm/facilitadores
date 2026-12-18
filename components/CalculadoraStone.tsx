@@ -212,7 +212,7 @@ export default function CalculadoraStone() {
                 value={priceInput}
                 onChange={handlePriceChange}
                 placeholder="0,00"
-                className="w-full pl-10 pr-4 py-2.5 border border-gold/60 bg-gold/10 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-gold-light focus:border-transparent transition"
+                className="w-full pl-10 pr-4 py-2.5 border border-accent/60 bg-accent/10 rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-accent-light focus:border-transparent transition"
               />
             </div>
             <p className="text-xs text-ink-muted mt-1">
@@ -235,7 +235,7 @@ export default function CalculadoraStone() {
                 className={`w-full pl-4 pr-10 py-2.5 border rounded-lg text-base sm:text-sm font-medium focus:outline-none focus:ring-2 focus:border-transparent transition ${
                   rateWarning
                     ? "border-red-500/40 bg-red-500/10 focus:ring-red-400"
-                    : "border-gold/60 bg-gold/10 focus:ring-gold-light"
+                    : "border-accent/60 bg-accent/10 focus:ring-accent-light"
                 }`}
               />
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-ink-muted text-sm font-medium">
@@ -247,7 +247,7 @@ export default function CalculadoraStone() {
             <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
               {isManualRate ? (
                 <>
-                  <span className="rounded bg-gold/15 px-1.5 py-0.5 font-semibold text-gold-pale">
+                  <span className="rounded bg-accent/15 px-1.5 py-0.5 font-semibold text-accent-pale">
                     Editado manualmente
                   </span>
                   <span className="text-ink-muted">
@@ -256,14 +256,14 @@ export default function CalculadoraStone() {
                   <button
                     type="button"
                     onClick={resetToAutoRate}
-                    className="py-1.5 font-semibold text-gold-light underline underline-offset-2 hover:text-gold-pale"
+                    className="py-1.5 font-semibold text-accent-light underline underline-offset-2 hover:text-accent-pale"
                   >
                     Voltar ao automático
                   </button>
                 </>
               ) : (
                 <span className="text-ink-muted">
-                  <span className="font-semibold text-gold-light">Automático</span> pela faixa do valor (
+                  <span className="font-semibold text-accent-light">Automático</span> pela faixa do valor (
                   {autoTier.label}): {fmtRate(autoTier.rate)}% — você pode editar o campo
                 </span>
               )}
@@ -296,7 +296,7 @@ export default function CalculadoraStone() {
               </div>
             )}
             {rateHigh && (
-              <p className="text-xs text-gold-light mt-1 flex items-center gap-1">
+              <p className="text-xs text-accent-light mt-1 flex items-center gap-1">
                 <svg
                   className="w-3.5 h-3.5"
                   fill="currentColor"
@@ -329,16 +329,16 @@ export default function CalculadoraStone() {
               <div
                 key={tier.label}
                 className={`rounded-xl border p-3 transition-colors ${
-                  current ? "border-gold/60 bg-gold/10" : "border-line bg-surface-2"
+                  current ? "border-accent/60 bg-accent/10" : "border-line bg-surface-2"
                 }`}
               >
-                <p className={`text-xs font-medium ${current ? "text-gold-light" : "text-ink-soft"}`}>
+                <p className={`text-xs font-medium ${current ? "text-accent-light" : "text-ink-soft"}`}>
                   Produto {tier.label}
                 </p>
-                <p className={`text-lg font-bold ${current ? "text-gold-pale" : "text-ink"}`}>
+                <p className={`text-lg font-bold ${current ? "text-accent-pale" : "text-ink"}`}>
                   {fmtRate(tier.rate)}% <span className="text-xs font-medium text-ink-muted">ao mês</span>
                 </p>
-                {current && <p className="text-[11px] text-gold-light mt-0.5">faixa do valor atual</p>}
+                {current && <p className="text-[11px] text-accent-light mt-0.5">faixa do valor atual</p>}
               </div>
             );
           })}
@@ -346,7 +346,7 @@ export default function CalculadoraStone() {
 
         <ul className="mt-4 space-y-2 text-sm text-ink-soft">
           <li className="flex gap-2">
-            <span className="text-gold-light">•</span>
+            <span className="text-accent-light">•</span>
             <span>
               <strong className="text-ink">Você pode editar:</strong> se houver uma negociação especial, digite outro
               juros no campo. O valor que você digitar passa a valer por cima do automático, mesmo que o valor do
@@ -354,14 +354,14 @@ export default function CalculadoraStone() {
             </span>
           </li>
           <li className="flex gap-2">
-            <span className="text-gold-light">•</span>
+            <span className="text-accent-light">•</span>
             <span>
               <strong className="text-ink">Juros simples:</strong> total do cliente = valor × (1 + juros mensal × número
               de parcelas). No 1x (à vista) não há juros.
             </span>
           </li>
           <li className="flex gap-2">
-            <span className="text-gold-light">•</span>
+            <span className="text-accent-light">•</span>
             <span>
               <strong className="text-ink">Na tabela</strong> você vê, em cada parcelamento, o juros repassado ao
               cliente e quanto você recebe líquido, já descontadas as taxas da Stone.
@@ -639,27 +639,27 @@ function InfoCard({
     <div
       className={`rounded-xl p-3 border ${
         highlight
-          ? "bg-gold/10 border-gold/40"
+          ? "bg-accent/10 border-accent/40"
           : "bg-surface-2 border-line"
       }`}
     >
       <p
         className={`text-xs font-medium mb-1 ${
-          highlight ? "text-gold-light" : "text-ink-soft"
+          highlight ? "text-accent-light" : "text-ink-soft"
         }`}
       >
         {label}
       </p>
       <p
         className={`text-lg font-bold ${
-          highlight ? "text-gold-light" : "text-ink"
+          highlight ? "text-accent-light" : "text-ink"
         }`}
       >
         {value}
       </p>
       <p
         className={`text-xs mt-0.5 ${
-          highlight ? "text-gold-light" : "text-ink-muted"
+          highlight ? "text-accent-light" : "text-ink-muted"
         }`}
       >
         {sub}

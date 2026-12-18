@@ -4,7 +4,7 @@ import CalculadoraTon from "@/components/CalculadoraTon";
 
 // Aba TON (/calculadora-ton, grupo Comercial). A lógica fica em components/CalculadoraTon.tsx.
 export const metadata: Metadata = {
-  title: "Calculadora Maquineta TON | Facilitadores CPPEM",
+  title: "Calculadora Maquineta TON | Facilitadores Grupo Mota",
   description:
     "Simule taxas da maquineta TON por plano (Super, Turbo, Max) e forma de pagamento — Pix, débito e crédito parcelado.",
 };

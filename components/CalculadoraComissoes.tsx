@@ -25,7 +25,7 @@ import {
 import { copyText } from "@/components/explorer-kit";
 
 const inputClass =
-  "w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-base font-medium text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gold-light sm:text-sm";
+  "w-full rounded-lg border border-line bg-surface-2 px-3 py-2.5 text-base font-medium text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-light sm:text-sm";
 
 function Campo({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -67,7 +67,7 @@ function Cartao({ titulo, onRemover, children, resultado }: { titulo: string; on
   );
 }
 
-const Destaque = ({ children }: { children: React.ReactNode }) => <strong className="font-display text-xl font-extrabold text-gold-pale">{children}</strong>;
+const Destaque = ({ children }: { children: React.ReactNode }) => <strong className="font-display text-xl font-extrabold text-accent-pale">{children}</strong>;
 
 const estadoInicial = (): Estado => ({
   periodo: "",
@@ -134,7 +134,7 @@ export default function CalculadoraComissoes() {
           <h2 id={`cat-${cat}`} className="font-display text-xl font-bold uppercase tracking-tight text-ink">
             {info.titulo}
           </h2>
-          <p className="ui-label rounded-full border border-line-active bg-gold/10 px-3 py-1 text-[11px] text-gold-pale">
+          <p className="ui-label rounded-full border border-line-active bg-accent/10 px-3 py-1 text-[11px] text-accent-pale">
             Subtotal: {formatarReais(totais.totais[cat])}
           </p>
         </div>
@@ -254,18 +254,18 @@ export default function CalculadoraComissoes() {
         <dl className="grid grid-cols-2 gap-3 lg:grid-cols-5">
           {CATEGORIAS.map((c) => (
             <div key={c.id} className="rounded-xl border border-line bg-surface p-3.5">
-              <dt className="ui-label text-[10px] text-gold-light">{c.id === "suporte" ? "SUPORTE" : c.titulo}</dt>
+              <dt className="ui-label text-[10px] text-accent-light">{c.id === "suporte" ? "SUPORTE" : c.titulo}</dt>
               <dd className="mt-1 break-words font-display text-lg font-bold text-ink">{formatarReais(totais.totais[c.id])}</dd>
             </div>
           ))}
-          <div className="col-span-2 rounded-xl border border-line-active bg-gold/10 p-3.5 lg:col-span-1">
-            <dt className="ui-label text-[10px] text-gold-pale">TOTAL GERAL</dt>
-            <dd className="mt-1 break-words font-display text-lg font-extrabold text-gold-pale">{formatarReais(totais.geral)}</dd>
+          <div className="col-span-2 rounded-xl border border-line-active bg-accent/10 p-3.5 lg:col-span-1">
+            <dt className="ui-label text-[10px] text-accent-pale">TOTAL GERAL</dt>
+            <dd className="mt-1 break-words font-display text-lg font-extrabold text-accent-pale">{formatarReais(totais.geral)}</dd>
           </div>
         </dl>
 
         <div className="mt-6 flex flex-wrap gap-2" role="group" aria-label="Ações">
-          <button type="button" onClick={calcular} className="gold-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4">
+          <button type="button" onClick={calcular} className="accent-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4">
             {atualizado ? <Check className="h-4 w-4" /> : <Calculator className="h-4 w-4" />}
             <span className="text-xs">{atualizado ? "Cálculos atualizados" : "Calcular"}</span>
           </button>

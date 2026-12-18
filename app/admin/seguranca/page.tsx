@@ -4,7 +4,7 @@ import { AdminShell } from "@/components/admin/shell";
 import { inputClass } from "@/components/admin/forms";
 import { MIN_PASSWORD, requireAdmin } from "@/lib/auth";
 
-export const metadata: Metadata = { title: "Senhas | Facilitadores CPPEM" };
+export const metadata: Metadata = { title: "Senhas | Facilitadores Grupo Mota" };
 export const dynamic = "force-dynamic";
 
 function Campo({ name, label, autoComplete }: { name: string; label: string; autoComplete: string }) {
@@ -30,7 +30,7 @@ export default async function SegurancaPage({ searchParams }: { searchParams: Pr
           <p className="text-sm text-soft">É a senha comum que todo usuário digita para entrar no sistema. O acesso dura 24 horas. Ao trocar, todos precisam entrar de novo.</p>
           <Campo name="nova" label="Nova senha do site" autoComplete="new-password" />
           <Campo name="confirma" label="Repita a nova senha" autoComplete="new-password" />
-          <button type="submit" className="gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
+          <button type="submit" className="accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
             <span className="text-xs">Trocar senha do site</span>
           </button>
         </form>
@@ -43,7 +43,7 @@ export default async function SegurancaPage({ searchParams }: { searchParams: Pr
           <Campo name="atual" label="Senha atual" autoComplete="current-password" />
           <Campo name="nova" label="Nova senha" autoComplete="new-password" />
           <Campo name="confirma" label="Repita a nova senha" autoComplete="new-password" />
-          <button type="submit" className="gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
+          <button type="submit" className="accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
             <span className="text-xs">Trocar senha do painel</span>
           </button>
         </form>

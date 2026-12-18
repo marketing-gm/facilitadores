@@ -31,7 +31,7 @@ export function Abas({ abas }: { abas: { slug: string; nome: string; curto: stri
             onClick={() => setAtivo(a.slug)}
             onKeyDown={(e) => tecla(e, i)}
             className={`ui-label min-h-11 rounded-lg px-1 py-2 text-center text-[11px] leading-tight transition-colors sm:text-xs ${
-              ativo === a.slug ? "bg-gold text-canvas" : "text-ink-soft hover:text-ink"
+              ativo === a.slug ? "bg-accent text-canvas" : "text-ink-soft hover:text-ink"
             }`}
           >
             {/* no celular o nome curto: o completo aparece logo abaixo, no título */}

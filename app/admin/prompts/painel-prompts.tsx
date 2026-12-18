@@ -19,9 +19,9 @@ import {
 export type Etiqueta = { id: string; nome: string };
 export type PromptResumo = { id: string; titulo: string; ativo: boolean; position: number; setor: string; etiquetas: string[] };
 
-const botao = "gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5 disabled:opacity-60";
+const botao = "accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5 disabled:opacity-60";
 const botaoFantasma = "ghost-button ui-label inline-flex min-h-11 items-center rounded-md px-4 disabled:opacity-60";
-const campoArquivo = `${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-gold/20 file:px-3 file:py-1.5 file:text-sm file:text-gold-pale`;
+const campoArquivo = `${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-accent/20 file:px-3 file:py-1.5 file:text-sm file:text-accent-pale`;
 const FALHA: Resposta = { erro: "Não foi possível salvar. Confira a internet e tente de novo: o que você digitou continua aqui." };
 
 /** Envia uma ação sem travar a tela e guarda a mensagem de retorno. */
@@ -45,7 +45,7 @@ function useAcao() {
 
 function Aviso({ resposta }: { resposta: Resposta }) {
   if (resposta.erro) return <p role="alert" className="w-full rounded-lg border border-danger/40 bg-surface px-3 py-2 text-sm text-danger">{resposta.erro}</p>;
-  if (resposta.ok) return <p role="status" className="w-full rounded-lg border border-line-active bg-gold/10 px-3 py-2 text-sm text-gold-pale">{resposta.ok}</p>;
+  if (resposta.ok) return <p role="status" className="w-full rounded-lg border border-line-active bg-accent/10 px-3 py-2 text-sm text-accent-pale">{resposta.ok}</p>;
   return null;
 }
 
@@ -82,7 +82,7 @@ function CampoTexto({ valor, definir, linhas, obrigatorio }: { valor: string; de
 function CampoSetor({ valor, definir }: { valor: string; definir: (v: string) => void }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-ink">Setor <span className="text-gold-light">*</span></span>
+      <span className="mb-1.5 block text-sm font-semibold text-ink">Setor <span className="text-accent-light">*</span></span>
       <select name="setor" required value={valor} onChange={(e) => definir(e.target.value)} className={inputClass}>
         <option value="" disabled>Escolha o setor</option>
         {SETORES.map((s) => (
@@ -108,7 +108,7 @@ function Marcas({ etiquetas, marcadas, definir }: { etiquetas: Etiqueta[]; marca
               value={e.id}
               checked={marcadas.includes(e.id)}
               onChange={(ev) => definir(ev.target.checked ? [...marcadas, e.id] : marcadas.filter((x) => x !== e.id))}
-              className="h-5 w-5 accent-[var(--gold)]"
+              className="h-5 w-5 accent-[var(--accent)]"
             />
             {e.nome}
           </label>
@@ -147,10 +147,10 @@ function NovoPrompt({ etiquetas, aoMudar }: { etiquetas: Etiqueta[]; aoMudar: (s
   };
 
   const aba = (ativa: boolean) =>
-    `ui-label min-h-10 flex-1 rounded-md border px-3 text-xs transition ${ativa ? "border-gold-light bg-gold/25 text-gold-pale" : "border-gold/35 text-gold-light hover:bg-gold/15"}`;
+    `ui-label min-h-10 flex-1 rounded-md border px-3 text-xs transition ${ativa ? "border-accent-light bg-accent/25 text-accent-pale" : "border-accent/35 text-accent-light hover:bg-accent/15"}`;
 
   return (
-    <form onSubmit={submeter} className="space-y-4 rounded-xl border border-line-active bg-gold/5 p-4 sm:p-5">
+    <form onSubmit={submeter} className="space-y-4 rounded-xl border border-line-active bg-accent/5 p-4 sm:p-5">
       <div className="flex gap-2" role="group" aria-label="Como enviar">
         <button type="button" aria-pressed={modo === "texto"} onClick={() => setModo("texto")} className={aba(modo === "texto")}>Colar texto</button>
         <button type="button" aria-pressed={modo === "arquivo"} onClick={() => setModo("arquivo")} className={aba(modo === "arquivo")}>Enviar arquivo</button>
@@ -212,18 +212,18 @@ function Editor({ prompt, etiquetas, conteudoInicial, aoMudar }: { prompt: Promp
     <form onSubmit={submeter} className="space-y-4 border-t border-line p-4 sm:p-5">
       <input type="hidden" name="id" value={prompt.id} />
       <label className="block">
-        <span className="mb-1.5 block text-sm font-semibold text-ink">Nome do prompt <span className="text-gold-light">*</span></span>
+        <span className="mb-1.5 block text-sm font-semibold text-ink">Nome do prompt <span className="text-accent-light">*</span></span>
         <input name="titulo" value={dados.titulo} onChange={(e) => mudar({ titulo: e.target.value })} required maxLength={120} className={inputClass} />
       </label>
       <div>
-        <p className="mb-1.5 text-sm font-semibold text-ink">Prompt (Markdown) <span className="text-gold-light">*</span></p>
+        <p className="mb-1.5 text-sm font-semibold text-ink">Prompt (Markdown) <span className="text-accent-light">*</span></p>
         <CampoTexto valor={dados.conteudo} definir={(v) => mudar({ conteudo: v })} linhas={12} obrigatorio />
       </div>
       <CampoSetor valor={dados.setor} definir={(v) => mudar({ setor: v })} />
       <Marcas etiquetas={etiquetas} marcadas={dados.etiquetas} definir={(v) => mudar({ etiquetas: v })} />
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="flex min-h-10 items-center gap-2.5 text-sm font-semibold text-ink">
-          <input type="checkbox" name="ativo" checked={dados.ativo} onChange={(e) => mudar({ ativo: e.target.checked })} className="h-5 w-5 accent-[var(--gold)]" />
+          <input type="checkbox" name="ativo" checked={dados.ativo} onChange={(e) => mudar({ ativo: e.target.checked })} className="h-5 w-5 accent-[var(--accent)]" />
           Aparece no site
         </label>
         <label className="block">
@@ -278,12 +278,12 @@ function ItemPrompt({ prompt, etiquetas, escondido, marcar }: { prompt: PromptRe
         <span className="min-w-0">
           <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-ink">{prompt.titulo}</span>
           <span className="block truncate text-xs text-soft">
-            {sujo && <span className="font-semibold text-gold-light">Não salvo · </span>}
+            {sujo && <span className="font-semibold text-accent-light">Não salvo · </span>}
             {prompt.setor} · {nomes.join(", ") || "Sem etiqueta"}
             {prompt.ativo ? "" : " · oculto"}
           </span>
         </span>
-        <span className="ui-label flex-none text-xs text-gold-light">{aberto ? "Fechar" : "Editar"}</span>
+        <span className="ui-label flex-none text-xs text-accent-light">{aberto ? "Fechar" : "Editar"}</span>
       </button>
       <div hidden={!aberto}>
         {conteudo !== null ? (
@@ -333,7 +333,7 @@ function NovaEtiqueta() {
         e.preventDefault();
         enviar(() => criarEtiqueta(nome), () => setNome(""));
       }}
-      className="flex flex-wrap items-center gap-2 rounded-xl border border-line-active bg-gold/5 p-3"
+      className="flex flex-wrap items-center gap-2 rounded-xl border border-line-active bg-accent/5 p-3"
     >
       <input value={nome} onChange={(e) => setNome(e.target.value)} required maxLength={40} placeholder="Nova etiqueta" aria-label="Nome da nova etiqueta" className={`${inputClass} min-w-0 flex-1 basis-40`} />
       <button type="submit" disabled={enviando} className={botao}><span className="text-xs">{enviando ? "Criando…" : "Criar etiqueta"}</span></button>

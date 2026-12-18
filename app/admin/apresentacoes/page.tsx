@@ -7,7 +7,7 @@ import { query } from "@/lib/db";
 import { excluirApresentacao } from "./actions";
 import FormApresentacao, { type ApresentacaoAdmin } from "./form-apresentacao";
 
-export const metadata: Metadata = { title: "Apresentações | Facilitadores CPPEM" };
+export const metadata: Metadata = { title: "Apresentações | Facilitadores Grupo Mota" };
 export const dynamic = "force-dynamic";
 
 // Painel das Apresentações de produtos: cadastro por link e/ou arquivo HTML.
@@ -33,7 +33,7 @@ export default async function ApresentacoesAdminPage({ searchParams }: { searchP
       <div className="space-y-8">
         <section aria-labelledby="nova">
           <h2 id="nova" className="eyebrow mb-3">Nova apresentação</h2>
-          <div className="rounded-xl border border-line-active bg-gold/5 p-4 sm:p-5">
+          <div className="rounded-xl border border-line-active bg-accent/5 p-4 sm:p-5">
             <FormApresentacao />
           </div>
         </section>
@@ -49,8 +49,8 @@ export default async function ApresentacoesAdminPage({ searchParams }: { searchP
                     <span className="block truncate font-display text-base font-bold uppercase tracking-tight text-ink">{a.nome}</span>
                     <span className="block truncate text-xs text-soft">{resumo(a)}</span>
                   </span>
-                  <span className="ui-label flex-none text-xs text-gold-light group-open:hidden">Editar</span>
-                  <span className="ui-label hidden flex-none text-xs text-gold-light group-open:inline">Fechar</span>
+                  <span className="ui-label flex-none text-xs text-accent-light group-open:hidden">Editar</span>
+                  <span className="ui-label hidden flex-none text-xs text-accent-light group-open:inline">Fechar</span>
                 </summary>
                 <div className="space-y-4 border-t border-line p-4 sm:p-5">
                   <FormApresentacao item={a} />

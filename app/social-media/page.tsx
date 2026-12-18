@@ -5,7 +5,7 @@ import LinksSociais from "./links-sociais";
 
 // Links para social media (/social-media, grupo Marketing): links de divulgação por marca. Dados no banco (/admin/social-media).
 export const metadata: Metadata = {
-  title: "Links para social media | Facilitadores CPPEM",
+  title: "Links para social media | Facilitadores Grupo Mota",
   description: "Links de divulgação de cada marca, prontos para copiar.",
 };
 
@@ -17,8 +17,8 @@ export default async function SocialMediaPage() {
     <main className="mx-auto w-full max-w-4xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
       <PageHeader
         crumb="Links para social media"
-        eyebrow="Marketing · Grupo CPPEM"
-        title={<>Links <span className="text-gold-light">para social media</span></>}
+        eyebrow="Marketing · Grupo Mota"
+        title={<>Links <span className="text-accent-light">para social media</span></>}
       />
       <LinksSociais links={links} />
     </main>

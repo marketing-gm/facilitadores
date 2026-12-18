@@ -65,7 +65,7 @@ export default function MaisPerto() {
           type="button"
           onClick={buscar}
           disabled={estado.fase === "buscando"}
-          className="gold-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4 disabled:opacity-60"
+          className="accent-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4 disabled:opacity-60"
         >
           <LocateFixed className="h-4 w-4" />
           <span className="text-xs">{estado.fase === "buscando" ? "Procurando…" : "Encontrar a Selfit mais perto de mim"}</span>
@@ -85,8 +85,8 @@ export default function MaisPerto() {
       {estado.fase === "pronto" && (
         <ol className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-3">
           {estado.lista.map((u, i) => (
-            <li key={u.url} className={`min-w-0 rounded-xl border p-4 ${i === 0 ? "border-gold-light bg-gold/10" : "border-line bg-surface-2"}`}>
-              <p className="ui-label text-[11px] text-gold">{i === 0 ? "A mais perto" : `${i + 1}ª opção`} · {fmtKm(u.km)}</p>
+            <li key={u.url} className={`min-w-0 rounded-xl border p-4 ${i === 0 ? "border-accent-light bg-accent/10" : "border-line bg-surface-2"}`}>
+              <p className="ui-label text-[11px] text-accent">{i === 0 ? "A mais perto" : `${i + 1}ª opção`} · {fmtKm(u.km)}</p>
               <h3 className="mt-1 font-display text-lg font-bold uppercase leading-tight tracking-tight text-ink">
                 Selfit {u.nome}
                 {u.emBreve && <span className="ml-2 align-middle text-[10px] text-muted">(em breve)</span>}
@@ -98,7 +98,7 @@ export default function MaisPerto() {
                 </span>
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <a href={rotaUrl(u)} target="_blank" rel="noopener" className="gold-button ui-label inline-flex min-h-10 items-center gap-1.5 rounded-md px-3">
+                <a href={rotaUrl(u)} target="_blank" rel="noopener" className="accent-button ui-label inline-flex min-h-10 items-center gap-1.5 rounded-md px-3">
                   <Navigation className="h-4 w-4" />
                   <span className="text-xs">Como chegar</span>
                 </a>

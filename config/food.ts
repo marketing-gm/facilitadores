@@ -1,4 +1,4 @@
-// Food Service: onde comer no CPPEM. Os horários alimentam o selo "Provavelmente ativa".
+// Food Service: onde comer no Grupo Mota. Os horários alimentam o selo "Provavelmente ativa".
 // Dias: 0 = domingo ... 6 = sábado. Horários no fuso de Recife.
 
 export type Janela = { dias: number[]; inicio: string; fim: string };
@@ -21,7 +21,7 @@ export const LOCAIS: Local[] = [
     id: "la-cozzina",
     nome: "La Cozzina",
     tipo: "Restaurante parceiro",
-    descricao: "Ótimo para almoço e marmitas, com entrega no CPPEM.",
+    descricao: "Ótimo para almoço e marmitas, com entrega no Grupo Mota.",
     horarioTexto: "Pedidos das 8h às 11h · segunda a sexta",
     janelas: [{ dias: SEG_SEX, inicio: "08:00", fim: "11:00" }],
     link: { label: "Pedir pelo WhatsApp", url: "https://wa.me/5581998036171" },

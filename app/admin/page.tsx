@@ -5,7 +5,7 @@ import { AdminShell } from "@/components/admin/shell";
 import { requireAdmin } from "@/lib/auth";
 import { SECOES } from "@/lib/admin-schema";
 
-export const metadata: Metadata = { title: "Painel | Facilitadores CPPEM" };
+export const metadata: Metadata = { title: "Painel | Facilitadores Grupo Mota" };
 export const dynamic = "force-dynamic";
 
 // Seções com tela própria (fora de lib/admin-schema.ts)
@@ -24,7 +24,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         {SECOES.map((s) => (
           <Link key={s.slug} href={`/admin/${s.slug}`} className="group">
             <div className="flex h-full items-start gap-3.5 rounded-xl border border-line bg-surface p-4 transition-all group-hover:-translate-y-0.5 group-hover:border-line-active">
-              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-gold/10 text-gold-light">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-accent/10 text-accent-light">
                 <Pencil className="h-5 w-5" />
               </span>
               <span className="min-w-0">
@@ -37,7 +37,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         {PROPRIAS.map((s) => (
           <Link key={s.slug} href={`/admin/${s.slug}`} className="group">
             <div className="flex h-full items-start gap-3.5 rounded-xl border border-line bg-surface p-4 transition-all group-hover:-translate-y-0.5 group-hover:border-line-active">
-              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-gold/10 text-gold-light">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-accent/10 text-accent-light">
                 <Pencil className="h-5 w-5" />
               </span>
               <span className="min-w-0">
@@ -49,7 +49,7 @@ export default async function AdminHome({ searchParams }: { searchParams: Promis
         ))}
         <Link href="/admin/seguranca" className="group">
           <div className="flex h-full items-start gap-3.5 rounded-xl border border-line bg-surface p-4 transition-all group-hover:-translate-y-0.5 group-hover:border-line-active">
-            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-gold/10 text-gold-light">
+            <span className="flex h-10 w-10 flex-none items-center justify-center rounded-lg bg-accent/10 text-accent-light">
               <KeyRound className="h-5 w-5" />
             </span>
             <span className="min-w-0">

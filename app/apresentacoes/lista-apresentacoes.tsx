@@ -31,7 +31,7 @@ export default function ListaApresentacoes({ itens }: { itens: Apresentacao[] })
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar produto…"
           aria-label="Buscar apresentação"
-          className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gold-light sm:text-sm"
+          className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-light sm:text-sm"
         />
       </div>
 
@@ -47,7 +47,7 @@ export default function ListaApresentacoes({ itens }: { itens: Apresentacao[] })
             <div className="mt-3 flex flex-wrap gap-2">
               {a.url && (
                 <>
-                  <a href={a.url} target="_blank" rel="noopener noreferrer" className={`gold-button ${botao}`}>
+                  <a href={a.url} target="_blank" rel="noopener noreferrer" className={`accent-button ${botao}`}>
                     <ExternalLink className="h-4 w-4" />
                     Abrir slides
                   </a>
@@ -55,7 +55,7 @@ export default function ListaApresentacoes({ itens }: { itens: Apresentacao[] })
                 </>
               )}
               {a.arquivo_nome && (
-                <a href={`/apresentacoes/${a.id}/baixar`} download className={`${a.url ? "ghost-button" : "gold-button"} ${botao}`}>
+                <a href={`/apresentacoes/${a.id}/baixar`} download className={`${a.url ? "ghost-button" : "accent-button"} ${botao}`}>
                   <Download className="h-4 w-4" />
                   Baixar arquivo
                   {a.arquivo_tamanho ? <span className="opacity-70">({formatarTamanho(a.arquivo_tamanho)})</span> : null}

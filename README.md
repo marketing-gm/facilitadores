@@ -1,6 +1,6 @@
-# Facilitadores CPPEM
+# Facilitadores Grupo Mota
 
-Sistema interno da equipe CPPEM: links, calculadoras, Wi-Fi, dados da empresa, estudo e benefícios,
+Sistema interno da equipe do Grupo Mota: links, calculadoras, Wi-Fi, dados da empresa, estudo e benefícios,
 num só lugar. Feito em **Next.js 16 (App Router) + React 19 + Tailwind CSS 4**, em TypeScript.
 
 - Repositório: https://github.com/marketing942/facilitadores (branch `main`)
@@ -66,7 +66,7 @@ Transporte, Finanças, Metas, Educação, as calculadoras e a Guru **não** usam
 ```
 app/            uma pasta por aba (a rota é o nome da pasta); page.tsx é a página
   layout.tsx    casca comum: fontes, menu, mira do mouse e tutorial
-  globals.css   cores da marca (tokens), classes comuns (gold-button, ghost-button, eyebrow...) e impressão
+  globals.css   cores da marca (tokens), classes comuns (accent-button, ghost-button, eyebrow...) e impressão
 config/         tipos e constantes das abas, e os DADOS das abas que não usam o banco (Food Service, Academia...)
 lib/db.ts, lib/data.ts, lib/auth.ts, lib/admin-schema.ts   banco, leitura com cache, senhas e formulários do painel
 supabase/       migrações SQL do banco
@@ -102,7 +102,8 @@ Cada arquivo explica no topo o que guarda.
 
 ## Regras que valem para o sistema todo
 
-- **Identidade visual:** preto e dourado. Use as cores do tema (`gold`, `gold-light`, `surface`,
+- **Identidade visual:** Grupo Mota, com tema escuro (padrão) e claro: azul-marinho `#081b40` e branco, fonte Poppins nos títulos, logos em
+  `public/logos/` (use `components/brand-logo.tsx`). Use as cores do tema (`accent`, `accent-light`, `surface`,
   `line`...), definidas em `app/globals.css`. Não use cores novas nos botões das abas.
 - **Celular primeiro:** toda tela nova precisa funcionar em 320, 375, 414 e 768px, sem rolagem para
   o lado, com botões de pelo menos 40px de altura e modais dentro da tela.
@@ -113,7 +114,6 @@ Cada arquivo explica no topo o que guarda.
   PDFs de livros, vídeos e senhas que estão no Notion **não** vêm para cá: o sistema abre sem login.
 - **Selo "Provavelmente ativa"** (Food Service): calculado no navegador, no fuso de Recife
   (`lib/horario.ts`), a partir das janelas de horário em `config/food.ts`.
-- **Mira do mouse** (`components/crosshair.tsx`): só com mouse; em toque nada muda.
 
 ## Links de pagamento Guru
 

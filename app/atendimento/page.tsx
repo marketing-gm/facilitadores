@@ -5,8 +5,8 @@ import AtendimentoExplorer from "./atendimento-explorer";
 
 // Aba Atendimento (/atendimento, grupo Comercial): links de atendimento e suporte por BU. Dados no banco (painel /admin/atendimento).
 export const metadata: Metadata = {
-  title: "Links de atendimento e suporte | Facilitadores CPPEM",
-  description: "Todos os links de atendimento e suporte do Grupo CPPEM, por empresa e por tipo, prontos para copiar.",
+  title: "Links de atendimento e suporte | Facilitadores Grupo Mota",
+  description: "Todos os links de atendimento e suporte do Grupo Mota, por empresa e por tipo, prontos para copiar.",
 };
 
 // Lê do banco (com cache por tag): não pré-renderiza no build.
@@ -25,9 +25,9 @@ export default async function AtendimentoPage() {
       </nav>
 
       <header>
-        <p className="eyebrow">Uso interno · Grupo CPPEM</p>
+        <p className="eyebrow">Uso interno · Grupo Mota</p>
         <h1 className="display-title mt-2">
-          Links de <span className="text-gold-light">Atendimento e Suporte</span>
+          Links de <span className="text-accent-light">Atendimento e Suporte</span>
         </h1>
       </header>
 

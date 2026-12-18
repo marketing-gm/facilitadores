@@ -7,7 +7,7 @@ export function Mensagem({ texto }: { texto: string }) {
         if (i % 2 === 0) return p;
         if (p.startsWith("http"))
           return (
-            <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="text-gold-light underline underline-offset-2">
+            <a key={i} href={p} target="_blank" rel="noopener noreferrer" className="text-accent-light underline underline-offset-2">
               {p}
             </a>
           );

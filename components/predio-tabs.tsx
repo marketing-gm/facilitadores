@@ -20,7 +20,7 @@ export function PredioTabs({ abas }: { abas: { slug: string; nome: string; conte
             aria-controls={`painel-${a.slug}`}
             onClick={() => setAtivo(a.slug)}
             className={`ui-label flex min-h-11 items-center justify-center gap-2 rounded-lg px-2 py-2 text-center text-xs transition-colors ${
-              ativo === a.slug ? "bg-gold text-canvas" : "text-ink-soft hover:text-ink"
+              ativo === a.slug ? "bg-accent text-canvas" : "text-ink-soft hover:text-ink"
             }`}
           >
             <Building2 aria-hidden className="hidden h-4 w-4 flex-none min-[400px]:block" />

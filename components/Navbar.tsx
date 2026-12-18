@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronDown, Ellipsis } from "lucide-react";
 import { GROUPS, groupOf, linkProps } from "@/config/tools";
 import { AiLinks } from "@/components/ai-links";
+import { BrandLogo } from "@/components/brand-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { TourButton } from "@/components/tour";
 
 // No celular (abaixo de 640px) seis botões ficam espremidos: estes grupos vão juntos para o botão "Mais".
@@ -29,7 +31,7 @@ export default function Navbar() {
   const maisAtivo = open === "mais" || (active !== null && NO_MAIS.includes(active.id));
   const botaoBarra = (ativo: boolean) =>
     `flex min-h-[54px] w-full min-w-10 flex-col items-center justify-center gap-0.5 rounded-xl border px-0 transition-colors [&_svg]:h-5 [&_svg]:w-5 ${
-      ativo ? current : "border-transparent text-gold-light"
+      ativo ? current : "border-transparent text-ink"
     }`;
   const rotuloBarra = "max-w-full text-[11px] font-semibold leading-tight tracking-tight min-[390px]:tracking-normal";
 
@@ -49,24 +51,27 @@ export default function Navbar() {
     };
   }, [open, pathname]);
 
-  const idle = "border-gold/35 bg-gold/10 text-gold-light hover:bg-gold/20";
-  const current = "border-gold-light bg-gold/25 text-gold-pale";
+  const idle = "border-accent/35 bg-accent/10 text-ink hover:bg-accent/20";
+  const current = "border-accent-light bg-accent/25 text-accent-pale";
 
   return (
     <div ref={root} className="print:hidden">
       {/* Topo: marca (leva ao início) + um botão por grupo, que abre a lista das páginas dele, + atalhos de IA. */}
       <nav className="sticky top-0 z-50 border-b border-line bg-canvas/95" aria-label="Principal">
-        <div className="mx-auto max-w-6xl px-4">
-          <div className="flex h-12 items-center justify-between gap-4 sm:h-16">
+        <div className="mx-auto max-w-7xl px-4">
+          <div className="flex h-12 items-center justify-between gap-2 sm:h-16 sm:gap-4 lg:gap-2 xl:gap-4">
             <Link
               href="/"
               aria-current={onHome ? "page" : undefined}
-              className="min-w-0 shrink whitespace-nowrap py-3 font-ui text-xs font-bold uppercase tracking-[0.1em] text-gold-light min-[400px]:text-sm min-[400px]:tracking-[0.14em]"
+              aria-label="Grupo Mota: início"
+              className="flex min-h-10 flex-none items-center"
             >
-              <span className="max-[479px]:hidden lg:max-xl:hidden">Facilitadores </span>CPPEM
+              {/* só o símbolo onde falta largura; com o nome nas demais */}
+              <BrandLogo variante="simbolo" className="h-8 w-8 min-[480px]:hidden lg:max-xl:block sm:h-9 sm:w-9" />
+              <BrandLogo variante="compacta" className="hidden h-9 w-auto min-[480px]:block lg:max-xl:hidden sm:h-11" />
             </Link>
 
-            <div data-tour="menu" className="ml-auto hidden items-center gap-1.5 lg:flex xl:gap-2">
+            <div data-tour="menu" className="ml-auto hidden items-center gap-1.5 lg:flex">
 
               {GROUPS.map((group) => {
                 const isOpen = open === group.id;
@@ -79,16 +84,16 @@ export default function Navbar() {
                       aria-expanded={isOpen}
                       aria-haspopup="true"
                       onClick={() => setOpen(isOpen ? null : group.id)}
-                      className={`flex items-center gap-1 rounded-md border px-2.5 py-1.5 transition-colors xl:gap-1.5 xl:px-3 ${
+                      className={`flex items-center gap-1 rounded-md border px-2 py-1.5 transition-colors xl:px-2.5 ${
                         isActive || isOpen ? current : idle
                       }`}
                     >
-                      <span className="font-ui text-sm font-bold uppercase tracking-wider">{group.label}</span>
+                      <span className="font-ui text-[13px] font-bold uppercase xl:tracking-wide">{group.label}</span>
                       <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                     </button>
 
                     {isOpen && (
-                      <ul className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-xl border border-line-active bg-surface shadow-[0_18px_45px_rgba(0,0,0,.55)]">
+                      <ul className="absolute right-0 top-full z-50 mt-2 w-72 overflow-hidden rounded-xl border border-line-active bg-surface shadow-[0_18px_45px_var(--shadow)]">
                         {group.tools.map((tool) => (
                           <li key={tool.href} className="border-t border-line first:border-t-0">
                             <Link
@@ -96,10 +101,10 @@ export default function Navbar() {
                               {...linkProps(tool)}
                               aria-current={toolActive(tool.href) ? "page" : undefined}
                               className={`flex items-center gap-3 px-4 py-3 transition-colors hover:bg-surface-2 ${
-                                toolActive(tool.href) ? "bg-gold/10 text-gold-pale" : "text-ink"
+                                toolActive(tool.href) ? "bg-accent/10 text-accent-pale" : "text-ink"
                               }`}
                             >
-                              <span className="text-gold-light [&_svg]:h-5 [&_svg]:w-5">{tool.icon}</span>
+                              <span className="text-accent-light [&_svg]:h-5 [&_svg]:w-5">{tool.icon}</span>
                               <span className="font-ui text-sm font-bold uppercase tracking-wider">{tool.label}</span>
                               {tool.externo && <ArrowUpRight aria-label="abre em nova aba" className="ml-auto h-4 w-4 text-muted" />}
                             </Link>
@@ -112,7 +117,10 @@ export default function Navbar() {
               })}
             </div>
             <AiLinks className="shrink-0 border-l border-line pl-1.5 lg:pl-2" />
-            <TourButton />
+            <div className="flex flex-none items-center">
+              <ThemeToggle />
+              <TourButton />
+            </div>
           </div>
         </div>
       </nav>
@@ -120,7 +128,7 @@ export default function Navbar() {
       {/* Celular e tablet: barra fixa embaixo com os grupos. Tocar num grupo abre a lista dele acima da barra. */}
       {open && <div className="fixed inset-0 z-40 bg-black/50 lg:hidden" aria-hidden />}
       {open && (
-        <div className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom))] z-50 max-h-[calc(100dvh-150px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border border-line-active bg-surface shadow-[0_18px_45px_rgba(0,0,0,.6)] lg:hidden">
+        <div className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom))] z-50 max-h-[calc(100dvh-150px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-2xl border border-line-active bg-surface shadow-[0_18px_45px_var(--shadow)] lg:hidden">
           {abertos.map((group) => (
             <div key={group.id} className="border-t border-line first:border-t-0">
               {abertos.length > 1 && <p className="ui-label px-4 pb-1 pt-3 text-[11px] text-muted">{group.label}</p>}
@@ -132,10 +140,10 @@ export default function Navbar() {
                       {...linkProps(tool)}
                       aria-current={toolActive(tool.href) ? "page" : undefined}
                       className={`flex min-h-[52px] items-center gap-3 px-4 py-2 ${
-                        toolActive(tool.href) ? "bg-gold/10 text-gold-pale" : "text-ink"
+                        toolActive(tool.href) ? "bg-accent/10 text-accent-pale" : "text-ink"
                       }`}
                     >
-                      <span className="text-gold-light [&_svg]:h-5 [&_svg]:w-5">{tool.icon}</span>
+                      <span className="text-accent-light [&_svg]:h-5 [&_svg]:w-5">{tool.icon}</span>
                       <span className="font-ui text-base font-bold uppercase tracking-wider">{tool.label}</span>
                       {tool.externo && <ArrowUpRight aria-label="abre em nova aba" className="ml-auto h-4 w-4 text-muted" />}
                     </Link>

@@ -11,13 +11,13 @@ import { Mensagem } from "./mensagem";
 // Plano de Indicação (/indicacoes, grupos Comercial e Marketing). Conteúdo em config/indicacoes.ts;
 // só a mensagem pronta é editada pelo painel (/admin/indicacoes).
 export const metadata: Metadata = {
-  title: "Plano de Indicação | Facilitadores CPPEM",
+  title: "Plano de Indicação | Facilitadores Grupo Mota",
   description: "Premiações, regras e mensagem pronta dos programas de indicação.",
 };
 
 export const dynamic = "force-dynamic";
 
-const METAL: Record<Nivel["nome"], string> = { Bronze: "#a46b45", Prata: "#8999aa", Ouro: "#c9a84c" };
+const METAL: Record<Nivel["nome"], string> = { Bronze: "var(--metal-bronze)", Prata: "var(--metal-prata)", Ouro: "var(--metal-ouro)" };
 const painel = "rounded-xl border border-line bg-surface p-4 sm:p-5";
 
 /** **trecho** vira negrito. */
@@ -47,7 +47,7 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
             <MessageCircle aria-hidden className="h-4 w-4" />
             <span className="text-xs">Mensagem pronta</span>
           </a>
-          <a href={p.link} target="_blank" rel="noopener noreferrer" className="gold-button ui-label inline-flex min-h-11 items-center justify-center min-[420px]:flex-1 gap-2 rounded-md px-4 text-xs sm:flex-none">
+          <a href={p.link} target="_blank" rel="noopener noreferrer" className="accent-button ui-label inline-flex min-h-11 items-center justify-center min-[420px]:flex-1 gap-2 rounded-md px-4 text-xs sm:flex-none">
             <span className="text-xs">Acessar programa</span>
             <ArrowUpRight aria-label="abre em nova aba" className="h-4 w-4" />
           </a>
@@ -69,18 +69,18 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
           ))}
         </ul>
         {p.notaNiveis && (
-          <p className="mt-3 rounded-lg bg-gold/10 px-3.5 py-3 text-sm text-ink-soft">
-            <strong className="font-semibold text-gold-pale">{p.notaNiveis.destaque}</strong> {p.notaNiveis.texto}
+          <p className="mt-3 rounded-lg bg-accent/10 px-3.5 py-3 text-sm text-ink-soft">
+            <strong className="font-semibold text-accent-pale">{p.notaNiveis.destaque}</strong> {p.notaNiveis.texto}
           </p>
         )}
       </section>
 
-      <section className="rounded-xl border border-line-active bg-gold/10 p-4 sm:p-5">
+      <section className="rounded-xl border border-line-active bg-accent/10 p-4 sm:p-5">
         <p className="eyebrow">Benefício direto</p>
         <h3 className="mt-1 font-display text-base font-bold uppercase tracking-tight text-ink">Para quem foi indicado</h3>
         {p.indicado.map((i) => (
           <p key={i.destaque} className="mt-2 text-sm text-ink-soft">
-            <strong className="text-lg font-bold text-gold-pale">{i.destaque}</strong> {i.texto}
+            <strong className="text-lg font-bold text-accent-pale">{i.destaque}</strong> {i.texto}
           </p>
         ))}
       </section>
@@ -90,7 +90,7 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
         <ol className="grid gap-4 min-[420px]:grid-cols-2 md:grid-cols-4">
           {p.fluxo.map((f, i) => (
             <li key={f.titulo}>
-              <span className="inline-grid h-8 w-8 place-items-center rounded-md bg-gold/15 text-xs font-bold text-gold-light">{String(i + 1).padStart(2, "0")}</span>
+              <span className="inline-grid h-8 w-8 place-items-center rounded-md bg-accent/15 text-xs font-bold text-accent-light">{String(i + 1).padStart(2, "0")}</span>
               <h4 className="mt-2 text-sm font-semibold text-ink">{f.titulo}</h4>
               <p className="text-sm text-soft">{f.texto}</p>
             </li>
@@ -106,7 +106,7 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
               <strong className="font-semibold text-ink">Produtos elegíveis:</strong> {p.produtos}
             </p>
           )}
-          <ul className="list-disc space-y-2 pl-4 text-sm text-ink-soft marker:text-gold">
+          <ul className="list-disc space-y-2 pl-4 text-sm text-ink-soft marker:text-accent">
             {p.regras.map((r) => (
               <li key={r}>{negrito(r)}</li>
             ))}
@@ -122,14 +122,14 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
           {p.entrega.observacao && <p className="mt-2 text-xs text-muted">{p.entrega.observacao}</p>}
           {p.checklist && (
             <details className="group mt-3">
-              <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-gold-light [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-accent-light [&::-webkit-details-marker]:hidden">
                 {p.checklist.titulo}
                 <ChevronDown aria-hidden className="h-4 w-4 flex-none transition-transform group-open:rotate-180" />
               </summary>
               {p.checklist.blocos.map((b) => (
                 <div key={b.titulo} className="mt-2">
                   <h4 className="text-sm font-semibold text-ink">{b.titulo}</h4>
-                  <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-ink-soft marker:text-gold">
+                  <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-ink-soft marker:text-accent">
                     {b.itens.map((i) => (
                       <li key={i}>{negrito(i)}</li>
                     ))}
@@ -158,8 +158,8 @@ export default async function IndicacoesPage() {
     <main className="mx-auto w-full max-w-4xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
       <PageHeader
         crumb="Plano de Indicação"
-        eyebrow="Comercial e Marketing · Grupo CPPEM"
-        title={<>Central <span className="text-gold-light">de indicações</span></>}
+        eyebrow="Comercial e Marketing · Grupo Mota"
+        title={<>Central <span className="text-accent-light">de indicações</span></>}
       />
       <Abas abas={PROGRAMAS.map((p) => ({ slug: p.slug, nome: p.nome, curto: p.curto, conteudo: <Bloco programa={p} mensagem={mensagens[p.slug]} /> }))} />
       <p className="mt-6 text-center text-xs text-muted">Guia de consulta da equipe · Consulta interna · Programas de indicação</p>

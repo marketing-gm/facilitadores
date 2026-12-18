@@ -15,7 +15,7 @@ type Passo = { alvo?: string; titulo: string; texto: string };
 
 const PASSOS: Passo[] = [
   {
-    titulo: "Bem-vindo aos Facilitadores CPPEM",
+    titulo: "Bem-vindo aos Facilitadores",
     texto: "Em poucos passos você conhece o sistema. Avance no seu ritmo, ou pule quando quiser.",
   },
   {
@@ -32,7 +32,7 @@ const PASSOS: Passo[] = [
   {
     alvo: "home",
     titulo: "Página inicial",
-    texto: "Aqui ficam os cartões de todas as abas, por grupo. Toque em CPPEM, no topo, para voltar sempre para cá.",
+    texto: "Aqui ficam os cartões de todas as abas, por grupo. Toque na logo do Grupo Mota, no topo, para voltar sempre para cá.",
   },
   { alvo: "ajuda", titulo: "Quer ver de novo?", texto: "Este botão repete o tutorial quando você quiser." },
   { titulo: "Tudo pronto!", texto: "Agora é com você. Bom trabalho!" },
@@ -65,7 +65,7 @@ export function TourButton() {
       onClick={() => window.dispatchEvent(new Event(EVENTO))}
       title="Repetir tutorial"
       aria-label="Repetir tutorial guiado"
-      className="flex h-9 w-9 flex-none items-center justify-center rounded-md text-muted transition hover:bg-surface-2 hover:text-gold-light"
+      className="flex h-9 w-9 flex-none items-center justify-center rounded-md text-icon transition hover:bg-surface-2"
     >
       <CircleHelp className="h-[18px] w-[18px]" />
     </button>
@@ -203,25 +203,25 @@ export function Tour() {
       {rect ? (
         <div
           aria-hidden
-          className="pointer-events-none absolute rounded-xl ring-2 ring-gold-light transition-all duration-300 ease-out"
-          style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height, boxShadow: "0 0 0 200vmax rgba(5,5,6,.78)" }}
+          className="pointer-events-none absolute rounded-xl ring-2 ring-accent-light transition-all duration-300 ease-out"
+          style={{ top: rect.top, left: rect.left, width: rect.width, height: rect.height, boxShadow: "0 0 0 200vmax rgba(3,10,26,.82)" }}
         />
       ) : (
-        <div aria-hidden className="absolute inset-0 bg-[rgba(5,5,6,.78)] transition-opacity duration-300" />
+        <div aria-hidden className="absolute inset-0 bg-[rgba(3,10,26,.82)] transition-opacity duration-300" />
       )}
 
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="tour-titulo"
-        className="absolute rounded-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_rgba(0,0,0,.6)] transition-all duration-300 ease-out"
+        className="absolute rounded-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_var(--shadow)] transition-all duration-300 ease-out"
         style={estiloCard}
       >
         <div className="flex items-center justify-between gap-3">
-          <p className="ui-label text-[11px] text-gold">
+          <p className="ui-label text-[11px] text-accent">
             Passo {i + 1} de {passos.length}
           </p>
-          <button type="button" onClick={fechar} className="ui-label -my-2 -mr-2 rounded-md px-2 py-2.5 text-[11px] text-muted hover:text-gold-light">
+          <button type="button" onClick={fechar} className="ui-label -my-2 -mr-2 rounded-md px-2 py-2.5 text-[11px] text-muted hover:text-accent-light">
             <span className="text-[11px]">Pular tutorial</span>
           </button>
         </div>
@@ -233,7 +233,7 @@ export function Tour() {
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-3">
           <div className="flex gap-1" aria-hidden>
             {passos.map((_, k) => (
-              <span key={k} className={`h-1.5 rounded-full transition-all ${k === i ? "w-5 bg-gold-light" : "w-1.5 bg-line-active"}`} />
+              <span key={k} className={`h-1.5 rounded-full transition-all ${k === i ? "w-5 bg-accent-light" : "w-1.5 bg-line-active"}`} />
             ))}
           </div>
           <div className="ml-auto flex gap-2">
@@ -246,7 +246,7 @@ export function Tour() {
               ref={proximo}
               type="button"
               onClick={() => (ultimo ? fechar() : setI(i + 1))}
-              className="gold-button ui-label inline-flex min-h-10 items-center rounded-md px-4"
+              className="accent-button ui-label inline-flex min-h-10 items-center rounded-md px-4"
             >
               <span className="text-xs">{ultimo ? "Concluir" : i === 0 ? "Começar" : "Próximo"}</span>
             </button>

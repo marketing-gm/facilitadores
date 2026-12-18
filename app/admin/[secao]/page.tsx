@@ -14,7 +14,7 @@ type Row = Record<string, any>; // eslint-disable-line @typescript-eslint/no-exp
 export async function generateMetadata({ params }: { params: Promise<{ secao: string }> }): Promise<Metadata> {
   const { secao: slug } = await params;
   const secao = SECOES.find((s) => s.slug === slug);
-  return { title: `${secao?.titulo ?? "Painel"} | Facilitadores CPPEM` };
+  return { title: `${secao?.titulo ?? "Painel"} | Facilitadores Grupo Mota` };
 }
 
 async function loadRows(e: Entity): Promise<Row[]> {
@@ -82,7 +82,7 @@ export default async function SecaoPage({
               <input type="hidden" name="__key" value={c.key} />
               <input type="hidden" name="__back" value={back} />
               <Fields fields={c.fields} row={c.valor ?? {}} />
-              <button type="submit" className="gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
+              <button type="submit" className="accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5">
                 <span className="text-xs">Salvar alterações</span>
               </button>
             </form>

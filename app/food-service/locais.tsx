@@ -22,7 +22,7 @@ export default function Locais() {
           >
             <div className="flex flex-wrap-reverse items-start justify-between gap-x-3 gap-y-2">
               <div className="min-w-0">
-                <p className="ui-label text-[11px] text-gold">{local.tipo}</p>
+                <p className="ui-label text-[11px] text-accent">{local.tipo}</p>
                 <h3 className="mt-1 font-display text-xl font-bold uppercase leading-tight tracking-tight text-ink">{local.nome}</h3>
               </div>
               {status && (
@@ -44,7 +44,7 @@ export default function Locais() {
                 href={local.link.url}
                 target="_blank"
                 rel="noopener"
-                className="gold-button ui-label mt-4 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-md px-4"
+                className="accent-button ui-label mt-4 inline-flex min-h-11 items-center justify-center gap-2 self-start rounded-md px-4"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span className="text-xs">{local.link.label}</span>

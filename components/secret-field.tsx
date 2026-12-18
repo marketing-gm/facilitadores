@@ -11,7 +11,7 @@ export function SecretField({ label, value }: { label: string; value: string }) 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface-2 p-4">
       <div className="min-w-0">
-        <p className="ui-label text-[11px] text-gold-light">{label}</p>
+        <p className="ui-label text-[11px] text-accent-light">{label}</p>
         <p className="mt-1.5 break-all font-mono text-base text-ink">{shown ? value : "••••••••••••"}</p>
       </div>
       <div className="flex gap-2">

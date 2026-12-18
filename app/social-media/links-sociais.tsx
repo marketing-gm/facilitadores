@@ -21,7 +21,7 @@ export default function LinksSociais({ links }: { links: LinkSocial[] }) {
 
   const chip = (ativo: boolean) =>
     `ui-label min-h-10 rounded-md border px-4 py-2 text-xs transition ${
-      ativo ? "border-gold-light bg-gold/25 text-gold-pale" : "border-gold/35 bg-gold/10 text-gold-light hover:bg-gold/20"
+      ativo ? "border-accent-light bg-accent/25 text-accent-pale" : "border-accent/35 bg-accent/10 text-accent-light hover:bg-accent/20"
     }`;
 
   return (
@@ -34,7 +34,7 @@ export default function LinksSociais({ links }: { links: LinkSocial[] }) {
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Buscar link…"
           aria-label="Buscar link"
-          className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-gold-light sm:text-sm"
+          className="h-11 w-full rounded-xl border border-line bg-surface pl-10 pr-3 text-base text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-light sm:text-sm"
         />
       </div>
 
@@ -59,7 +59,7 @@ export default function LinksSociais({ links }: { links: LinkSocial[] }) {
           .filter((m) => visiveis.some((l) => l.marca === m))
           .map((m) => (
             <section key={m} aria-label={m} className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
-              <h2 className="ui-label text-sm text-gold-light">{m}</h2>
+              <h2 className="ui-label text-sm text-accent-light">{m}</h2>
               <ul className="mt-3 divide-y divide-line">
                 {visiveis
                   .filter((l) => l.marca === m)

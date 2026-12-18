@@ -35,9 +35,9 @@ export default async function Page() {
       </nav>
 
       <header>
-        <p className="eyebrow">Uso interno · Grupo CPPEM</p>
+        <p className="eyebrow">Uso interno · Grupo Mota</p>
         <h1 className="display-title mt-2">
-          Links de <span className="text-gold-light">Pagamento</span>
+          Links de <span className="text-accent-light">Pagamento</span>
         </h1>
       </header>
 

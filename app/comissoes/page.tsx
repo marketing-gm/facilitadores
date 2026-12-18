@@ -5,7 +5,7 @@ import CalculadoraComissoes from "@/components/CalculadoraComissoes";
 import { PageHeader } from "@/components/page-header";
 
 export const metadata: Metadata = {
-  title: "Calculadora de comissões | Facilitadores CPPEM",
+  title: "Calculadora de comissões | Facilitadores Grupo Mota",
   description: "Calcule as comissões de CPPEM, Colégio CPPEM, Suporte (alunos recuperados) e Unicive e gere o relatório para pagamento.",
 };
 
@@ -15,8 +15,8 @@ export default function ComissoesPage() {
       <div className="print:hidden">
         <PageHeader
           crumb="Comissões"
-          eyebrow="Comercial · Grupo CPPEM"
-          title={<>Calculadora <span className="text-gold-light">de comissões</span></>}
+          eyebrow="Comercial · Grupo Mota"
+          title={<>Calculadora <span className="text-accent-light">de comissões</span></>}
         />
       </div>
       <CalculadoraComissoes />

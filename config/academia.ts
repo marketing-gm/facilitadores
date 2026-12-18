@@ -5,7 +5,7 @@ export const SELFIT_SITE = "https://www.selfitacademias.com.br/unidades";
 
 export const BENEFICIO = {
   plano: "Plano Plus Corporativo Selfit",
-  quem: "Alunos e colaboradores do CPPEM e, conforme as regras da Selfit, dependentes legais dos colaboradores.",
+  quem: "Alunos e colaboradores do Grupo Mota e, conforme as regras da Selfit, dependentes legais dos colaboradores.",
   mensalidade: "R$ 119,90",
   isencoes: ["Matrícula", "Anuidade", "Multa de cancelamento"],
   inclui: ["Musculação", "Funcional", "Alta intensidade", "Aulas coletivas", "Cardio"],

@@ -7,8 +7,8 @@ import { getEmpresa } from "@/lib/data";
 
 // Aba Dados da empresa (/empresa, grupo Geral): CNPJ, Pix, endereços e telefones. Dados no banco (painel /admin/empresa).
 export const metadata: Metadata = {
-  title: "Dados da empresa | Facilitadores CPPEM",
-  description: "CNPJ, chave Pix e endereços da CPPEM, prontos para copiar.",
+  title: "Dados da empresa | Facilitadores Grupo Mota",
+  description: "CNPJ, chave Pix e endereços do Grupo Mota, prontos para copiar.",
 };
 
 function Item({
@@ -25,7 +25,7 @@ function Item({
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface p-4 sm:p-5">
       <div className="min-w-0">
-        <p className="ui-label text-[11px] text-gold-light">{label}</p>
+        <p className="ui-label text-[11px] text-accent-light">{label}</p>
         <p className="mt-1.5 break-words font-display text-lg font-bold text-ink sm:text-xl">{value}</p>
         {note && <p className="mt-1 text-xs text-muted">{note}</p>}
       </div>
@@ -62,8 +62,8 @@ export default async function EmpresaPage() {
     <main className="mx-auto w-full max-w-4xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
       <PageHeader
         crumb="Dados da empresa"
-        eyebrow="Geral · Grupo CPPEM"
-        title={<>Dados da <span className="text-gold-light">empresa</span></>}
+        eyebrow="Geral · Grupo Mota"
+        title={<>Dados da <span className="text-accent-light">empresa</span></>}
       />
 
       <div className="space-y-3">

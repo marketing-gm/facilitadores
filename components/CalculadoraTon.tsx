@@ -196,11 +196,11 @@ const PLAN_STYLES: Record<string, { active: string; badge: string }> = {
     badge: "bg-surface-3 text-ink",
   },
   blue: {
-    active: "border-gold bg-gold/10 text-gold-pale",
+    active: "border-accent bg-accent/10 text-accent-pale",
     badge: "bg-sky-500/10 text-sky-400",
   },
   green: {
-    active: "border-gold bg-gold/10 text-gold-pale",
+    active: "border-accent bg-accent/10 text-accent-pale",
     badge: "bg-emerald-500/10 text-emerald-400",
   },
 };
@@ -282,7 +282,7 @@ export default function CalculadoraTon() {
                 inputMode="decimal"
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
-                className="w-full pl-10 pr-3 py-3 border-2 border-gold/60 bg-gold/10 rounded-xl text-lg font-bold text-ink focus:outline-none focus:ring-2 focus:ring-gold-light focus:border-transparent"
+                className="w-full pl-10 pr-3 py-3 border-2 border-accent/60 bg-accent/10 rounded-xl text-lg font-bold text-ink focus:outline-none focus:ring-2 focus:ring-accent-light focus:border-transparent"
                 placeholder="0,00"
               />
             </div>
@@ -298,7 +298,7 @@ export default function CalculadoraTon() {
                   onClick={() => setMaxInstallments(n)}
                   className={`flex-1 py-3 rounded-xl text-sm font-bold border-2 transition-all ${
                     maxInstallments === n
-                      ? "border-gold bg-gold/10 text-gold-pale"
+                      ? "border-accent bg-accent/10 text-accent-pale"
                       : "border-line bg-surface text-ink-soft hover:border-line-active"
                   }`}
                 >
@@ -359,7 +359,7 @@ export default function CalculadoraTon() {
         <div className="hidden overflow-x-auto sm:block">
           <table className="w-full text-xs">
             <thead>
-              <tr className="bg-surface-3 text-gold-pale font-ui uppercase tracking-wider">
+              <tr className="bg-surface-3 text-accent-pale font-ui uppercase tracking-wider">
                 <th className="text-left px-3 py-2.5 font-semibold">Forma de pagamento</th>
                 <th className="text-right px-3 py-2.5 font-semibold">Taxa</th>
                 <th className="text-right px-3 py-2.5 font-semibold">Valor da taxa</th>

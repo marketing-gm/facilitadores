@@ -4,7 +4,7 @@ export const LEVA = {
   nome: "Cartão Leva",
   descricao: "O cartão eletrônico dos ônibus de Caruaru.",
   endereco: "Praça Getúlio Vargas (Praça do Rosário), 87, Nossa Sra. das Dores, Caruaru - PE, 55002-150",
-  pertinho: "Fica na mesma praça do CPPEM.",
+  pertinho: "Fica na mesma praça do Grupo Mota.",
   categorias: ["Comum", "Estudante", "Idoso", "Especial", "Vale-transporte", "Servidor"],
   servicos: ["Fazer o cartão", "Renovar o cadastro", "Pedir a 2ª via", "Recarregar"],
   whatsapp: { label: "(81) 3721-6680", url: "https://wa.me/558137216680" },

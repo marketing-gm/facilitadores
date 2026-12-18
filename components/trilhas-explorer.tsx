@@ -27,11 +27,11 @@ function Detalhe({ trilha, onClose, item, aviso, rotuloLink }: { trilha: Trilha;
         aria-modal="true"
         aria-label={`Trilha ${trilha.nome}`}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_rgba(0,0,0,.6)] sm:rounded-2xl sm:p-7"
+        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_var(--shadow)] sm:rounded-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="ui-label text-[11px] text-gold">{trilha.area}</p>
+            <p className="ui-label text-[11px] text-accent">{trilha.area}</p>
             <h2 className="mt-1 font-display text-2xl font-bold uppercase leading-tight tracking-tight text-ink">{trilha.nome}</h2>
             <p className="mt-1 text-sm text-soft">Passo a passo · {trilha.cursos.length} {item}</p>
           </div>
@@ -43,14 +43,14 @@ function Detalhe({ trilha, onClose, item, aviso, rotuloLink }: { trilha: Trilha;
         <ol className="relative mt-6 space-y-3 before:absolute before:bottom-6 before:left-[19px] before:top-6 before:w-px before:bg-line-active">
           {trilha.cursos.map((curso, i) => (
             <li key={`${curso.url}-${i}`} className="relative flex items-center gap-3">
-              <span className="relative z-10 flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-active bg-surface-2 font-display text-sm font-bold text-gold-pale">
+              <span className="relative z-10 flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-active bg-surface-2 font-display text-sm font-bold text-accent-pale">
                 {i + 1}
               </span>
               <a
                 href={curso.url}
                 target="_blank"
                 rel="noopener"
-                className="group flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 transition hover:border-line-active hover:bg-gold/10"
+                className="group flex min-h-12 min-w-0 flex-1 items-center gap-3 rounded-xl border border-line bg-surface-2 px-3.5 py-2.5 transition hover:border-line-active hover:bg-accent/10"
               >
                 {curso.emoji && <span aria-hidden className="text-lg leading-none">{curso.emoji}</span>}
                 <span className="min-w-0 flex-1">
@@ -59,13 +59,13 @@ function Detalhe({ trilha, onClose, item, aviso, rotuloLink }: { trilha: Trilha;
                   {curso.formatos && curso.formatos.length > 0 && (
                     <span className="mt-1.5 flex flex-wrap gap-1">
                       {curso.formatos.map((f) => (
-                        <span key={f} className="ui-label rounded-full border border-line px-2 py-px text-[9px] text-gold-light">{f}</span>
+                        <span key={f} className="ui-label rounded-full border border-line px-2 py-px text-[9px] text-accent-light">{f}</span>
                       ))}
                     </span>
                   )}
                 </span>
                 <span className="sr-only">{rotuloLink}</span>
-                <ExternalLink className="h-4 w-4 flex-none text-gold-light opacity-70 group-hover:opacity-100" />
+                <ExternalLink className="h-4 w-4 flex-none text-accent-light opacity-70 group-hover:opacity-100" />
               </a>
             </li>
           ))}
@@ -89,7 +89,7 @@ export default function TrilhasExplorer({
   trilhas,
   areas,
   item = "cursos",
-  aviso = "Os cursos abrem na plataforma do G4: é preciso estar logado com o acesso da CPPEM.",
+  aviso = "Os cursos abrem na plataforma do G4: é preciso estar logado com o acesso do Grupo Mota.",
   rotuloLink = "Abrir curso",
 }: Props) {
   const [area, setArea] = useState("");
@@ -97,7 +97,7 @@ export default function TrilhasExplorer({
 
   const chip = (ativo: boolean) =>
     `min-h-10 rounded-md border px-4 py-2 transition ${
-      ativo ? "border-gold-light bg-gold/25 text-gold-pale" : "border-gold/35 bg-gold/10 text-gold-light hover:bg-gold/20"
+      ativo ? "border-accent-light bg-accent/25 text-accent-pale" : "border-accent/35 bg-accent/10 text-accent-light hover:bg-accent/20"
     }`;
 
   return (
@@ -129,7 +129,7 @@ export default function TrilhasExplorer({
                     >
                       <span className="flex w-full items-start justify-between gap-3">
                         <span className="min-w-0 font-display text-lg font-bold uppercase leading-snug tracking-tight text-ink">{trilha.nome}</span>
-                        <span className="ui-label flex-none rounded-full border border-line px-2.5 py-0.5 text-[10px] text-gold-light">
+                        <span className="ui-label flex-none rounded-full border border-line px-2.5 py-0.5 text-[10px] text-accent-light">
                           {trilha.cursos.length} {item}
                         </span>
                       </span>
@@ -142,7 +142,7 @@ export default function TrilhasExplorer({
                         ))}
                         {trilha.cursos.length > 3 && <span className="block pl-6 text-muted">+ {trilha.cursos.length - 3} {item}</span>}
                       </span>
-                      <span className="ui-label mt-auto flex items-center gap-1 pt-4 text-xs text-gold-light">
+                      <span className="ui-label mt-auto flex items-center gap-1 pt-4 text-xs text-accent-light">
                         Ver passo a passo <ChevronRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
                       </span>
                     </button>

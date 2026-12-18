@@ -6,8 +6,8 @@ import MaisPerto from "./mais-perto";
 
 // Aba Academia (/academia, grupo Serviços): Plano Selfit e unidades de Caruaru. Dados em config/academia.ts.
 export const metadata: Metadata = {
-  title: "Academia: Selfit | Facilitadores CPPEM",
-  description: "Plano Plus Corporativo Selfit para alunos e colaboradores do CPPEM, com a unidade mais perto de você.",
+  title: "Academia: Selfit | Facilitadores Grupo Mota",
+  description: "Plano Plus Corporativo Selfit para alunos e colaboradores do Grupo Mota, com a unidade mais perto de você.",
 };
 
 const ICONES = [
@@ -21,26 +21,26 @@ const ICONES = [
 export default function AcademiaPage() {
   return (
     <main className="mx-auto w-full max-w-[1240px] px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Academia" eyebrow="Serviços · Grupo CPPEM" title={<>Academia <span className="text-gold-light">Selfit</span></>} />
+      <PageHeader crumb="Academia" eyebrow="Serviços · Grupo Mota" title={<>Academia <span className="text-accent-light">Selfit</span></>} />
 
       <section className="mb-6 overflow-hidden rounded-2xl border border-line">
-        <div className="relative flex h-40 items-center justify-center overflow-hidden bg-[radial-gradient(120%_90%_at_50%_0%,#4a1712_0%,#22100c_45%,#0b0908_100%)] sm:h-56 md:h-64">
+        <div className="relative flex h-40 items-center justify-center overflow-hidden tema-escuro bg-[radial-gradient(120%_90%_at_50%_0%,#1c4a9c_0%,#0f2b63_45%,#061430_100%)] sm:h-56 md:h-64">
           {ICONES.map(({ Icone, cls }, i) => (
-            <Icone key={i} aria-hidden strokeWidth={1.3} className={`absolute text-gold/25 ${cls}`} />
+            <Icone key={i} aria-hidden strokeWidth={1.3} className={`absolute text-accent/25 ${cls}`} />
           ))}
-          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_55%,rgba(240,220,176,.16),transparent_70%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(60%_60%_at_50%_55%,rgba(157,187,255,.18),transparent_70%)]" />
           <div className="relative px-4 text-center">
-            <p className="ui-label text-xs text-gold-light">Parceria CPPEM + Selfit</p>
-            <p className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-gold-pale sm:text-5xl">Treine com desconto</p>
+            <p className="ui-label text-xs text-accent-light">Parceria Grupo Mota + Selfit</p>
+            <p className="mt-1 font-display text-3xl font-extrabold uppercase tracking-tight text-accent-pale sm:text-5xl">Treine com desconto</p>
             <p className="mt-2 text-sm text-soft sm:text-base">{BENEFICIO.abrangencia}</p>
           </div>
         </div>
       </section>
 
       <section className="mb-6 grid grid-cols-[minmax(0,1fr)] gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
-        <div className="rounded-xl border border-line-active bg-gold/5 p-4 sm:p-6">
-          <p className="ui-label text-[11px] text-gold">{BENEFICIO.plano}</p>
-          <p className="mt-2 font-display text-4xl font-extrabold text-gold-pale">
+        <div className="rounded-xl border border-line-active bg-accent/5 p-4 sm:p-6">
+          <p className="ui-label text-[11px] text-accent">{BENEFICIO.plano}</p>
+          <p className="mt-2 font-display text-4xl font-extrabold text-accent-pale">
             {BENEFICIO.mensalidade}
             <span className="ml-1 text-base font-semibold text-soft">/mês</span>
           </p>
@@ -60,7 +60,7 @@ export default function AcademiaPage() {
           </p>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {BENEFICIO.inclui.map((item) => (
-              <li key={item} className="ui-label rounded-full border border-line px-2.5 py-1 text-[10px] text-gold-light">
+              <li key={item} className="ui-label rounded-full border border-line px-2.5 py-1 text-[10px] text-accent-light">
                 {item}
               </li>
             ))}
@@ -81,11 +81,11 @@ export default function AcademiaPage() {
               )}
             </div>
             <p className="mt-1.5 flex gap-1.5 text-sm text-soft">
-              <MapPin className="mt-0.5 h-4 w-4 flex-none text-gold-light" />
+              <MapPin className="mt-0.5 h-4 w-4 flex-none text-accent-light" />
               <span>{u.endereco}</span>
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <a href={rotaUrl(u)} target="_blank" rel="noopener" className="gold-button ui-label inline-flex min-h-10 items-center gap-1.5 rounded-md px-3">
+              <a href={rotaUrl(u)} target="_blank" rel="noopener" className="accent-button ui-label inline-flex min-h-10 items-center gap-1.5 rounded-md px-3">
                 <Navigation className="h-4 w-4" />
                 <span className="text-xs">Como chegar</span>
               </a>

@@ -153,7 +153,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
       </h2>
 
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
-        <div className="ui-label hidden grid-cols-[minmax(0,1fr)_110px_100px_120px_150px] gap-4 border-b border-line bg-surface-2 px-4 py-3 text-[11px] text-gold-light md:grid">
+        <div className="ui-label hidden grid-cols-[minmax(0,1fr)_110px_100px_120px_150px] gap-4 border-b border-line bg-surface-2 px-4 py-3 text-[11px] text-accent-light md:grid">
           <div>Canal</div>
           <div>BU</div>
           <div>Tipo</div>
@@ -170,7 +170,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
         {visible.map((item, index) => (
           <Fragment key={item.id}>
           {item.bu !== visible[index - 1]?.bu && (
-            <div className="ui-label flex items-center justify-between border-t border-line bg-surface-2 px-3 py-2 text-[11px] text-gold-light first:border-t-0 md:px-4">
+            <div className="ui-label flex items-center justify-between border-t border-line bg-surface-2 px-3 py-2 text-[11px] text-accent-light first:border-t-0 md:px-4">
               <span>{BU_NAMES[item.bu]}</span>
               <span className="text-muted">{visible.filter((other) => other.bu === item.bu).length}</span>
             </div>
@@ -178,7 +178,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
           <div
             onClick={() => copy(item)}
             className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 border-t border-line px-3 py-2.5 transition md:grid-cols-[minmax(0,1fr)_110px_100px_120px_150px] md:gap-x-4 md:gap-y-2 md:px-4 md:py-3 ${
-              index === selected && terms.length > 0 ? "bg-gold/10" : "hover:bg-surface-2"
+              index === selected && terms.length > 0 ? "bg-accent/10" : "hover:bg-surface-2"
             }`}
           >
             <div className="col-start-1 row-start-1 flex min-w-0 items-center gap-3 md:col-auto md:row-auto">
@@ -201,7 +201,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
 
             <div className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-2 gap-y-1 md:contents">
             <div>
-              <span className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-gold-light">
+              <span className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-accent-light">
                 {item.bu}
               </span>
             </div>
@@ -230,7 +230,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
                 }}
                 aria-label={`Copiar link: ${item.title} · ${item.bu}`}
                 className={`ui-label flex flex-none items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs transition md:px-3 ${
-                  copied === item.id ? "bg-gold-pale text-[#16130c]" : "gold-button"
+                  copied === item.id ? "bg-accent-pale text-[var(--on-accent)]" : "accent-button"
                 }`}
               >
                 {copied === item.id ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -242,7 +242,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
                 rel="noopener"
                 onClick={(event) => event.stopPropagation()}
                 aria-label={`Abrir link: ${item.title} · ${item.bu}`}
-                className="ghost-button flex w-9 items-center justify-center rounded-md text-muted transition hover:text-gold-pale md:w-11"
+                className="ghost-button flex w-9 items-center justify-center rounded-md text-muted transition hover:text-accent-pale md:w-11"
               >
                 <ExternalLink className="h-4 w-4" />
               </a>
@@ -255,7 +255,7 @@ export default function AtendimentoExplorer({ items }: { items: ServiceLink[] })
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed bottom-24 left-1/2 lg:bottom-6 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg border border-line-active bg-surface-2 px-4 py-2.5 text-sm font-medium text-gold-pale shadow-[0_18px_45px_rgba(0,0,0,.45)] transition ${
+        className={`pointer-events-none fixed bottom-24 left-1/2 lg:bottom-6 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg border border-line-active bg-surface-2 px-4 py-2.5 text-sm font-medium text-accent-pale shadow-[0_18px_45px_var(--shadow)] transition ${
           toast ? "opacity-100" : "translate-y-3 opacity-0"
         }`}
       >

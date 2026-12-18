@@ -1,4 +1,4 @@
-// Parceria CPPEM × Autoescola Dirija+ (CNH AB: carro e moto). Valores da proposta da autoescola e
+// Parceria Grupo Mota × Autoescola Dirija+ (CNH AB: carro e moto). Valores da proposta da autoescola e
 // das taxas do Detran-PE, conforme o material enviado pela parceria. Atualize aqui se mudarem.
 
 export const AUTOESCOLA = {

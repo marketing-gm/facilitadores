@@ -15,7 +15,7 @@ export default function FerramentasLista({ itens }: { itens: Ferramenta[] }) {
 
   const chip = (ativo: boolean) =>
     `ui-label min-h-10 rounded-md border px-4 py-2 text-xs transition ${
-      ativo ? "border-gold-light bg-gold/25 text-gold-pale" : "border-gold/35 bg-gold/10 text-gold-light hover:bg-gold/20"
+      ativo ? "border-accent-light bg-accent/25 text-accent-pale" : "border-accent/35 bg-accent/10 text-accent-light hover:bg-accent/20"
     }`;
 
   return (
@@ -43,7 +43,7 @@ export default function FerramentasLista({ itens }: { itens: Ferramenta[] }) {
               {item.tags.length > 0 && (
                 <p className="mt-2 flex flex-wrap gap-1.5">
                   {item.tags.map((tag) => (
-                    <span key={tag} className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-gold-light">
+                    <span key={tag} className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-accent-light">
                       {tag}
                     </span>
                   ))}
@@ -55,7 +55,7 @@ export default function FerramentasLista({ itens }: { itens: Ferramenta[] }) {
                 href={item.url}
                 target="_blank"
                 rel="noopener"
-                className="gold-button ui-label inline-flex min-h-10 items-center gap-2 rounded-md px-4 text-xs"
+                className="accent-button ui-label inline-flex min-h-10 items-center gap-2 rounded-md px-4 text-xs"
               >
                 <ExternalLink className="h-4 w-4" />
                 Abrir

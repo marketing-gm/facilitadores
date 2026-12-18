@@ -7,8 +7,8 @@ import { getRedes } from "@/lib/data";
 
 // Aba Redes sociais (/redes-sociais, grupo Geral): redes de cada BU. Dados no banco (painel /admin/redes).
 export const metadata: Metadata = {
-  title: "Redes sociais | Facilitadores CPPEM",
-  description: "Todas as redes sociais de cada BU da CPPEM, prontas para abrir e copiar.",
+  title: "Redes sociais | Facilitadores Grupo Mota",
+  description: "Todas as redes sociais de cada empresa do Grupo Mota, prontas para abrir e copiar.",
 };
 
 export const dynamic = "force-dynamic";
@@ -17,7 +17,7 @@ export default async function RedesSociaisPage() {
   const REDES = await getRedes();
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Redes sociais" eyebrow="Geral · Grupo CPPEM" title={<>Redes <span className="text-gold-light">sociais</span></>} />
+      <PageHeader crumb="Redes sociais" eyebrow="Geral · Grupo Mota" title={<>Redes <span className="text-accent-light">sociais</span></>} />
 
       <div className="space-y-6">
         {REDES.map((bu) => (
@@ -28,7 +28,7 @@ export default async function RedesSociaisPage() {
                 <p className="text-xs text-muted">{bu.descricao}</p>
               </div>
               {bu.site && (
-                <a href={bu.site.url} target="_blank" rel="noopener" className="ui-label -my-3 inline-flex items-center gap-1.5 py-3 text-xs text-gold-light hover:text-gold-pale">
+                <a href={bu.site.url} target="_blank" rel="noopener" className="ui-label -my-3 inline-flex items-center gap-1.5 py-3 text-xs text-accent-light hover:text-accent-pale">
                   {bu.site.label} <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -36,7 +36,7 @@ export default async function RedesSociaisPage() {
             <ul>
               {bu.redes.map((rede) => (
                 <li key={rede.url} className="flex items-center gap-3 border-t border-line px-4 py-2.5 first:border-t-0 sm:px-5">
-                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line-active bg-gold/10 text-gold-light">
+                  <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-line bg-white text-black">
                     <SocialIcon name={rede.key} className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0 flex-1">

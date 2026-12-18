@@ -4,7 +4,7 @@ import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import PainelPrompts, { type Etiqueta, type PromptResumo } from "./painel-prompts";
 
-export const metadata: Metadata = { title: "Galeria de Prompts | Facilitadores CPPEM" };
+export const metadata: Metadata = { title: "Galeria de Prompts | Facilitadores Grupo Mota" };
 export const dynamic = "force-dynamic";
 
 // Painel da Galeria de Prompts. A lista vem sem o texto dos prompts (ele é buscado ao abrir a edição).

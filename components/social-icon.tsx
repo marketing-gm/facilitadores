@@ -1,6 +1,14 @@
+import { useId } from "react";
 import type { SocialKey } from "@/config/redes";
 
 // Ícones das redes (formas padrão), desenhados em 24x24. Mesmos do site de vagas.
+// Nas cores originais de cada rede; TikTok, Threads e X são monocromáticos e seguem a cor do texto.
+const CORES: Partial<Record<SocialKey, string>> = {
+  youtube: "#ff0000",
+  facebook: "#1877f2",
+  linkedin: "#0a66c2",
+  whatsapp: "#25d366",
+};
 const SHAPES: Record<SocialKey, React.ReactNode> = {
   instagram: (
     <>
@@ -34,17 +42,27 @@ const SHAPES: Record<SocialKey, React.ReactNode> = {
 
 export function SocialIcon({ name, className = "h-5 w-5" }: { name: SocialKey; className?: string }) {
   const outlined = name === "instagram";
+  const degrade = useId();
+  const cor = outlined ? `url(#${degrade})` : (CORES[name] ?? "currentColor");
   return (
     <svg
       viewBox="0 0 24 24"
       className={className}
-      fill={outlined ? "none" : "currentColor"}
-      stroke={outlined ? "currentColor" : undefined}
+      fill={outlined ? "none" : cor}
+      stroke={outlined ? cor : undefined}
       strokeWidth={outlined ? 2 : undefined}
       strokeLinecap={outlined ? "round" : undefined}
       strokeLinejoin={outlined ? "round" : undefined}
       aria-hidden
     >
+      {outlined && (
+        <linearGradient id={degrade} gradientUnits="userSpaceOnUse" x1="2" y1="22" x2="22" y2="2">
+          <stop offset="0" stopColor="#feda75" />
+          <stop offset=".35" stopColor="#fa7e1e" />
+          <stop offset=".6" stopColor="#d62976" />
+          <stop offset="1" stopColor="#4f5bd5" />
+        </linearGradient>
+      )}
       {SHAPES[name]}
     </svg>
   );

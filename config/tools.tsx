@@ -88,7 +88,7 @@ export const GROUPS: Group[] = [
         label: "Slack",
         title: "Slack",
         description: "Acesso ao workspace da equipe e convite com QR Code para quem vai entrar",
-        icon: <SlackLogo mono className={icon} />,
+        icon: <SlackLogo className={icon} />,
       },
       {
         href: "/empresa",
@@ -247,7 +247,7 @@ export const GROUPS: Group[] = [
       {
         href: "https://saude.cppem.com.br/login",
         label: "Saúde",
-        title: "CPPEM Saúde",
+        title: "Grupo Mota Saúde",
         description: "Nosso app de saúde, bem-estar e conquistas",
         icon: <HeartPulse className={icon} />,
         externo: true,

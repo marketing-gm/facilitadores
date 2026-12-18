@@ -24,7 +24,7 @@ export async function WifiPredio({
   return (
     <>
       <section aria-labelledby={`clientes-${predio.slug}`} className="rounded-2xl border border-line bg-surface p-4 sm:p-6">
-        <h2 id={`clientes-${predio.slug}`} className="ui-label text-sm text-gold-light">
+        <h2 id={`clientes-${predio.slug}`} className="ui-label text-sm text-accent-light">
           Rede para clientes
         </h2>
 
@@ -38,7 +38,7 @@ export async function WifiPredio({
               </div>
               <div>
                 <p className="ui-label text-[11px] text-muted">Senha</p>
-                <p className="mt-1 break-all font-mono text-lg text-gold-pale sm:text-xl">{clientes.senha}</p>
+                <p className="mt-1 break-all font-mono text-lg text-accent-pale sm:text-xl">{clientes.senha}</p>
                 <CopyButton value={clientes.senha} label="Copiar senha" className="mt-2" />
               </div>
             </div>
@@ -59,7 +59,7 @@ export async function WifiPredio({
       </section>
 
       <section aria-labelledby={`equipe-${predio.slug}`} className="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-6">
-        <h2 id={`equipe-${predio.slug}`} className="ui-label text-sm text-gold-light">
+        <h2 id={`equipe-${predio.slug}`} className="ui-label text-sm text-accent-light">
           Redes da equipe
         </h2>
         <p className="mt-1 text-sm text-soft">Acesso restrito ao administrador. Não passe estas senhas para clientes.</p>

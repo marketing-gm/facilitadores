@@ -5,26 +5,26 @@ import { APPS_CORRIDA, LEVA } from "@/config/transporte";
 
 // Aba Transporte (/transporte, grupo Serviços): cartão Leva e apps de corrida. Dados em config/transporte.ts.
 export const metadata: Metadata = {
-  title: "Transporte | Facilitadores CPPEM",
+  title: "Transporte | Facilitadores Grupo Mota",
   description: "Cartão Leva para os ônibus de Caruaru e apps de corrida recomendados.",
 };
 
 export default function TransportePage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Transporte" eyebrow="Serviços · Grupo CPPEM" title={<>Transporte <span className="text-gold-light">em Caruaru</span></>} />
+      <PageHeader crumb="Transporte" eyebrow="Serviços · Grupo Mota" title={<>Transporte <span className="text-accent-light">em Caruaru</span></>} />
 
       <p role="note" className="mb-6 flex items-start gap-3 rounded-xl border border-yellow-400/50 bg-yellow-400/10 px-4 py-3 text-sm text-ink">
         <CircleAlert className="mt-0.5 h-5 w-5 flex-none text-yellow-300" />
         <span>
-          No momento, a CPPEM <strong>não oferece vale-transporte</strong>. Para andar de ônibus em Caruaru, use o cartão
+          No momento, o Grupo Mota <strong>não oferece vale-transporte</strong>. Para andar de ônibus em Caruaru, use o cartão
           Leva, logo aqui na praça.
         </span>
       </p>
 
       <section className="rounded-2xl border border-line-active bg-surface p-4 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-gold/10 text-gold-light">
+          <span className="flex h-12 w-12 flex-none items-center justify-center rounded-xl bg-accent/10 text-accent-light">
             <Bus className="h-6 w-6" />
           </span>
           <div className="min-w-0">
@@ -34,7 +34,7 @@ export default function TransportePage() {
         </div>
 
         <p className="mt-4 flex gap-2 text-sm text-ink">
-          <MapPin className="mt-0.5 h-4 w-4 flex-none text-gold-light" />
+          <MapPin className="mt-0.5 h-4 w-4 flex-none text-accent-light" />
           <span>
             {LEVA.endereco}. <span className="text-soft">{LEVA.pertinho}</span>
           </span>
@@ -53,7 +53,7 @@ export default function TransportePage() {
             <h3 className="eyebrow mb-2">Tipos de cartão</h3>
             <ul className="flex flex-wrap gap-1.5">
               {LEVA.categorias.map((c) => (
-                <li key={c} className="ui-label rounded-full border border-line px-2.5 py-1 text-[10px] text-gold-light">
+                <li key={c} className="ui-label rounded-full border border-line px-2.5 py-1 text-[10px] text-accent-light">
                   {c}
                 </li>
               ))}
@@ -63,7 +63,7 @@ export default function TransportePage() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <a href={LEVA.mapa} target="_blank" rel="noopener" className="gold-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4">
+          <a href={LEVA.mapa} target="_blank" rel="noopener" className="accent-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4">
             <MapPin className="h-4 w-4" />
             <span className="text-xs">Ver no mapa</span>
           </a>
@@ -102,7 +102,7 @@ export default function TransportePage() {
                 <span className="block font-display text-lg font-bold uppercase tracking-tight text-ink">{app.nome}</span>
                 <span className="block text-sm text-soft">{app.descricao}</span>
               </span>
-              <ExternalLink className="h-4 w-4 flex-none text-gold-light" />
+              <ExternalLink className="h-4 w-4 flex-none text-accent-light" />
             </a>
           </li>
         ))}

@@ -256,10 +256,10 @@ export default function LinksExplorer({
 
       {storedSeller !== SELLER_SERVER && !askSeller && (
         <div className="mb-4 mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <UserRound className="h-4 w-4 text-gold-light" aria-hidden />
+          <UserRound className="h-4 w-4 text-accent-light" aria-hidden />
           {seller ? (
             <span>
-              Vendendo como <strong className="text-gold-pale">{seller.nome}</strong>
+              Vendendo como <strong className="text-accent-pale">{seller.nome}</strong>
               <span className="text-muted"> · os links copiados levam a sua etiqueta</span>
             </span>
           ) : (
@@ -268,7 +268,7 @@ export default function LinksExplorer({
           <button
             type="button"
             onClick={() => saveSeller(null)}
-            className="text-gold-light underline-offset-4 transition hover:underline"
+            className="text-accent-light underline-offset-4 transition hover:underline"
           >
             Trocar
           </button>
@@ -362,7 +362,7 @@ export default function LinksExplorer({
       </h2>
 
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
-        <div className="ui-label hidden grid-cols-[minmax(0,1fr)_130px_150px_110px_150px] gap-4 border-b border-line bg-surface-2 px-4 py-3 text-[11px] text-gold-light md:grid">
+        <div className="ui-label hidden grid-cols-[minmax(0,1fr)_130px_150px_110px_150px] gap-4 border-b border-line bg-surface-2 px-4 py-3 text-[11px] text-accent-light md:grid">
           <div>Produto</div>
           <div className="text-right">Valor</div>
           <div className="text-right">Parcelado</div>
@@ -383,7 +383,7 @@ export default function LinksExplorer({
               key={item.id}
               onClick={() => copy(item)}
               className={`grid cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 border-t border-line px-3 py-2.5 transition first:border-t-0 md:grid-cols-[minmax(0,1fr)_130px_150px_110px_150px] md:gap-x-4 md:gap-y-2 md:px-4 md:py-3 ${
-                index === selected && searching ? "bg-gold/10" : "hover:bg-surface-2"
+                index === selected && searching ? "bg-accent/10" : "hover:bg-surface-2"
               } ${item.featured || isFavorite ? "row-featured" : ""}`}
             >
               <div className="col-start-1 row-start-1 min-w-0 md:col-auto md:row-auto">
@@ -395,9 +395,9 @@ export default function LinksExplorer({
                       event.stopPropagation();
                       toggleFavorite(item);
                     }}
-                    className="-m-2.5 mt-0 p-2.5 text-muted transition hover:text-gold-light"
+                    className="-m-2.5 mt-0 p-2.5 text-muted transition hover:text-accent-light"
                   >
-                    <Star className={`h-4 w-4 ${isFavorite || item.featured ? "fill-gold text-gold" : ""}`} />
+                    <Star className={`h-4 w-4 ${isFavorite || item.featured ? "fill-accent text-accent" : ""}`} />
                   </button>
                   <div className="min-w-0">
                     <p className="line-clamp-3 font-display text-[0.9rem] font-bold uppercase leading-snug tracking-tight md:line-clamp-none md:text-[0.95rem]">
@@ -408,7 +408,7 @@ export default function LinksExplorer({
                     )}
                     <p className="hidden truncate text-xs text-muted md:block">{urlOf(item).replace("https://", "")}</p>
                     {item.plan && (
-                      <p className="text-xs text-gold-light">
+                      <p className="text-xs text-accent-light">
                         Assinatura · cobrança por {item.plan.every}
                         {item.plan.cycles ? ` · ${item.plan.cycles} ciclos` : ""}
                       </p>
@@ -418,7 +418,7 @@ export default function LinksExplorer({
               </div>
 
               <div className="col-span-2 row-start-2 flex flex-wrap items-center gap-x-3 gap-y-1 md:contents">
-              <div className="font-display text-[0.95rem] font-bold tabular-nums text-gold-pale md:text-base md:text-right">
+              <div className="font-display text-[0.95rem] font-bold tabular-nums text-accent-pale md:text-base md:text-right">
                 {brl(item.value)}
               </div>
 
@@ -433,7 +433,7 @@ export default function LinksExplorer({
               </div>
 
               <div className="ml-auto flex flex-wrap items-center gap-1.5 md:ml-0">
-                <span className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-gold-light">
+                <span className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-accent-light">
                   {item.brand}
                 </span>
                 {item.archived && (
@@ -456,7 +456,7 @@ export default function LinksExplorer({
                   }}
                   aria-label="Copiar link"
                 className={`ui-label flex flex-none items-center justify-center gap-1.5 rounded-md px-2.5 py-2 text-xs transition md:px-3 ${
-                    copied === item.id ? "bg-gold-pale text-[#16130c]" : "gold-button"
+                    copied === item.id ? "bg-accent-pale text-[var(--on-accent)]" : "accent-button"
                   }`}
                 >
                   {copied === item.id ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
@@ -475,7 +475,7 @@ export default function LinksExplorer({
                     }
                   }}
                   aria-label="Abrir checkout"
-                  className="ghost-button flex w-9 items-center justify-center rounded-md text-muted transition hover:text-gold-pale md:w-11"
+                  className="ghost-button flex w-9 items-center justify-center rounded-md text-muted transition hover:text-accent-pale md:w-11"
                 >
                   <ExternalLink className="h-4 w-4" />
                 </a>
@@ -492,7 +492,7 @@ export default function LinksExplorer({
       <div
         role="status"
         aria-live="polite"
-        className={`pointer-events-none fixed bottom-24 left-1/2 lg:bottom-6 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg border border-line-active bg-surface-2 px-4 py-2.5 text-sm font-medium text-gold-pale shadow-[0_18px_45px_rgba(0,0,0,.45)] transition ${
+        className={`pointer-events-none fixed bottom-24 left-1/2 lg:bottom-6 max-w-[calc(100%-2rem)] -translate-x-1/2 rounded-lg border border-line-active bg-surface-2 px-4 py-2.5 text-sm font-medium text-accent-pale shadow-[0_18px_45px_var(--shadow)] transition ${
           toast ? "opacity-100" : "translate-y-3 opacity-0"
         }`}
       >
@@ -529,7 +529,7 @@ function SellerPicker({
         role="dialog"
         aria-modal="true"
         aria-labelledby="seller-picker-title"
-        className="w-full max-w-[640px] rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_60px_rgba(0,0,0,.55)] sm:p-7"
+        className="w-full max-w-[640px] rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_60px_var(--shadow)] sm:p-7"
       >
         <p className="eyebrow">Links de pagamento</p>
         <h2 id="seller-picker-title" className="mt-1 font-display text-xl font-bold uppercase tracking-tight sm:text-2xl">
@@ -542,7 +542,7 @@ function SellerPicker({
         <div className="mt-5 flex flex-col gap-5">
           {grupos.map((g) => (
             <section key={g.brand} aria-label={g.brand}>
-              <h3 className="ui-label mb-2 text-[11px] text-gold-light">{g.brand}</h3>
+              <h3 className="ui-label mb-2 text-[11px] text-accent-light">{g.brand}</h3>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {g.lista.map((v) => {
                   return (
@@ -551,7 +551,7 @@ function SellerPicker({
                       ref={v.etiqueta === primeira ? firstRef : undefined}
                       type="button"
                       onClick={() => onChoose(v.etiqueta)}
-                      className="rounded-lg border border-line bg-surface-2 px-3 py-3 text-left text-sm font-semibold transition hover:border-line-active hover:bg-gold/10 focus-visible:border-line-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
+                      className="rounded-lg border border-line bg-surface-2 px-3 py-3 text-left text-sm font-semibold transition hover:border-line-active hover:bg-accent/10 focus-visible:border-line-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
                     >
                       {v.nome}
                     </button>
@@ -601,7 +601,7 @@ function ConcursoPicker({
   }, [onCancel]);
   const padrao = opcoes.padrao ?? "Padrão";
   const botao =
-    "rounded-lg border border-line bg-surface-2 px-3 py-3 text-left text-sm font-semibold transition hover:border-line-active hover:bg-gold/10 focus-visible:border-line-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60";
+    "rounded-lg border border-line bg-surface-2 px-3 py-3 text-left text-sm font-semibold transition hover:border-line-active hover:bg-accent/10 focus-visible:border-line-active focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60";
 
   return (
     <div
@@ -613,7 +613,7 @@ function ConcursoPicker({
         aria-modal="true"
         aria-labelledby="concurso-picker-title"
         onClick={(event) => event.stopPropagation()}
-        className="w-full max-w-[520px] rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_60px_rgba(0,0,0,.55)] sm:p-7"
+        className="w-full max-w-[520px] rounded-2xl border border-line bg-surface p-5 shadow-[0_24px_60px_var(--shadow)] sm:p-7"
       >
         <p className="eyebrow line-clamp-2">{nome}</p>
         <h2 id="concurso-picker-title" className="mt-1 font-display text-xl font-bold uppercase tracking-tight sm:text-2xl">

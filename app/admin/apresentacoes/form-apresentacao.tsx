@@ -86,7 +86,7 @@ export default function FormApresentacao({ item }: { item?: ApresentacaoAdmin })
   return (
     <form onSubmit={salvar} className="space-y-4">
       <label className="block">
-        <span className="mb-1.5 block text-sm font-semibold text-ink">Nome da apresentação <span className="text-gold-light">*</span></span>
+        <span className="mb-1.5 block text-sm font-semibold text-ink">Nome da apresentação <span className="text-accent-light">*</span></span>
         <input name="nome" defaultValue={item?.nome} required maxLength={120} placeholder="Ex.: Preparatório PMPE" className={inputClass} />
       </label>
       <label className="block">
@@ -106,7 +106,7 @@ export default function FormApresentacao({ item }: { item?: ApresentacaoAdmin })
             type="file"
             name="arquivo"
             accept=".html,.htm,text/html"
-            className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-gold/20 file:px-3 file:py-1.5 file:text-sm file:text-gold-pale`}
+            className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:bg-accent/20 file:px-3 file:py-1.5 file:text-sm file:text-accent-pale`}
           />
         </label>
         <p className="mt-1 text-xs text-muted">Até {formatarTamanho(MAX_ARQUIVO)}. Preencha o link, o arquivo, ou os dois.</p>
@@ -116,7 +116,7 @@ export default function FormApresentacao({ item }: { item?: ApresentacaoAdmin })
               Arquivo atual: <strong className="break-all text-ink">{item.arquivo_nome}</strong> ({formatarTamanho(item.arquivo_tamanho ?? 0)}). Escolher outro substitui este.
             </p>
             <label className="flex min-h-10 items-center gap-2.5 text-sm text-ink">
-              <input type="checkbox" name="removerArquivo" className="h-5 w-5 accent-[var(--gold)]" />
+              <input type="checkbox" name="removerArquivo" className="h-5 w-5 accent-[var(--accent)]" />
               Remover o arquivo atual
             </label>
           </>
@@ -124,7 +124,7 @@ export default function FormApresentacao({ item }: { item?: ApresentacaoAdmin })
       </div>
       <div className="grid gap-3.5 sm:grid-cols-2">
         <label className="flex min-h-10 items-center gap-2.5 text-sm font-semibold text-ink">
-          <input type="checkbox" name="ativo" defaultChecked={item?.ativo ?? true} className="h-5 w-5 accent-[var(--gold)]" />
+          <input type="checkbox" name="ativo" defaultChecked={item?.ativo ?? true} className="h-5 w-5 accent-[var(--accent)]" />
           Aparece no site
         </label>
         <label className="block">
@@ -134,7 +134,7 @@ export default function FormApresentacao({ item }: { item?: ApresentacaoAdmin })
         </label>
       </div>
       {erro && <p role="alert" className="text-sm text-danger">{erro}</p>}
-      <button type="submit" disabled={Boolean(andamento)} className="gold-button ui-label inline-flex min-h-11 items-center rounded-md px-5 disabled:opacity-60">
+      <button type="submit" disabled={Boolean(andamento)} className="accent-button ui-label inline-flex min-h-11 items-center rounded-md px-5 disabled:opacity-60">
         <span className="text-xs">{andamento || (item ? "Salvar alterações" : "Cadastrar apresentação")}</span>
       </button>
     </form>

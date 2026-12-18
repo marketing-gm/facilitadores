@@ -4,18 +4,18 @@ import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { copyText } from "@/components/explorer-kit";
 
-/** Botão dourado que copia `value` e mostra "Copiado" por um instante. */
+/** Botão de destaque que copia `value` e mostra "Copiado" por um instante. */
 export function CopyButton({
   value,
   label = "Copiar",
   className = "",
-  variant = "gold",
+  variant = "accent",
   compacto = false,
 }: {
   value: string;
   label?: string;
   className?: string;
-  variant?: "gold" | "ghost";
+  variant?: "accent" | "ghost";
   /** No celular mostra só o ícone (o texto vira rótulo de acessibilidade) */
   compacto?: boolean;
 }) {
@@ -31,7 +31,7 @@ export function CopyButton({
         })
       }
       className={`ui-label inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 py-2 text-xs transition ${
-        copied ? "bg-gold-pale text-[#16130c]" : variant === "gold" ? "gold-button" : "ghost-button"
+        copied ? "bg-accent-pale text-[var(--on-accent)]" : variant === "accent" ? "accent-button" : "ghost-button"
       } ${className}`}
     >
       {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}

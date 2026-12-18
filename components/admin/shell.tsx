@@ -38,12 +38,12 @@ export function AdminShell({
       </nav>
 
       <header className="mb-6">
-        <p className="eyebrow">Painel · Grupo CPPEM</p>
+        <p className="eyebrow">Painel · Grupo Mota</p>
         <h1 className="display-title mt-2">{titulo}</h1>
         {descricao && <p className="mt-2 text-sm text-soft">{descricao}</p>}
       </header>
 
-      {ok && <p role="status" className="mb-4 rounded-lg border border-line-active bg-gold/10 px-4 py-3 text-sm text-gold-pale">{ok}</p>}
+      {ok && <p role="status" className="mb-4 rounded-lg border border-line-active bg-accent/10 px-4 py-3 text-sm text-accent-pale">{ok}</p>}
       {erro && <p role="alert" className="mb-4 rounded-lg border border-danger/40 bg-surface px-4 py-3 text-sm text-danger">{erro}</p>}
 
       {children}

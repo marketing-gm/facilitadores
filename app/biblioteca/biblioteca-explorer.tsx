@@ -29,7 +29,7 @@ function Lista({ titulo, itens }: { titulo: string; itens: string[] }) {
         <ul className="space-y-1.5 text-sm leading-relaxed text-soft">
           {itens.map((item) => (
             <li key={item} className="flex gap-2">
-              <span aria-hidden className="mt-2 h-1 w-1 flex-none rounded-full bg-gold" />
+              <span aria-hidden className="mt-2 h-1 w-1 flex-none rounded-full bg-accent" />
               <span>{item}</span>
             </li>
           ))}
@@ -61,7 +61,7 @@ function Detalhe({ livro, onClose }: { livro: Livro; onClose: () => void }) {
         aria-modal="true"
         aria-label={livro.titulo}
         onClick={(e) => e.stopPropagation()}
-        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_rgba(0,0,0,.6)] sm:rounded-2xl sm:p-7"
+        className="max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-t-2xl border border-line-active bg-surface p-5 shadow-[0_24px_60px_var(--shadow)] sm:rounded-2xl sm:p-7"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -81,12 +81,12 @@ function Detalhe({ livro, onClose }: { livro: Livro; onClose: () => void }) {
 
         <div className="mt-5 grid gap-5 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-7">
           <div className="mx-auto w-32 sm:w-full">
-            <Capa livro={livro} className="shadow-[0_12px_30px_rgba(0,0,0,.55)]" />
+            <Capa livro={livro} className="shadow-[0_12px_30px_var(--shadow)]" />
           </div>
           <div className="space-y-5">
             <p className="flex flex-wrap gap-1.5">
               {livro.categorias.map((c) => (
-                <span key={c} className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-gold-light">
+                <span key={c} className="ui-label rounded-full border border-line px-2.5 py-0.5 text-[10px] text-accent-light">
                   {c}
                 </span>
               ))}
@@ -98,7 +98,7 @@ function Detalhe({ livro, onClose }: { livro: Livro; onClose: () => void }) {
                 href={livro.notion}
                 target="_blank"
                 rel="noopener"
-                className="gold-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4"
+                className="accent-button ui-label inline-flex min-h-11 items-center gap-2 rounded-md px-4"
               >
                 <BookOpen className="h-4 w-4" />
                 <span className="text-xs">Ler no Notion</span>
@@ -113,7 +113,7 @@ function Detalhe({ livro, onClose }: { livro: Livro; onClose: () => void }) {
                 <span className="text-xs">Ver na Amazon</span>
               </a>
             </div>
-            <p className="text-xs text-muted">O PDF fica na Biblioteca Gratuita do Notion da CPPEM: é preciso estar logado lá.</p>
+            <p className="text-xs text-muted">O PDF fica na Biblioteca Gratuita do Notion do Grupo Mota: é preciso estar logado lá.</p>
           </div>
         </div>
       </div>
@@ -189,9 +189,9 @@ export default function BibliotecaExplorer({ livros, categorias }: { livros: Liv
               aria-label={`${livro.titulo}, de ${livro.autor}. Abrir detalhes`}
               className="group block w-full text-left"
             >
-              {/* A "prateleira": a capa apoiada numa tábua dourada */}
-              <span className="block border-b-[5px] border-gold-dark/70 pb-0 [box-shadow:0_8px_10px_-8px_rgba(0,0,0,.8)]">
-                <Capa livro={livro} className="transition duration-200 group-hover:-translate-y-1.5 group-hover:shadow-[0_14px_26px_rgba(0,0,0,.6)]" />
+              {/* A "prateleira": a capa apoiada numa tábua */}
+              <span className="block border-b-[5px] border-accent-dark/70 pb-0 [box-shadow:0_8px_10px_-8px_rgba(0,0,0,.8)]">
+                <Capa livro={livro} className="transition duration-200 group-hover:-translate-y-1.5 group-hover:shadow-[0_14px_26px_var(--shadow)]" />
               </span>
               <span className="mt-2 block text-[13px] font-semibold leading-snug text-ink line-clamp-2">
                 <Highlight text={livro.titulo} terms={terms} />

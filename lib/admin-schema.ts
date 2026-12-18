@@ -131,7 +131,7 @@ export const ENTITIES: Record<string, Entity> = {
       { name: "notion", label: "Página no Notion", type: "url" },
       { name: "compra", label: "Link de compra", type: "url" },
       { name: "capa", label: "Endereço da capa", type: "url", hint: "Vazio: usa /biblioteca/<slug>.jpg." },
-      { name: "preenchido", label: "Ficha completada pela CPPEM", type: "bool" },
+      { name: "preenchido", label: "Ficha completada pelo Grupo Mota", type: "bool" },
       ordem,
     ],
   },

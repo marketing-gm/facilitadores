@@ -28,7 +28,7 @@ export function Highlight({ text, terms }: { text: string; terms: string[] }) {
     if (start < cursor) return;
     if (start > cursor) parts.push(text.slice(cursor, start));
     parts.push(
-      <mark key={i} className="rounded-sm bg-gold/25 px-0.5 text-gold-pale">
+      <mark key={i} className="rounded-sm bg-accent/25 px-0.5 text-accent-pale">
         {text.slice(start, end)}
       </mark>,
     );
