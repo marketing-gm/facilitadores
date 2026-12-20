@@ -36,6 +36,8 @@ export type ProgramaCredito = Base & {
     valor: number;
     chamada: string;
     pontos: { titulo: string; texto: string }[];
+    /** Benefício de quem foi indicado */
+    indicado: { destaque: string; texto: string }[];
     passos: Passo[];
     perguntas: { pergunta: string; resposta: string }[];
     aviso: string;
@@ -59,6 +61,7 @@ export const PROGRAMAS: Programa[] = [
         { titulo: "Quando o crédito vale", texto: "Só quando o novo aluno efetiva a matrícula e o pagamento é confirmado." },
         { titulo: "Como é usado", texto: "Só como desconto nas mensalidades. Não é dinheiro, PIX nem saque. Os créditos acumulam." },
       ],
+      indicado: [{ destaque: "Bolsa exclusiva de 40%", texto: "para a família que chega por indicação." }],
       passos: [
         { titulo: "Registrar a indicação", texto: "Pelo canal oficial do programa. A família interessada autoriza o contato ou cadastra os próprios dados." },
         { titulo: "Conferência", texto: "A equipe comercial verifica o cadastro e possíveis duplicidades e dá continuidade ao atendimento." },
@@ -69,6 +72,7 @@ export const PROGRAMAS: Programa[] = [
       perguntas: [
         { pergunta: "Recebo R$ 300 em dinheiro?", resposta: "Não. O benefício é um crédito educacional, usado só como desconto nas mensalidades." },
         { pergunta: "Indiquei alguém. Já tenho direito ao crédito?", resposta: "Não. A matrícula do aluno indicado precisa ser realizada e o pagamento confirmado." },
+        { pergunta: "E a família indicada, ganha o quê?", resposta: "Uma bolsa exclusiva de 40%." },
         { pergunta: "Posso indicar sem ter filho matriculado?", resposta: "Sim. Os créditos ficam acumulados para usar depois que a própria matrícula for efetivada." },
         { pergunta: "Posso acumular várias indicações?", resposta: "Sim. Cinco matrículas confirmadas, por exemplo, geram R$ 1.500 em créditos educacionais." },
         { pergunta: "Como saberei que a indicação deu certo?", resposta: "O colégio envia uma confirmação pelo WhatsApp depois de validar a matrícula e liberar o crédito." },
@@ -78,7 +82,7 @@ export const PROGRAMAS: Programa[] = [
     },
     mensagem: `_Notícia boa!_
 
-Você pode indicar famílias para o *Colégio CPPEM* e ganhar *R$ 300 de desconto* nas suas mensalidades a cada nova matrícula efetivada pela sua indicação.
+Você pode indicar famílias para o *Colégio CPPEM* e ganhar *R$ 300 de desconto* nas suas mensalidades a cada nova matrícula efetivada pela sua indicação. E a família indicada ganha uma *bolsa exclusiva de 40%*.
 
 Faça sua indicação por aqui:
 

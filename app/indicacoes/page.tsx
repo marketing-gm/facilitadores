@@ -57,6 +57,20 @@ function Cabecalho({ programa: p }: { programa: Programa }) {
   );
 }
 
+function ParaIndicado({ itens }: { itens: { destaque: string; texto: string }[] }) {
+  return (
+      <section className="rounded-xl border border-line-active bg-accent/10 p-4 sm:p-5">
+        <p className="eyebrow">Benefício direto</p>
+        <h3 className="mt-1 font-display text-base font-bold uppercase tracking-tight text-ink">Para quem foi indicado</h3>
+        {itens.map((i) => (
+          <p key={i.destaque} className="mt-2 text-sm text-ink-soft">
+            <strong className="text-lg font-bold text-accent-pale">{i.destaque}</strong> {i.texto}
+          </p>
+        ))}
+      </section>
+  );
+}
+
 function MensagemPronta({ slug, mensagem }: { slug: string; mensagem: string }) {
   return (
       <section id={`mensagem-${slug}`} className={`${painel} scroll-mt-24`}>
@@ -89,6 +103,8 @@ function BlocoCredito({ programa: p, mensagem }: { programa: ProgramaCredito; me
           ))}
         </ul>
       </section>
+
+      <ParaIndicado itens={c.indicado} />
 
       <section className={painel}>
         <Titulo apoio="Da indicação ao desconto">Como funciona</Titulo>
@@ -161,15 +177,7 @@ function BlocoNiveis({ programa: p, mensagem }: { programa: ProgramaNiveis; mens
         )}
       </section>
 
-      <section className="rounded-xl border border-line-active bg-accent/10 p-4 sm:p-5">
-        <p className="eyebrow">Benefício direto</p>
-        <h3 className="mt-1 font-display text-base font-bold uppercase tracking-tight text-ink">Para quem foi indicado</h3>
-        {p.indicado.map((i) => (
-          <p key={i.destaque} className="mt-2 text-sm text-ink-soft">
-            <strong className="text-lg font-bold text-accent-pale">{i.destaque}</strong> {i.texto}
-          </p>
-        ))}
-      </section>
+      <ParaIndicado itens={p.indicado} />
 
       <section className={painel}>
         <Titulo apoio="Da indicação ao benefício">Fluxo operacional</Titulo>
