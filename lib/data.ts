@@ -45,7 +45,7 @@ export const getMensagensIndicacao = cached(
     const salvas = (await getSetting<Partial<Record<Programa["slug"], string>>>(CHAVE_MENSAGENS)) ?? {};
     return Object.fromEntries(PROGRAMAS.map((p) => [p.slug, (salvas[p.slug] || p.mensagem).replace(/\r\n/g, "\n")])) as Record<Programa["slug"], string>;
   },
-  "indicacoes",
+  "indicacoes-v2",
   TAGS.indicacoes,
 );
 

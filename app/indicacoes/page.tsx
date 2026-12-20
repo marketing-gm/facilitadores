@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { ArrowUpRight, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Info, MessageCircle } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { PageHeader } from "@/components/page-header";
-import { PROGRAMAS, type Nivel, type Programa } from "@/config/indicacoes";
+import { PROGRAMAS, type Nivel, type Programa, type ProgramaCredito, type ProgramaNiveis } from "@/config/indicacoes";
 import { getMensagensIndicacao } from "@/lib/data";
 import { Abas } from "./abas";
 import { Mensagem } from "./mensagem";
+import { Simulador } from "./simulador";
 
 // Plano de Indicação (/indicacoes, grupos Comercial e Marketing). Conteúdo em config/indicacoes.ts;
 // só a mensagem pronta é editada pelo painel (/admin/indicacoes).
@@ -33,9 +34,9 @@ function Titulo({ children, apoio }: { children: ReactNode; apoio?: string }) {
   );
 }
 
-function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string }) {
+/** Nome do programa e atalhos (mensagem pronta e página pública). */
+function Cabecalho({ programa: p }: { programa: Programa }) {
   return (
-    <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Programa de indicação</p>
@@ -53,6 +54,91 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
           </a>
         </div>
       </div>
+  );
+}
+
+function MensagemPronta({ slug, mensagem }: { slug: string; mensagem: string }) {
+  return (
+      <section id={`mensagem-${slug}`} className={`${painel} scroll-mt-24`}>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-base font-bold uppercase tracking-tight text-ink">Mensagem pronta para WhatsApp</h3>
+          <CopyButton value={mensagem} label="Copiar mensagem" />
+        </div>
+        <Mensagem texto={mensagem} />
+      </section>
+  );
+}
+
+function BlocoCredito({ programa: p, mensagem }: { programa: ProgramaCredito; mensagem: string }) {
+  const c = p.credito;
+  return (
+    <div className="space-y-4">
+      <Cabecalho programa={p} />
+
+      <section className="rounded-xl border border-line-active bg-accent/10 p-4 sm:p-5">
+        <p className="font-display text-2xl font-bold uppercase leading-tight tracking-tight text-ink sm:text-3xl">
+          <span className="text-accent-light">R$ {c.valor} de desconto</span> por matrícula indicada
+        </p>
+        <p className="mt-2 text-sm text-ink-soft">{c.chamada}</p>
+        <ul className="mt-4 grid gap-2.5 sm:grid-cols-3">
+          {c.pontos.map((i) => (
+            <li key={i.titulo} className="rounded-lg border border-line bg-surface p-3.5">
+              <h3 className="text-sm font-semibold text-ink">{i.titulo}</h3>
+              <p className="mt-1 text-sm text-soft">{i.texto}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={painel}>
+        <Titulo apoio="Da indicação ao desconto">Como funciona</Titulo>
+        <ol className="space-y-3">
+          {c.passos.map((f, i) => (
+            <li key={f.titulo} className="flex gap-3">
+              <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-accent text-sm font-bold text-canvas">{i + 1}</span>
+              <div className="min-w-0">
+                <h4 className="text-sm font-semibold text-ink">{f.titulo}</h4>
+                <p className="text-sm text-soft">{f.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={painel}>
+        <Titulo apoio="Para mostrar à família">Simulador de economia</Titulo>
+        <Simulador valor={c.valor} />
+      </section>
+
+      <section className={painel}>
+        <Titulo>Perguntas frequentes</Titulo>
+        {c.perguntas.map((q) => (
+          <details key={q.pergunta} className="group border-t border-line first-of-type:border-t-0">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 py-2 text-sm font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              {q.pergunta}
+              <ChevronDown aria-hidden className="h-4 w-4 flex-none transition-transform group-open:rotate-180" />
+            </summary>
+            <p className="pb-3 text-sm text-soft">{q.resposta}</p>
+          </details>
+        ))}
+      </section>
+
+      <p className="flex gap-2.5 rounded-xl border border-line bg-surface-2 p-3.5 text-sm text-ink-soft">
+        <Info aria-hidden className="mt-0.5 h-4 w-4 flex-none text-icon" />
+        <span>
+          <strong className="font-semibold text-ink">Importante:</strong> {c.aviso}
+        </span>
+      </p>
+
+      <MensagemPronta slug={p.slug} mensagem={mensagem} />
+    </div>
+  );
+}
+
+function BlocoNiveis({ programa: p, mensagem }: { programa: ProgramaNiveis; mensagem: string }) {
+  return (
+    <div className="space-y-4">
+      <Cabecalho programa={p} />
 
       <section className={painel}>
         <Titulo apoio="Níveis de premiação">Para quem indica</Titulo>
@@ -120,34 +206,10 @@ function Bloco({ programa: p, mensagem }: { programa: Programa; mensagem: string
             {p.entrega.texto}
           </p>
           {p.entrega.observacao && <p className="mt-2 text-xs text-muted">{p.entrega.observacao}</p>}
-          {p.checklist && (
-            <details className="group mt-3">
-              <summary className="flex min-h-10 cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-accent-light [&::-webkit-details-marker]:hidden">
-                {p.checklist.titulo}
-                <ChevronDown aria-hidden className="h-4 w-4 flex-none transition-transform group-open:rotate-180" />
-              </summary>
-              {p.checklist.blocos.map((b) => (
-                <div key={b.titulo} className="mt-2">
-                  <h4 className="text-sm font-semibold text-ink">{b.titulo}</h4>
-                  <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-ink-soft marker:text-accent">
-                    {b.itens.map((i) => (
-                      <li key={i}>{negrito(i)}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </details>
-          )}
         </section>
       </div>
 
-      <section id={`mensagem-${p.slug}`} className={`${painel} scroll-mt-24`}>
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="font-display text-base font-bold uppercase tracking-tight text-ink">Mensagem pronta para WhatsApp</h3>
-          <CopyButton value={mensagem} label="Copiar mensagem" />
-        </div>
-        <Mensagem texto={mensagem} />
-      </section>
+      <MensagemPronta slug={p.slug} mensagem={mensagem} />
     </div>
   );
 }
@@ -161,7 +223,12 @@ export default async function IndicacoesPage() {
         eyebrow="Comercial e Marketing · Grupo Mota"
         title={<>Central <span className="text-accent-light">de indicações</span></>}
       />
-      <Abas abas={PROGRAMAS.map((p) => ({ slug: p.slug, nome: p.nome, curto: p.curto, conteudo: <Bloco programa={p} mensagem={mensagens[p.slug]} /> }))} />
+      <Abas abas={PROGRAMAS.map((p) => ({
+        slug: p.slug,
+        nome: p.nome,
+        curto: p.curto,
+        conteudo: "credito" in p ? <BlocoCredito programa={p} mensagem={mensagens[p.slug]} /> : <BlocoNiveis programa={p} mensagem={mensagens[p.slug]} />,
+      }))} />
       <p className="mt-6 text-center text-xs text-muted">Guia de consulta da equipe · Consulta interna · Programas de indicação</p>
     </main>
   );

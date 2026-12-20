@@ -5,13 +5,18 @@
 export type Nivel = { nome: "Bronze" | "Prata" | "Ouro"; quantidade: string; legenda: string; premio: string };
 export type Passo = { titulo: string; texto: string };
 
-export type Programa = {
+type Base = {
   slug: "colegio" | "concursos" | "unicive";
   nome: string;
   /** Nome na aba, no celular */
   curto: string;
   resumo: string;
   link: string;
+  mensagem: string;
+};
+
+/** Programa com premiação por níveis (Concursos e UNICIVE). */
+export type ProgramaNiveis = Base & {
   niveis: Nivel[];
   /** Observação abaixo dos níveis (o trecho antes dos dois-pontos fica em destaque) */
   notaNiveis?: { destaque: string; texto: string };
@@ -22,61 +27,60 @@ export type Programa = {
   produtos?: string;
   regras: string[];
   entrega: { texto: string; destaque?: string; observacao?: string };
-  checklist?: { titulo: string; blocos: { titulo: string; itens: string[] }[] };
-  mensagem: string;
 };
+
+/** Programa de crédito por indicação (Colégio): um valor fixo de desconto a cada matrícula. */
+export type ProgramaCredito = Base & {
+  credito: {
+    /** Reais de desconto por matrícula efetivada */
+    valor: number;
+    chamada: string;
+    pontos: { titulo: string; texto: string }[];
+    passos: Passo[];
+    perguntas: { pergunta: string; resposta: string }[];
+    aviso: string;
+  };
+};
+
+export type Programa = ProgramaNiveis | ProgramaCredito;
 
 export const PROGRAMAS: Programa[] = [
   {
     slug: "colegio",
     nome: "Colégio CPPEM",
     curto: "Colégio",
-    resumo: "Indicações para matrícula no Colégio.",
+    resumo: "Programa Indique e Ganhe 2027.",
     link: "https://links.cppem.com.br/colegio-indique",
-    niveis: [
-      { nome: "Bronze", quantidade: "1", legenda: "indicação matriculada", premio: "R$ 100,00 de desconto na primeira mensalidade" },
-      { nome: "Prata", quantidade: "2", legenda: "indicações matriculadas", premio: "1 fardamento de Educação Física" },
-      { nome: "Ouro", quantidade: "3+", legenda: "indicações matriculadas", premio: "1 fardamento de aulas teóricas + 1 agasalho" },
-    ],
-    notaNiveis: { destaque: "A partir da 3ª indicação:", texto: "R$ 100,00 de desconto na primeira mensalidade por cada pessoa indicada." },
-    indicado: [{ destaque: "R$ 100 de desconto na matrícula.", texto: "" }],
-    fluxo: [
-      { titulo: "Receber indicação", texto: "Envio pelo link do programa." },
-      { titulo: "Verificar e atender", texto: "A equipe verifica e atende a família." },
-      { titulo: "Confirmar matrícula", texto: "Matrícula confirmada entra no placar." },
-      { titulo: "Conceder benefício", texto: "A escola confirma e aplica ou entrega o benefício." },
-    ],
-    regras: [
-      "Somente indicações com **matrícula confirmada** entram no placar.",
-      "Em caso de dúvidas, a equipe valida o nível no momento da confirmação da matrícula.",
-      "Benefícios e critérios podem ser ajustados conforme campanha vigente.",
-    ],
-    entrega: { texto: "A escola confirma o benefício e faz a entrega/aplicação do desconto." },
-    checklist: {
-      titulo: "Entrega dos benefícios · checklist interno",
-      blocos: [
-        {
-          titulo: "Fardamentos",
-          itens: [
-            "Confirmar matrícula + nível do indicador.",
-            "Confirmar itens do benefício (Educação Física / Teóricas).",
-            "Separar e registrar entrega (retirada/entrega combinada com a família).",
-          ],
-        },
-        {
-          titulo: "Desconto de mensalidade · a partir do Nível 3+",
-          itens: [
-            "Confirmar matrícula(s) e quantidade de indicações válidas.",
-            "Aplicar **R$ 100,00 de desconto** na **primeira mensalidade** para cada indicação válida a partir da 3ª.",
-          ],
-        },
+    credito: {
+      valor: 300,
+      chamada: "A cada novo aluno que efetivar a matrícula por meio da indicação, quem indicou ganha R$ 300 em créditos para descontar das mensalidades.",
+      pontos: [
+        { titulo: "Quem pode participar", texto: "Pais e responsáveis, mesmo que ainda não tenham filhos matriculados no Colégio CPPEM." },
+        { titulo: "Quando o crédito vale", texto: "Só quando o novo aluno efetiva a matrícula e o pagamento é confirmado." },
+        { titulo: "Como é usado", texto: "Só como desconto nas mensalidades. Não é dinheiro, PIX nem saque. Os créditos acumulam." },
       ],
+      passos: [
+        { titulo: "Registrar a indicação", texto: "Pelo canal oficial do programa. A família interessada autoriza o contato ou cadastra os próprios dados." },
+        { titulo: "Conferência", texto: "A equipe comercial verifica o cadastro e possíveis duplicidades e dá continuidade ao atendimento." },
+        { titulo: "Matrícula efetivada", texto: "A secretaria confirma a matrícula e o financeiro confirma o pagamento. Antes disso, nenhum crédito é liberado." },
+        { titulo: "Confirmação", texto: "Quem indicou é avisado pelo WhatsApp quando o crédito de R$ 300 estiver disponível." },
+        { titulo: "Uso do desconto", texto: "O crédito entra no saldo e abate as mensalidades. Quem ainda não está matriculado usa depois da própria matrícula." },
+      ],
+      perguntas: [
+        { pergunta: "Recebo R$ 300 em dinheiro?", resposta: "Não. O benefício é um crédito educacional, usado só como desconto nas mensalidades." },
+        { pergunta: "Indiquei alguém. Já tenho direito ao crédito?", resposta: "Não. A matrícula do aluno indicado precisa ser realizada e o pagamento confirmado." },
+        { pergunta: "Posso indicar sem ter filho matriculado?", resposta: "Sim. Os créditos ficam acumulados para usar depois que a própria matrícula for efetivada." },
+        { pergunta: "Posso acumular várias indicações?", resposta: "Sim. Cinco matrículas confirmadas, por exemplo, geram R$ 1.500 em créditos educacionais." },
+        { pergunta: "Como saberei que a indicação deu certo?", resposta: "O colégio envia uma confirmação pelo WhatsApp depois de validar a matrícula e liberar o crédito." },
+        { pergunta: "E se o crédito for maior que a mensalidade?", resposta: "O saldo pode ser usado nas mensalidades seguintes, conforme o regulamento do programa." },
+      ],
+      aviso: "As condições complementares serão divulgadas após a aprovação do regulamento.",
     },
     mensagem: `_Notícia boa!_
 
-Você pode participar do programa de indicação do Colégio e ganhar benefícios conforme suas indicações virarem matrícula.
+Você pode indicar famílias para o *Colégio CPPEM* e ganhar *R$ 300 de desconto* nas suas mensalidades a cada nova matrícula efetivada pela sua indicação.
 
-Confira e faça suas indicações por aqui:
+Faça sua indicação por aqui:
 
 https://links.cppem.com.br/colegio-indique`,
   },
