@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: "App Domínio Financeiro para organizar seu dinheiro e o e-book de educação financeira.",
 };
 
-const APP_URL = "https://app-dominio-financeiro1.vercel.app/";
+const APP_URL = "https://app.financeiro.cppem.com.br/";
 const EBOOK_URL = "https://checkout.cppem.com.br/pay/ebook-de-educacao-financeira-01";
 
 const RECURSOS = [
