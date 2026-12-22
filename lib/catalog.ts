@@ -4,7 +4,7 @@ import { unstable_cache } from "next/cache";
 import { DESTAQUES } from "@/config/destaques";
 import { fetchProductsWithOffers, type GuruOffer, type GuruProduct } from "@/lib/guru";
 
-// Catálogo dos Links Guru: transforma o que vem de lib/guru.ts na lista da tela e guarda em cache (10 min).
+// Catálogo dos Links Guru: transforma o que vem de lib/guru.ts na lista da tela e guarda em cache (6 h).
 export const CATALOG_TAG = "catalogo-guru";
 
 export type Brand = "CPPEM" | "Colégio" | "Unicive";
@@ -125,13 +125,13 @@ async function buildCatalog(): Promise<Catalog> {
 }
 
 /**
- * Catálogo inteiro da Guru, guardado no Data Cache por 10 minutos e compartilhado por
+ * Catálogo inteiro da Guru, guardado no Data Cache por 6 horas e compartilhado por
  * todas as instâncias. Sem webhook: uma oferta nova ou alterada entra na próxima renovação.
  * O botão "Atualizar agora" invalida a tag e força uma sincronização na hora.
  */
 // A chave leva uma versão: o Data Cache sobrevive a deploys, então mudanças no formato
 // do item (nome, campos novos) precisam invalidar o que está guardado.
 export const getCatalog = unstable_cache(buildCatalog, ["catalogo-guru", "v4"], {
-  revalidate: 600,
+  revalidate: 21600,
   tags: [CATALOG_TAG],
 });

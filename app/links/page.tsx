@@ -4,8 +4,8 @@ import { getConcursos } from "@/lib/concursos";
 import { getVendedores } from "@/lib/vendedores";
 import LinksExplorer from "./links-explorer";
 
-// A página é estática e se renova a cada 10 minutos (ISR); quem acessa nunca espera a Guru.
-export const revalidate = 600;
+// A página é estática e se renova a cada 6 horas (ISR); quem acessa nunca espera a Guru.
+export const revalidate = 21600;
 // Um sync completo leva ~30s (até ~90s se a cota da Guru estiver no fim).
 export const maxDuration = 300;
 

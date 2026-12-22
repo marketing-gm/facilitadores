@@ -486,7 +486,7 @@ export default function LinksExplorer({
       </div>
 
       <footer className="mt-8 border-t border-line pt-5 text-center text-xs text-muted">
-        {items.length} ofertas · última alteração na Guru em {lastChangeLabel} · a página se atualiza sozinha a cada 10 minutos
+        {items.length} ofertas · última alteração na Guru em {lastChangeLabel} · a página se atualiza sozinha a cada 6 horas
       </footer>
 
       <div
