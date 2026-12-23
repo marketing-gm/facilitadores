@@ -196,7 +196,7 @@ export async function getLinksSocial(): Promise<LinkSocial[]> {
 const regrasListaTodas = cached(
   async (): Promise<RegraResumo[]> =>
     query<RegraResumo>(`select ${COLUNAS_RESUMO} from rp_documentos where status <> 'Rascunho' order by numero nulls last, titulo`),
-  "regras-lista-v2",
+  "regras-lista-v3",
   TAGS.regras,
 );
 
@@ -219,7 +219,7 @@ const regraEmCache = unstable_cache(
     );
     return r ?? null;
   },
-  ["dados", "regra", "v2"],
+  ["dados", "regra", "v3"],
   { revalidate: 3600, tags: [TAGS.regras] },
 );
 
