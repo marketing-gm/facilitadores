@@ -1,3 +1,5 @@
+import { Lock } from "lucide-react";
+
 // Etiquetas de tipo, risco e status. Cores com transparência: valem nos temas escuro e claro.
 const base = "inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-semibold";
 
@@ -31,5 +33,13 @@ export const SeloStatus = ({ v }: { v: string }) => (
   <span className={`${base} ${COR_STATUS[v] ?? PADRAO}`}>
     <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
     {v}
+  </span>
+);
+
+/** Documento que só o painel (admin) enxerga. */
+export const SeloRestrito = () => (
+  <span className={`${base} bg-red-400/15 text-red-400`} title="Só o painel (admin) vê este documento">
+    <Lock className="h-3 w-3" aria-hidden />
+    Restrito
   </span>
 );

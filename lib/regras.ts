@@ -20,13 +20,14 @@ export type RegraResumo = {
   redatores: string[];
   areas: string[];
   alteracoes_recentes: string | null;
+  restrito: boolean;
   updated_at: string;
 };
 
 export type Regra = RegraResumo & { conteudo_md: string; tem_html: boolean };
 
 export const COLUNAS_RESUMO =
-  "id, numero, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, updated_at::text as updated_at";
+  "id, numero, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, restrito, updated_at::text as updated_at";
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

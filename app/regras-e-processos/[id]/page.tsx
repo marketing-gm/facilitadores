@@ -6,7 +6,7 @@ import { CartaoRegra } from "@/components/regras/cartao-regra";
 import CopiarLink from "@/components/regras/copiar-link";
 import { Markdown } from "@/components/regras/markdown";
 import PaginaHtml from "@/components/regras/pagina-html";
-import { SeloRisco, SeloStatus, SeloTipo } from "@/components/regras/selos";
+import { SeloRestrito, SeloRisco, SeloStatus, SeloTipo } from "@/components/regras/selos";
 import { hasSession } from "@/lib/auth";
 import { getRegra, getRegrasLista } from "@/lib/data";
 import { formatarData, nomeArea, ordenarAreas, slugArea } from "@/lib/regras";
@@ -61,6 +61,7 @@ export default async function RegraPage({ params }: { params: Promise<{ id: stri
             <span className="min-w-0">{regra.titulo}</span>
           </h1>
           <div className="mt-4 flex flex-wrap gap-1.5">
+            {regra.restrito && <SeloRestrito />}
             {regra.tipos.map((t) => <SeloTipo key={t} v={t} />)}
             <SeloRisco v={regra.risco} />
             <SeloStatus v={regra.status} />

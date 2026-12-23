@@ -18,6 +18,7 @@ export type DocumentoAdmin = {
   redatores: string[];
   areas: string[];
   alteracoes_recentes: string | null;
+  restrito: boolean;
   conteudo_md: string;
   html_tamanho: number;
 };
@@ -137,6 +138,16 @@ export default function FormDocumento({ item, areasExistentes }: { item?: Docume
           <input name="titulo" defaultValue={item?.titulo} required maxLength={200} className={inputClass} />
         </label>
       </div>
+
+      <label className="flex items-start gap-3 rounded-lg border border-line bg-surface-2 p-3.5">
+        <input type="checkbox" name="restrito" defaultChecked={item?.restrito ?? false} className="mt-0.5 h-5 w-5 flex-none accent-[var(--accent)]" />
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-ink">Documento restrito</span>
+          <span className="block text-xs text-soft">
+            Só quem entrou no painel (admin) vê, acha na busca e abre este documento. Quem entra só com a senha do site não vê nem a existência dele. Use para salários, comissões, acordos societários e similares.
+          </span>
+        </span>
+      </label>
 
       <div className="grid gap-3.5 sm:grid-cols-3">
         <label className="block">

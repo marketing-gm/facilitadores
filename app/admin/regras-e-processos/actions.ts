@@ -30,6 +30,7 @@ export async function salvarDocumento(fd: FormData): Promise<Resultado> {
   const conteudoMd = String(fd.get("conteudo_md") ?? "").replace(/\r\n/g, "\n");
   const html = String(fd.get("conteudo_html") ?? "");
   const removerHtml = fd.has("removerHtml");
+  const restrito = fd.has("restrito");
 
   if (id && !UUID.test(id)) return { erro: "Documento inválido." };
   if (!titulo) return { erro: "Preencha o título do documento." };
@@ -40,20 +41,20 @@ export async function salvarDocumento(fd: FormData): Promise<Resultado> {
   if (html && Buffer.byteLength(html) > MAX_HTML) return { erro: "A página HTML passa de 3 MB." };
   if (html && !/<\s*(html|body|div|p|h1|section|main|table)\b/i.test(html)) return { erro: "O arquivo não parece uma página HTML." };
 
-  const valores = [titulo, icone, tipos, risco || null, status, vigencia || null, redatores, areas, alteracoes, conteudoMd];
+  const valores = [titulo, icone, tipos, risco || null, status, vigencia || null, redatores, areas, alteracoes, conteudoMd, restrito];
   let salvo = id;
   if (id) {
     const [existe] = await query("select 1 from rp_documentos where id = $1", [id]);
     if (!existe) return { erro: "Esse documento não existe mais. Recarregue a página." };
     await query(
       `update rp_documentos set titulo = $1, icone = $2, tipos = $3, risco = $4, status = $5, vigencia = $6, redatores = $7, areas = $8,
-         alteracoes_recentes = $9, conteudo_md = $10, updated_at = now() where id = $11`,
+         alteracoes_recentes = $9, conteudo_md = $10, restrito = $11, updated_at = now() where id = $12`,
       [...valores, id],
     );
   } else {
     const [novo] = await query<{ id: string }>(
-      `insert into rp_documentos (titulo, icone, tipos, risco, status, vigencia, redatores, areas, alteracoes_recentes, conteudo_md, numero)
-       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, (select coalesce(max(numero), 0) + 1 from rp_documentos)) returning id`,
+      `insert into rp_documentos (titulo, icone, tipos, risco, status, vigencia, redatores, areas, alteracoes_recentes, conteudo_md, restrito, numero)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, (select coalesce(max(numero), 0) + 1 from rp_documentos)) returning id`,
       valores,
     );
     salvo = novo.id;

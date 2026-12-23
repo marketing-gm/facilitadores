@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { AdminShell } from "@/components/admin/shell";
-import { SeloRisco, SeloStatus } from "@/components/regras/selos";
+import { SeloRestrito, SeloRisco, SeloStatus } from "@/components/regras/selos";
 import { requireAdmin } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { formatarData } from "@/lib/regras";
@@ -10,14 +10,14 @@ import { formatarData } from "@/lib/regras";
 export const metadata: Metadata = { title: "Regras e Processos | Facilitadores Grupo Mota" };
 export const dynamic = "force-dynamic";
 
-type Linha = { id: string; numero: number | null; titulo: string; icone: string | null; areas: string[]; risco: string | null; status: string; vigencia: string | null; tem_html: boolean };
+type Linha = { id: string; numero: number | null; titulo: string; icone: string | null; areas: string[]; risco: string | null; restrito: boolean; status: string; vigencia: string | null; tem_html: boolean };
 
 // Painel das Regras e Processos: lista com todos os documentos (inclusive rascunhos) e acesso à edição.
 export default async function RegrasAdminPage({ searchParams }: { searchParams: Promise<{ ok?: string; erro?: string }> }) {
   await requireAdmin();
   const { ok, erro } = await searchParams;
   const itens = await query<Linha>(
-    `select id, numero, titulo, icone, areas, risco, status, vigencia::text as vigencia, (conteudo_html is not null and conteudo_html <> '') as tem_html
+    `select id, numero, titulo, icone, areas, risco, restrito, status, vigencia::text as vigencia, (conteudo_html is not null and conteudo_html <> '') as tem_html
      from rp_documentos order by numero nulls last, titulo`,
   );
 
@@ -43,6 +43,7 @@ export default async function RegrasAdminPage({ searchParams }: { searchParams: 
               </span>
             </span>
             <span className="hidden flex-none flex-wrap justify-end gap-1.5 sm:flex">
+              {d.restrito && <SeloRestrito />}
               <SeloRisco v={d.risco} />
               <SeloStatus v={d.status} />
             </span>

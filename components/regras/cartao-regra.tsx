@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { SeloRisco, SeloStatus, SeloTipo } from "@/components/regras/selos";
+import { SeloRestrito, SeloRisco, SeloStatus, SeloTipo } from "@/components/regras/selos";
 import { formatarData, nomeArea, ordenarAreas, type RegraResumo } from "@/lib/regras";
 
 /** Linha de um documento nas listas: ícone, título, etiquetas e vigência. */
@@ -18,6 +18,7 @@ export function CartaoRegra({ doc, mostrarArea = false }: { doc: RegraResumo; mo
         {mostrarArea && areas && <span className="ui-label truncate text-[11px] text-muted">{areas}</span>}
         <span className="break-words text-sm font-semibold leading-snug text-ink group-hover:text-accent-light sm:text-base">{doc.titulo}</span>
         <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          {doc.restrito && <SeloRestrito />}
           {doc.tipos.map((t) => <SeloTipo key={t} v={t} />)}
           <SeloRisco v={doc.risco} />
           {doc.status !== "Vigente" && <SeloStatus v={doc.status} />}

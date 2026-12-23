@@ -14,7 +14,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 
 | Grupo | Aba | Rota | Dados |
 | --- | --- | --- | --- |
-| Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, e página HTML opcional num quadro isolado) |
+| Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, página HTML opcional num quadro isolado e marcação "restrito", que esconde o documento de quem entra só com a senha do site) |
 | Geral | Wi-Fi | `/wifi` | banco · `/admin/wifi` (dividida por prédio: Luiz Gonzaga e Getúlio Vargas) |
 | Geral | Slack | `/slack` | `config/slack.ts` (QR Code gerado do link de convite; `/slack/app` leva à loja certa do aparelho); vídeo de notificações em `public/slack/`, que só abre com a senha do site |
 | Geral | Dados da empresa | `/empresa` | banco · `/admin/empresa` |

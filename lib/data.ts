@@ -9,6 +9,7 @@ import type { BuRedes, SocialKey } from "@/config/redes";
 import type { Trilha } from "@/config/trilhas";
 import { predioAtual, PREDIOS, type Predio, type WifiInterna, type WifiVisitantes } from "@/config/wifi";
 import { CHAVE_MENSAGENS, PROGRAMAS, type Programa } from "@/config/indicacoes";
+import { hasSession } from "@/lib/auth";
 import { getSetting, query } from "@/lib/db";
 import { COLUNAS_RESUMO, UUID, type Regra, type RegraResumo } from "@/lib/regras";
 import { TAGS } from "@/lib/tags";
@@ -191,16 +192,25 @@ export async function getLinksSocial(): Promise<LinkSocial[]> {
   }
 }
 
-/** Lista de Regras e Processos para quem lê: sem rascunhos e sem o texto (que é longo). */
-export const getRegrasLista = cached(
+/** Lista de Regras e Processos com os documentos restritos (cache comum). Use getRegrasLista, que respeita a sessão. */
+const regrasListaTodas = cached(
   async (): Promise<RegraResumo[]> =>
     query<RegraResumo>(`select ${COLUNAS_RESUMO} from rp_documentos where status <> 'Rascunho' order by numero nulls last, titulo`),
-  "regras-lista-v1",
+  "regras-lista-v2",
   TAGS.regras,
 );
 
+/** Documento restrito só vale para a sessão do painel; para os demais é como se não existisse. */
+const podeVer = <T extends { restrito: boolean }>(admin: boolean, d: T) => admin || !d.restrito;
+
+/** Lista de Regras e Processos para quem lê: sem rascunhos, sem o texto (que é longo) e, fora do painel, sem os restritos. */
+export async function getRegrasLista(): Promise<RegraResumo[]> {
+  const [lista, admin] = await Promise.all([regrasListaTodas(), hasSession("admin")]);
+  return lista.filter((d) => podeVer(admin, d));
+}
+
 /** Um documento inteiro (menos a página HTML, que é servida à parte). Rascunho só aparece no painel. */
-export const getRegra = unstable_cache(
+const regraEmCache = unstable_cache(
   async (id: string): Promise<Regra | null> => {
     if (!UUID.test(id)) return null;
     const [r] = await query<Regra>(
@@ -209,18 +219,25 @@ export const getRegra = unstable_cache(
     );
     return r ?? null;
   },
-  ["dados", "regra", "v1"],
+  ["dados", "regra", "v2"],
   { revalidate: 3600, tags: [TAGS.regras] },
 );
 
+/** Um documento inteiro; restrito só para a sessão do painel (para os outros, null: a página dá 404). */
+export async function getRegra(id: string): Promise<Regra | null> {
+  const [r, admin] = await Promise.all([regraEmCache(id), hasSession("admin")]);
+  return r && podeVer(admin, r) ? r : null;
+}
+
 /** Busca no texto dos documentos (sem acento e sem diferenciar maiúsculas): devolve os ids que contêm o termo. */
 export async function buscarRegras(termo: string): Promise<string[]> {
+  const admin = await hasSession("admin");
   const t = termo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().slice(0, 80);
   if (!t) return [];
   const rows = await query<{ id: string }>(
-    `select id from rp_documentos where status <> 'Rascunho' and
+    `select id from rp_documentos where status <> 'Rascunho' and ($2 or not restrito) and
        translate(lower(titulo || ' ' || conteudo_md || ' ' || array_to_string(redatores, ' ')), 'áàâãäéèêëíìîïóòôõöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') like '%' || $1 || '%'`,
-    [t.replace(/[\\%_]/g, (c) => "\\" + c)],
+    [t.replace(/[\\%_]/g, (c) => "\\" + c), admin],
   );
   return rows.map((r) => r.id);
 }

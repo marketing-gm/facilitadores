@@ -21,7 +21,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!UUID.test(id)) return new Response("Página não encontrada.", { status: 404 });
 
   const [doc] = await query<{ html: string | null; versao: string }>(
-    `select conteudo_html as html, updated_at::text as versao from rp_documentos where id = $1 ${admin ? "" : "and status <> 'Rascunho'"}`,
+    `select conteudo_html as html, updated_at::text as versao from rp_documentos where id = $1 ${admin ? "" : "and status <> 'Rascunho' and not restrito"}`,
     [id],
   );
   if (!doc?.html) return new Response("Página não encontrada.", { status: 404 });
