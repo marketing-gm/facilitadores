@@ -6,9 +6,13 @@ import { UUID } from "@/lib/regras";
 // Só abre com a sessão do site (ou do painel). Roda isolada: CSP "sandbox" sem acesso ao sistema.
 export const dynamic = "force-dynamic";
 
-// avisa a altura do conteúdo ao quadro (que está em outra origem, por isso postMessage)
-const SCRIPT = `<script>(function(){function s(){parent.postMessage({rpAltura:document.documentElement.scrollHeight},"*")}
-addEventListener("load",s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.documentElement);})();</script>`;
+// avisa a altura do conteúdo (não a da janela, para a altura não crescer sozinha) ao quadro (que está em outra origem, por isso postMessage) e responde quando o quadro pede.
+// O min-height do corpo é zerado: as páginas usam 100vh para prender o rodapé embaixo, e dentro do quadro isso
+// impediria a altura de voltar a diminuir até o tamanho do conteúdo.
+const SCRIPT = `<script>(function(){var st=document.createElement("style");st.textContent="html,body{min-height:0!important}";document.head.appendChild(st);
+function s(){parent.postMessage({rpAltura:Math.ceil(Math.max(document.documentElement.getBoundingClientRect().height,document.body?document.body.scrollHeight:0))},"*")}
+addEventListener("load",s);addEventListener("message",function(e){if(e.data&&e.data.rpPedeAltura)s()});
+if(window.ResizeObserver)new ResizeObserver(s).observe(document.documentElement);})();</script>`;
 
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
