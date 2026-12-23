@@ -14,6 +14,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 
 | Grupo | Aba | Rota | Dados |
 | --- | --- | --- | --- |
+| Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, e página HTML opcional num quadro isolado) |
 | Geral | Wi-Fi | `/wifi` | banco · `/admin/wifi` (dividida por prédio: Luiz Gonzaga e Getúlio Vargas) |
 | Geral | Slack | `/slack` | `config/slack.ts` (QR Code gerado do link de convite; `/slack/app` leva à loja certa do aparelho); vídeo de notificações em `public/slack/`, que só abre com a senha do site |
 | Geral | Dados da empresa | `/empresa` | banco · `/admin/empresa` |
@@ -47,7 +48,7 @@ Endereços antigos que continuam funcionando (`next.config.ts`): `/acessos` → 
 
 ## Banco de dados (Supabase) e painel administrativo
 
-As abas Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Sistemas e links, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
+As abas Regras e Processos, Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Sistemas e links, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
 leem do **Postgres do Supabase** e são editadas em **`/admin`**, sem mexer no código. Food Service, Academia, Autoescola,
 Transporte, Finanças, Metas, Educação, as calculadoras e a Guru **não** usam o banco (a Guru continua vindo da API).
 

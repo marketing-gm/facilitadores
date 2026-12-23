@@ -10,6 +10,7 @@ import type { Trilha } from "@/config/trilhas";
 import { predioAtual, PREDIOS, type Predio, type WifiInterna, type WifiVisitantes } from "@/config/wifi";
 import { CHAVE_MENSAGENS, PROGRAMAS, type Programa } from "@/config/indicacoes";
 import { getSetting, query } from "@/lib/db";
+import { COLUNAS_RESUMO, UUID, type Regra, type RegraResumo } from "@/lib/regras";
 import { TAGS } from "@/lib/tags";
 
 // Leitura dos dados editáveis pelo painel /admin. Cada grupo tem uma tag de cache: ao salvar no painel,
@@ -188,4 +189,38 @@ export async function getLinksSocial(): Promise<LinkSocial[]> {
     if (err instanceof Error && /links_social.* does not exist/.test(err.message)) return [];
     throw err;
   }
+}
+
+/** Lista de Regras e Processos para quem lê: sem rascunhos e sem o texto (que é longo). */
+export const getRegrasLista = cached(
+  async (): Promise<RegraResumo[]> =>
+    query<RegraResumo>(`select ${COLUNAS_RESUMO} from rp_documentos where status <> 'Rascunho' order by numero nulls last, titulo`),
+  "regras-lista-v1",
+  TAGS.regras,
+);
+
+/** Um documento inteiro (menos a página HTML, que é servida à parte). Rascunho só aparece no painel. */
+export const getRegra = unstable_cache(
+  async (id: string): Promise<Regra | null> => {
+    if (!UUID.test(id)) return null;
+    const [r] = await query<Regra>(
+      `select ${COLUNAS_RESUMO}, conteudo_md, (conteudo_html is not null and conteudo_html <> '') as tem_html from rp_documentos where id = $1 and status <> 'Rascunho'`,
+      [id],
+    );
+    return r ?? null;
+  },
+  ["dados", "regra", "v1"],
+  { revalidate: 3600, tags: [TAGS.regras] },
+);
+
+/** Busca no texto dos documentos (sem acento e sem diferenciar maiúsculas): devolve os ids que contêm o termo. */
+export async function buscarRegras(termo: string): Promise<string[]> {
+  const t = termo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim().slice(0, 80);
+  if (!t) return [];
+  const rows = await query<{ id: string }>(
+    `select id from rp_documentos where status <> 'Rascunho' and
+       translate(lower(titulo || ' ' || conteudo_md || ' ' || array_to_string(redatores, ' ')), 'áàâãäéèêëíìîïóòôõöúùûüç', 'aaaaaeeeeiiiiooooouuuuc') like '%' || $1 || '%'`,
+    [t.replace(/[\\%_]/g, (c) => "\\" + c)],
+  );
+  return rows.map((r) => r.id);
 }

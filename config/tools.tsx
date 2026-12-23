@@ -20,6 +20,7 @@ import {
   MessageCircle,
   Presentation,
   Route,
+  Scale,
   School,
   Share2,
   UserPlus,
@@ -73,9 +74,16 @@ export const GROUPS: Group[] = [
   {
     id: "geral",
     label: "Geral",
-    description: "Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
+    description: "Regras e processos, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
     icon: <Users className={icon} />,
     tools: [
+      {
+        href: "/regras-e-processos",
+        label: "Regras e Processos",
+        title: "Regras e Processos",
+        description: "Políticas, regras e processos da empresa reunidos em um só lugar",
+        icon: <Scale className={icon} />,
+      },
       {
         href: "/wifi",
         label: "Wi-Fi",
