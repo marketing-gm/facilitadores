@@ -1,6 +1,6 @@
 # Facilitadores Grupo Mota
 
-Sistema interno da equipe do Grupo Mota: links, calculadoras, Wi-Fi, dados da empresa, estudo e benefícios,
+Sistema interno da equipe do Grupo Mota: links, calculadoras, Wi-Fi, dados da empresa, RH e benefícios,
 num só lugar. Feito em **Next.js 16 (App Router) + React 19 + Tailwind CSS 4**, em TypeScript.
 
 - Repositório: https://github.com/marketing942/facilitadores (branch `main`)
@@ -15,13 +15,11 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Grupo | Aba | Rota | Dados |
 | --- | --- | --- | --- |
 | Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, página HTML opcional num quadro isolado e marcação "restrito", que esconde o documento de quem entra só com a senha do site, e opção "Esconder o texto na página" para documentos que têm só o HTML) |
-| Geral | Organograma | `/organograma` | `app/organograma/page.tsx` (cargos por área e camada, escritos direto no código) |
+| Geral | Organograma | `/organograma` | `config/organograma.ts` (cargos, posições e conectores do desenho ORGANOGRAMA.drawio) e `components/organograma/diagrama.tsx` (desenho com zoom e arrastar) |
 | Geral | Estrutura Organizacional | `/estrutura-organizacional` | `app/estrutura-organizacional/page.tsx` (esqueleto do Grupo Mota e matriz de BUs x áreas, escritos direto no código) |
 | Geral | Wi-Fi | `/wifi` | banco · `/admin/wifi` (dividida por prédio: Luiz Gonzaga e Getúlio Vargas) |
-| Geral | Slack | `/slack` | `config/slack.ts` (QR Code gerado do link de convite; `/slack/app` leva à loja certa do aparelho); vídeo de notificações em `public/slack/`, que só abre com a senha do site |
+| Geral | Slack | `/slack` | `config/slack.ts` (ordem da página: vídeo de notificações, baixar o app e convite com QR Code gerado do link; o vídeo fica em `public/slack/`, que só abre com a senha do site, e `/slack/app` leva à loja certa do aparelho) |
 | Geral | Dados da empresa | `/empresa` | banco · `/admin/empresa` |
-| Geral | Livro dos Recordes | link externo | `config/tools.tsx` |
-| Geral | Redes sociais | `/redes-sociais` | banco · `/admin/redes` |
 | Geral | Galeria de Prompts | `/prompts` | banco · `/admin/prompts` (colar texto ou enviar .md, e etiquetas) |
 | Comercial | Atendimento | `/atendimento` | banco · `/admin/atendimento` |
 | Comercial e Marketing | Plano de Indicação | `/indicacoes` | `config/indicacoes.ts`; só a mensagem pronta fica no banco · `/admin/indicacoes` |
@@ -31,10 +29,12 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Comercial | TON | `/calculadora-ton` | `components/CalculadoraTon.tsx` |
 | Comercial | Comissões | `/comissoes` | `config/comissoes.ts` (regras) + `lib/comissoes.ts` (cálculos) |
 | Marketing | Links para social media | `/social-media` | banco · `/admin/social-media` |
-| Estudo | Como estudar | `/como-estudar` | na própria página |
-| Estudo | Trilhas G4 Skills | `/trilhas` | banco · `/admin/trilhas-g4` |
-| Estudo | Trilhas Internas | `/trilhas-internas` | banco · `/admin/trilhas-internas` |
-| Estudo | Biblioteca | `/biblioteca` | banco · `/admin/biblioteca` (capas em `public/biblioteca/` ou por endereço) |
+| Marketing | Redes sociais | `/redes-sociais` | banco · `/admin/redes` |
+| RH | Livro dos Recordes | link externo | `config/tools.tsx` |
+| RH | Como estudar | `/como-estudar` | na própria página |
+| RH | Trilhas G4 Skills | `/trilhas` | banco · `/admin/trilhas-g4` |
+| RH | Trilhas Internas | `/trilhas-internas` | banco · `/admin/trilhas-internas` |
+| RH | Biblioteca | `/biblioteca` | banco · `/admin/biblioteca` (capas em `public/biblioteca/` ou por endereço) |
 | Serviços | Food Service | `/food-service` | `config/food.ts` |
 | Serviços | Academia | `/academia` | `config/academia.ts` + `public/selfit-unidades.json` |
 | Serviços | Saúde | link externo | `config/tools.tsx` |

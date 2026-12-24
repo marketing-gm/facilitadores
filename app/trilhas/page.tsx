@@ -5,7 +5,7 @@ import { G4_URL } from "@/config/trilhas";
 import { getTrilhas } from "@/lib/data";
 import TrilhasExplorer from "@/components/trilhas-explorer";
 
-// Aba Trilhas G4 Skills (/trilhas, grupo Estudo). Dados no banco (painel /admin/trilhas-g4); a lista é components/trilhas-explorer.tsx.
+// Aba Trilhas G4 Skills (/trilhas, grupo RH). Dados no banco (painel /admin/trilhas-g4); a lista é components/trilhas-explorer.tsx.
 export const metadata: Metadata = {
   title: "Trilhas G4 Skills | Facilitadores Grupo Mota",
   description: "Trilhas de cursos do G4 Skills por área, com o passo a passo e o link de cada curso.",
@@ -17,7 +17,7 @@ export default async function TrilhasPage() {
   const { trilhas, areas } = await getTrilhas("g4");
   return (
     <main className="mx-auto w-full max-w-[1240px] px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Trilhas G4 Skills" eyebrow="Estudo · Grupo Mota" title={<>Trilhas <span className="text-accent-light">G4 Skills</span></>} />
+      <PageHeader crumb="Trilhas G4 Skills" eyebrow="RH · Grupo Mota" title={<>Trilhas <span className="text-accent-light">G4 Skills</span></>} />
 
       <section className="relative mb-6 overflow-hidden rounded-2xl border border-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}
