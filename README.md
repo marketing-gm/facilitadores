@@ -23,6 +23,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Geral | Galeria de Prompts | `/prompts` | banco · `/admin/prompts` (colar texto ou enviar .md, e etiquetas) |
 | Comercial | Atendimento | `/atendimento` | banco · `/admin/atendimento` |
 | Comercial e Marketing | Plano de Indicação | `/indicacoes` | `config/indicacoes.ts`; só a mensagem pronta fica no banco · `/admin/indicacoes` |
+| Comercial | Mural de Atendimento | `/mural-de-atendimento` | banco · `/admin/mural-atendimento` (melhores atendimentos do time e "como não fazer", com prints enviados para o banco, link opcional para vídeo e filtros por BU e vendedor) |
 | Comercial | Apresentações | `/apresentacoes` | banco · `/admin/apresentacoes` (link ou arquivo HTML de até 25 MB, guardado no banco em partes) |
 | Comercial | Links Guru | `/links` | API da Guru (`lib/guru.ts`, `lib/catalog.ts`) |
 | Comercial | Guru + Stone | `/calculadora` | `components/CalculadoraStone.tsx` |
@@ -50,7 +51,7 @@ Endereços antigos que continuam funcionando (`next.config.ts`): `/acessos` e `/
 
 ## Banco de dados (Supabase) e painel administrativo
 
-As abas Regras e Processos, Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
+As abas Regras e Processos, Mural de Atendimento, Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
 leem do **Postgres do Supabase** e são editadas em **`/admin`**, sem mexer no código. Food Service, Academia, Autoescola,
 Transporte, Finanças, Metas, Educação, as calculadoras e a Guru **não** usam o banco (a Guru continua vindo da API).
 

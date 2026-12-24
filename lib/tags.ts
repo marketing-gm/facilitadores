@@ -11,4 +11,5 @@ export const TAGS = {
   social: "d-social",
   indicacoes: "d-indicacoes",
   regras: "d-regras",
+  mural: "d-mural",
 } as const;

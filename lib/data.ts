@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type { Bu, Channel, Kind, ServiceLink } from "@/config/atendimento";
 import type { Livro } from "@/config/biblioteca";
+import type { EntradaMural } from "@/config/mural-atendimento";
 import { EMPRESA_VAZIA, type Empresa, type Telefone, CHAVE_LUIZ_GONZAGA, type Endereco } from "@/config/empresa";
 import type { BuRedes, SocialKey } from "@/config/redes";
 import type { Trilha } from "@/config/trilhas";
@@ -26,6 +27,15 @@ export const getAtendimento = cached(async (): Promise<ServiceLink[]> => {
   );
   return rows.map((r) => ({ ...r, title: `${r.kind} ${r.channel}` }));
 }, "atendimento", TAGS.atendimento);
+
+/** Entradas ativas do Mural de Atendimento (5 estrelas primeiro; dentro de cada grupo, a ordem do painel). */
+export const getMural = cached(async (): Promise<EntradaMural[]> => {
+  const rows = await query<Omit<EntradaMural, "imagens"> & { imagens: string[] | null }>(
+    `select id, categoria, bu, vendedor, titulo, resumo, destaques, cliente, imagens, link_url, link_rotulo, position
+     from mural_atendimentos where ativo order by position, created_at desc`,
+  );
+  return rows.map((r) => ({ ...r, imagens: r.imagens ?? [] }));
+}, "mural", TAGS.mural);
 
 const empresaEmCache = cached(async (): Promise<{ empresa: Empresa; luizGonzaga: Endereco | null; telefones: Telefone[] }> => {
   const empresa = { ...EMPRESA_VAZIA, ...((await getSetting<Empresa>("empresa")) ?? {}) };
