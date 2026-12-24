@@ -29,6 +29,7 @@ import {
   Store,
   Trophy,
   Users,
+  UsersRound,
   Workflow,
   UtensilsCrossed,
   Wallet,
@@ -75,7 +76,7 @@ export const GROUPS: Group[] = [
   {
     id: "geral",
     label: "Geral",
-    description: "Regras e processos, organograma, estrutura organizacional, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
+    description: "Regras e processos, organograma, estrutura organizacional, Wi-Fi, Slack, dados da empresa e prompts",
     icon: <Users className={icon} />,
     tools: [
       {
@@ -110,7 +111,7 @@ export const GROUPS: Group[] = [
         href: "/slack",
         label: "Slack",
         title: "Slack",
-        description: "Acesso ao workspace da equipe e convite com QR Code para quem vai entrar",
+        description: "Vídeo das notificações, download do app e convite com QR Code para quem vai entrar",
         icon: <SlackLogo className={icon} />,
       },
       {
@@ -119,21 +120,6 @@ export const GROUPS: Group[] = [
         title: "Dados da empresa",
         description: "CNPJ, chave Pix, endereços e telefones, prontos para copiar",
         icon: <Building2 className={icon} />,
-      },
-      {
-        href: "https://links.cppem.com.br/recordes-equipe",
-        label: "Livro dos Recordes",
-        title: "Livro dos Recordes",
-        description: "Os recordes e conquistas da equipe",
-        icon: <Trophy className={icon} />,
-        externo: true,
-      },
-      {
-        href: "/redes-sociais",
-        label: "Redes sociais",
-        title: "Redes sociais",
-        description: "Todas as redes de cada BU, prontas para abrir e copiar",
-        icon: <Share2 className={icon} />,
       },
       {
         href: "/prompts",
@@ -198,7 +184,7 @@ export const GROUPS: Group[] = [
   {
     id: "marketing",
     label: "Marketing",
-    description: "Links para social media por marca e plano de indicação",
+    description: "Links para social media por marca, redes sociais de cada BU e plano de indicação",
     icon: <Megaphone className={icon} />,
     tools: [
       {
@@ -208,15 +194,30 @@ export const GROUPS: Group[] = [
         description: "Links de atendimento, bio, comunidade e loja de cada marca, prontos para copiar",
         icon: <AtSign className={icon} />,
       },
+      {
+        href: "/redes-sociais",
+        label: "Redes sociais",
+        title: "Redes sociais",
+        description: "Todas as redes de cada BU, prontas para abrir e copiar",
+        icon: <Share2 className={icon} />,
+      },
       INDICACOES,
     ],
   },
   {
-    id: "estudo",
-    label: "Estudo",
-    description: "Como estudar, trilhas de cursos, treinamentos internos e a biblioteca do time",
-    icon: <BookOpen className={icon} />,
+    id: "rh",
+    label: "RH",
+    description: "Livro dos Recordes, como estudar, trilhas de cursos, treinamentos internos e a biblioteca do time",
+    icon: <UsersRound className={icon} />,
     tools: [
+      {
+        href: "https://links.cppem.com.br/recordes-equipe",
+        label: "Livro dos Recordes",
+        title: "Livro dos Recordes",
+        description: "Os recordes e conquistas da equipe",
+        icon: <Trophy className={icon} />,
+        externo: true,
+      },
       {
         href: "/como-estudar",
         label: "Como estudar",

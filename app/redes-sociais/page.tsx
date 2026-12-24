@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/page-header";
 import { SocialIcon } from "@/components/social-icon";
 import { getRedes } from "@/lib/data";
 
-// Aba Redes sociais (/redes-sociais, grupo Geral): redes de cada BU. Dados no banco (painel /admin/redes).
+// Aba Redes sociais (/redes-sociais, grupo Marketing): redes de cada BU. Dados no banco (painel /admin/redes).
 export const metadata: Metadata = {
   title: "Redes sociais | Facilitadores Grupo Mota",
   description: "Todas as redes sociais de cada empresa do Grupo Mota, prontas para abrir e copiar.",
@@ -17,7 +17,7 @@ export default async function RedesSociaisPage() {
   const REDES = await getRedes();
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Redes sociais" eyebrow="Geral · Grupo Mota" title={<>Redes <span className="text-accent-light">sociais</span></>} />
+      <PageHeader crumb="Redes sociais" eyebrow="Marketing · Grupo Mota" title={<>Redes <span className="text-accent-light">sociais</span></>} />
 
       <div className="space-y-6">
         {REDES.map((bu) => (

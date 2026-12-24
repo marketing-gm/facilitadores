@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/page-header";
 
-// Aba Como estudar (/como-estudar, grupo Estudo): a pirâmide de aprendizagem e passos práticos.
+// Aba Como estudar (/como-estudar, grupo RH): a pirâmide de aprendizagem e passos práticos.
 export const metadata: Metadata = {
   title: "Como estudar | Facilitadores Grupo Mota",
   description: "A pirâmide de aprendizagem: quanto mais ativo o estudo, mais você retém.",
@@ -16,7 +16,7 @@ const DICAS = [
 export default function ComoEstudarPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader crumb="Como estudar" eyebrow="Estudo · Grupo Mota" title={<>Como <span className="text-accent-light">estudar</span></>} />
+      <PageHeader crumb="Como estudar" eyebrow="RH · Grupo Mota" title={<>Como <span className="text-accent-light">estudar</span></>} />
 
       <p className="mb-6 max-w-2xl text-base leading-relaxed text-soft">
         Ler, escutar e assistir é o começo. O que fica de verdade vem de discutir, praticar e ensinar: quanto mais
