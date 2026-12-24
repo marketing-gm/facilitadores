@@ -18,3 +18,12 @@ export const TUTORIAL_NOTIFICACOES = {
   largura: 1080,
   altura: 2400,
 };
+
+// Vídeo do tutorial do Google Agenda no Slack (conectar o app, ajustar avisos e criar eventos com /gcal).
+// Mesma regra do vídeo acima: fica em public/slack/ e só abre com a senha do site.
+export const TUTORIAL_AGENDA = {
+  src: "/slack/tutorial-google-agenda.mp4",
+  /** Gravação de tela do computador, quase quadrada: reserva o espaço antes de carregar */
+  largura: 746,
+  altura: 990,
+};
