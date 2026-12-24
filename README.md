@@ -32,6 +32,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Comercial | Comissões | `/comissoes` | `config/comissoes.ts` (regras) + `lib/comissoes.ts` (cálculos) |
 | Marketing | Links para social media | `/social-media` | banco · `/admin/social-media` |
 | Marketing | Redes sociais | `/redes-sociais` | banco · `/admin/redes` |
+| Marketing | Jornada do cliente | link externo | `config/tools.tsx` (mapas da jornada do cliente e do ciclo de LTV, hospedados à parte) |
 | RH | RH GM | link externo | `config/tools.tsx` (portal do colaborador no sistema oficial de RH) |
 | RH | Livro dos Recordes | link externo | `config/tools.tsx` |
 | RH | Como estudar | `/como-estudar` | na própria página |

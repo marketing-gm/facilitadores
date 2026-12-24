@@ -36,6 +36,7 @@ import {
   Workflow,
   UtensilsCrossed,
   Wallet,
+  Waypoints,
   Wifi,
 } from "lucide-react";
 
@@ -201,7 +202,7 @@ export const GROUPS: Group[] = [
   {
     id: "marketing",
     label: "Marketing",
-    description: "Links para social media por marca, redes sociais de cada BU e plano de indicação",
+    description: "Links para social media por marca, redes sociais de cada BU, jornada do cliente e plano de indicação",
     icon: <Megaphone className={icon} />,
     tools: [
       {
@@ -217,6 +218,14 @@ export const GROUPS: Group[] = [
         title: "Redes sociais",
         description: "Todas as redes de cada BU, prontas para abrir e copiar",
         icon: <Share2 className={icon} />,
+      },
+      {
+        href: "https://jornada-cliente-cppem-wine.vercel.app",
+        label: "Jornada do cliente",
+        title: "Jornada do cliente",
+        description: "Mapas da jornada do cliente e do ciclo de LTV (documento interno)",
+        icon: <Waypoints className={icon} />,
+        externo: true,
       },
       INDICACOES,
     ],
