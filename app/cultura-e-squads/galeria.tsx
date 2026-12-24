@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, Play, X } from "lucide-react";
 import { urlImagem } from "@/config/cultura-squads";
 
-type Arquivo = { id: string; titulo: string; imagem: string | null; link_url: string | null; link_rotulo: string | null };
+type Arquivo = { id: string; titulo: string; imagem: string | null; video: string | null; link_url: string | null; link_rotulo: string | null };
 
-// Galeria dos arquivos da cultura: fotos abrem em tela cheia (setas e teclado); vídeos abrem pelo link, em outra aba.
+// Galeria dos arquivos da cultura: fotos abrem em tela cheia (setas e teclado); vídeos tocam na própria página
+// (a imagem do item serve de capa); vídeos hospedados fora abrem pelo link, em outra aba.
 export default function Galeria({ itens }: { itens: Arquivo[] }) {
-  const fotos = itens.filter((i) => i.imagem);
+  const fotos = itens.filter((i) => i.imagem && !i.video);
   const [aberta, setAberta] = useState<number | null>(null);
 
   return (
@@ -18,7 +19,17 @@ export default function Galeria({ itens }: { itens: Arquivo[] }) {
           const pos = fotos.findIndex((f) => f.id === a.id);
           return (
             <li key={a.id} className="break-inside-avoid">
-              {a.imagem ? (
+              {a.video ? (
+                <video
+                  controls
+                  playsInline
+                  preload="none"
+                  poster={a.imagem ? urlImagem(a.imagem) : undefined}
+                  src={urlImagem(a.video)}
+                  aria-label={a.titulo || "Vídeo da nossa cultura"}
+                  className="w-full rounded-xl border border-line bg-black"
+                />
+              ) : a.imagem ? (
                 <button
                   type="button"
                   onClick={() => setAberta(pos)}

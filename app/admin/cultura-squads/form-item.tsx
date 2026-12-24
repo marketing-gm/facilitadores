@@ -15,6 +15,7 @@ export type ItemAdmin = {
   titulo: string;
   texto: string;
   imagem: string | null;
+  video: string | null;
   link_url: string | null;
   link_rotulo: string | null;
   ativo: boolean;
@@ -52,6 +53,7 @@ export default function FormItem({ item, secaoInicial }: { item?: ItemAdmin; sec
   const envioRef = useRef<HTMLInputElement>(null);
   const [secao, setSecao] = useState<Secao>(item?.secao ?? secaoInicial ?? "arquivo");
   const [imagem, setImagem] = useState<string>(item?.imagem ?? "");
+  const [video, setVideo] = useState<string>(item?.video ?? "");
   const [idCriado, setIdCriado] = useState("");
   const [andamento, setAndamento] = useState("");
   const [erro, setErro] = useState("");
@@ -85,6 +87,7 @@ export default function FormItem({ item, secaoInicial }: { item?: ItemAdmin; sec
     const dados = new FormData(event.currentTarget);
     dados.set("id", item?.id ?? idCriado);
     dados.set("imagem", imagem);
+    dados.set("video", video);
     dados.delete("arquivo");
     setErro("");
     setAviso("");
@@ -146,7 +149,7 @@ export default function FormItem({ item, secaoInicial }: { item?: ItemAdmin; sec
       {secao !== "cancao" && (
         <div className="rounded-xl border border-line bg-surface-2 p-4">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-ink">{secao === "squad" ? "Escudo" : secao === "capa" ? "Imagem da capa" : "Foto"}{secao === "arquivo" ? " (ou só o link do vídeo)" : ""}</span>
+            <span className="text-sm font-semibold text-ink">{secao === "squad" ? "Escudo" : secao === "capa" ? "Imagem da capa" : video ? "Capa do vídeo" : "Foto"}{secao === "arquivo" && !video ? " (ou só o link do vídeo)" : ""}</span>
             <button type="button" onClick={() => envioRef.current?.click()} disabled={Boolean(andamento)} className="ghost-button inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-xs font-semibold disabled:opacity-50">
               <ImagePlus className="h-4 w-4" aria-hidden /> {imagem ? "Trocar imagem" : "Enviar imagem"}
             </button>
@@ -165,6 +168,19 @@ export default function FormItem({ item, secaoInicial }: { item?: ItemAdmin; sec
           ) : (
             <p className="text-sm text-muted">Nenhuma imagem.</p>
           )}
+        </div>
+      )}
+
+      {secao === "arquivo" && video && (
+        <div className="rounded-xl border border-line bg-surface-2 p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-ink">Vídeo guardado no sistema</span>
+            <button type="button" onClick={() => setVideo("")} className="ghost-button inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-xs font-semibold text-danger">
+              <X className="h-4 w-4" aria-hidden /> Remover vídeo
+            </button>
+          </div>
+          <video controls playsInline preload="none" poster={imagem ? urlImagem(imagem) : undefined} src={urlImagem(video)} className="max-h-72 rounded-lg border border-line bg-black" />
+          <p className="mt-2 text-xs text-muted">Novos vídeos não são enviados por aqui (são pesados): coloque o link abaixo ou peça a importação.</p>
         </div>
       )}
 

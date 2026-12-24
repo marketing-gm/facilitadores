@@ -24,7 +24,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Comercial | Atendimento | `/atendimento` | banco · `/admin/atendimento` |
 | Comercial e Marketing | Plano de Indicação | `/indicacoes` | `config/indicacoes.ts`; só a mensagem pronta fica no banco · `/admin/indicacoes` |
 | Comercial | Mural de Atendimento | `/mural-de-atendimento` | banco · `/admin/mural-atendimento` (melhores atendimentos do time e "como não fazer", com prints enviados para o banco, link opcional para vídeo e filtros por BU e vendedor) |
-| Comercial | Cultura e Squads | `/cultura-e-squads` | banco · `/admin/cultura-squads` (squads, canções coletivas e arquivos da cultura: fotos enviadas para o banco e vídeos por link; o ritual de acolhimento é texto fixo em `config/cultura-squads.ts`) |
+| Comercial | Cultura e Squads | `/cultura-e-squads` | banco · `/admin/cultura-squads` (squads, canções coletivas e arquivos da cultura: fotos enviadas para o banco e vídeos por link; vídeos pequenos (até ~3,5 MB, comprimidos) ficam no banco e tocam na página; os pesados entram por link; o ritual de acolhimento é texto fixo em `config/cultura-squads.ts`) |
 | Comercial | Apresentações | `/apresentacoes` | banco · `/admin/apresentacoes` (link ou arquivo HTML de até 25 MB, guardado no banco em partes) |
 | Comercial | Links Guru | `/links` | API da Guru (`lib/guru.ts`, `lib/catalog.ts`) |
 | Comercial | Guru + Stone | `/calculadora` | `components/CalculadoraStone.tsx` |
