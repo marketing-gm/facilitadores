@@ -18,7 +18,7 @@ export default async function EditarDocumentoPage({ params, searchParams }: { pa
   const { erro } = await searchParams;
   if (!UUID.test(id)) notFound();
   const [doc] = await query<DocumentoAdmin>(
-    `select id, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, conteudo_md,
+    `select id, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, restrito, texto_oculto, conteudo_md,
        coalesce(octet_length(conteudo_html), 0) as html_tamanho from rp_documentos where id = $1`,
     [id],
   );

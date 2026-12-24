@@ -21,7 +21,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!UUID.test(id)) return new Response("Página não encontrada.", { status: 404 });
 
   const [doc] = await query<{ html: string | null; versao: string }>(
-    `select conteudo_html as html, updated_at::text as versao from rp_documentos where id = $1 ${admin ? "" : "and status <> 'Rascunho'"}`,
+    `select conteudo_html as html, updated_at::text as versao from rp_documentos where id = $1 ${admin ? "" : "and status <> 'Rascunho' and not restrito"}`,
     [id],
   );
   if (!doc?.html) return new Response("Página não encontrada.", { status: 404 });
@@ -29,7 +29,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const etag = `"${Buffer.from(doc.versao).toString("base64url")}"`;
   const cabecalhos = {
     "Content-Type": "text/html; charset=utf-8",
-    "Content-Security-Policy": "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox",
+    "Content-Security-Policy": "sandbox allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "no-referrer",
     "Cache-Control": "private, no-cache",

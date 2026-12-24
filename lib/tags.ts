@@ -4,7 +4,6 @@ export const TAGS = {
   empresa: "d-empresa",
   wifi: "d-wifi",
   redes: "d-redes",
-  ferramentas: "d-ferramentas",
   biblioteca: "d-biblioteca",
   trilhas: "d-trilhas",
   prompts: "d-prompts",

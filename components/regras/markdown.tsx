@@ -4,7 +4,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeSanitize, { defaultSchema } from "rehype-sanitize";
 import remarkGfm from "remark-gfm";
 import { prepararMarkdown } from "@/lib/notion-md";
-import { CAMINHO_ARQUIVO } from "@/lib/regras";
+import { CAMINHO_ARQUIVO, slugTitulo } from "@/lib/regras";
 
 // Texto dos documentos (Markdown no estilo do Notion). Usado na página e na pré-visualização do painel.
 // O HTML dentro do texto passa por sanitização: sem script, sem evento, só formatação.
@@ -36,10 +36,14 @@ function strip<T extends object>(props: T) {
   return rest;
 }
 
+// texto puro de um título (para a âncora do índice "Nesta página")
+const textoDe = (n: React.ReactNode): string =>
+  typeof n === "string" || typeof n === "number" ? String(n) : Array.isArray(n) ? n.map(textoDe).join("") : n && typeof n === "object" && "props" in n ? textoDe((n.props as { children?: React.ReactNode }).children) : "";
+
 const components: Components = {
-  h1: (p) => <h2 className="mb-3 mt-8 font-display text-2xl font-bold text-ink" {...strip(p)} />,
-  h2: (p) => <h2 className="mb-2 mt-7 font-display text-xl font-bold text-ink" {...strip(p)} />,
-  h3: (p) => <h3 className="mb-2 mt-5 font-display text-lg font-bold text-ink" {...strip(p)} />,
+  h1: (p) => <h2 id={slugTitulo(textoDe(p.children)) || undefined} className="mb-3 mt-8 scroll-mt-24 font-display text-2xl font-bold text-ink first:mt-0" {...strip(p)} />,
+  h2: (p) => <h2 id={slugTitulo(textoDe(p.children)) || undefined} className="mb-2 mt-8 scroll-mt-24 border-t border-line pt-6 font-display text-xl font-bold text-ink first:mt-0 first:border-0 first:pt-0" {...strip(p)} />,
+  h3: (p) => <h3 id={slugTitulo(textoDe(p.children)) || undefined} className="mb-2 mt-5 scroll-mt-24 font-display text-lg font-bold text-ink" {...strip(p)} />,
   h4: (p) => <h4 className="mb-1 mt-4 text-base font-bold text-ink" {...strip(p)} />,
   p: (p) => <p className="my-3 leading-relaxed text-ink-soft" {...strip(p)} />,
   ul: (p) => <ul className="my-3 ml-6 list-disc space-y-1 text-ink-soft marker:text-accent-light [&_input]:mr-2" {...strip(p)} />,

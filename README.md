@@ -14,7 +14,9 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 
 | Grupo | Aba | Rota | Dados |
 | --- | --- | --- | --- |
-| Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, e página HTML opcional num quadro isolado) |
+| Geral | Regras e Processos | `/regras-e-processos` | banco · `/admin/regras-e-processos` (texto em Markdown, imagens e PDFs enviados para o banco, página HTML opcional num quadro isolado e marcação "restrito", que esconde o documento de quem entra só com a senha do site, e opção "Esconder o texto na página" para documentos que têm só o HTML) |
+| Geral | Organograma | `/organograma` | `app/organograma/page.tsx` (cargos por área e camada, escritos direto no código) |
+| Geral | Estrutura Organizacional | `/estrutura-organizacional` | `app/estrutura-organizacional/page.tsx` (esqueleto do Grupo Mota e matriz de BUs x áreas, escritos direto no código) |
 | Geral | Wi-Fi | `/wifi` | banco · `/admin/wifi` (dividida por prédio: Luiz Gonzaga e Getúlio Vargas) |
 | Geral | Slack | `/slack` | `config/slack.ts` (QR Code gerado do link de convite; `/slack/app` leva à loja certa do aparelho); vídeo de notificações em `public/slack/`, que só abre com a senha do site |
 | Geral | Dados da empresa | `/empresa` | banco · `/admin/empresa` |
@@ -41,14 +43,13 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Serviços | Finanças | `/financas` | na própria página |
 | Serviços | Educação | `/educacao` | na própria página |
 | Serviços | Parceiros | link externo | `config/tools.tsx` |
-| Ferramentas | Sistemas e links | `/ferramentas` | banco · `/admin/ferramentas` |
 
-Endereços antigos que continuam funcionando (`next.config.ts`): `/acessos` → `/ferramentas` e
+Endereços antigos que continuam funcionando (`next.config.ts`): `/acessos` e `/ferramentas` (aba removida) → página inicial e
 `/parceiros` → site de parceiros.
 
 ## Banco de dados (Supabase) e painel administrativo
 
-As abas Regras e Processos, Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Sistemas e links, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
+As abas Regras e Processos, Wi-Fi, Dados da empresa, Redes sociais, Atendimento, Biblioteca, Galeria de Prompts, Apresentações e Trilhas (G4 e Internas)
 leem do **Postgres do Supabase** e são editadas em **`/admin`**, sem mexer no código. Food Service, Academia, Autoescola,
 Transporte, Finanças, Metas, Educação, as calculadoras e a Guru **não** usam o banco (a Guru continua vindo da API).
 

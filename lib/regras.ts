@@ -20,13 +20,15 @@ export type RegraResumo = {
   redatores: string[];
   areas: string[];
   alteracoes_recentes: string | null;
+  restrito: boolean;
+  texto_oculto: boolean;
   updated_at: string;
 };
 
 export type Regra = RegraResumo & { conteudo_md: string; tem_html: boolean };
 
 export const COLUNAS_RESUMO =
-  "id, numero, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, updated_at::text as updated_at";
+  "id, numero, titulo, icone, tipos, risco, status, vigencia::text as vigencia, redatores, areas, alteracoes_recentes, restrito, texto_oculto, updated_at::text as updated_at";
 
 export const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -97,3 +99,27 @@ export const TIPOS_ARQUIVO: Record<string, { mime: string; abre: boolean }> = {
 };
 export const MAX_ARQUIVO = 4 * 1024 * 1024;
 export const MAX_HTML = 3 * 1024 * 1024;
+
+/** Trecho de endereço de um título (âncora do índice "Nesta página"). */
+export const slugTitulo = (t: string) => semAcento(t).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+export type TituloTexto = { id: string; texto: string; nivel: 2 | 3 };
+
+/** Títulos (#, ## e ###) do texto em Markdown, fora de blocos de código, para o índice da página. */
+export function extrairTitulos(md: string): TituloTexto[] {
+  const achados: TituloTexto[] = [];
+  const vistos = new Set<string>();
+  let codigo = false;
+  for (const linha of md.split("\n")) {
+    if (/^\s*```/.test(linha)) codigo = !codigo;
+    if (codigo) continue;
+    const m = linha.match(/^(#{1,3})\s+(.+?)\s*#*\s*$/);
+    if (!m) continue;
+    const texto = m[2].replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").replace(/[*_`\\]/g, "").trim();
+    const id = slugTitulo(texto);
+    if (!texto || !id || vistos.has(id)) continue;
+    vistos.add(id);
+    achados.push({ id, texto, nivel: m[1].length === 3 ? 3 : 2 });
+  }
+  return achados;
+}

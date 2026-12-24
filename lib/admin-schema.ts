@@ -1,6 +1,5 @@
 import { BUS, CHANNELS, KINDS } from "@/config/atendimento";
 import { CHAVE_LUIZ_GONZAGA } from "@/config/empresa";
-import { SETORES } from "@/config/ferramentas";
 import { CHAVE_MENSAGENS, PROGRAMAS } from "@/config/indicacoes";
 import { SOCIAL_KEYS } from "@/config/redes";
 import { CATEGORIAS_SOCIAL, MARCAS_SOCIAL } from "@/config/social-media";
@@ -105,17 +104,6 @@ export const ENTITIES: Record<string, Entity> = {
       { name: "predio", label: "Prédio", type: "select", options: PREDIOS.map((p) => p.nome), required: true },
       { name: "nome", label: "Nome da rede", type: "text", required: true },
       { name: "senha", label: "Senha", type: "text", required: true },
-      ordem,
-    ],
-  },
-  ferramentas: {
-    key: "ferramentas", table: "ferramentas", pk: "id", titulo: "Sistemas e links", singular: "sistema", tag: TAGS.ferramentas,
-    summary: (r) => r.nome, sub: (r) => (r.tags as string[]).join(", "),
-    fields: [
-      { name: "nome", label: "Nome", type: "text", required: true },
-      { name: "descricao", label: "Descrição", type: "textarea" },
-      { name: "url", label: "Link", type: "url", required: true },
-      { name: "tags", label: "Setores", type: "checks", options: ["Todas", ...SETORES], hint: "\"Todas\" faz o item aparecer em qualquer filtro." },
       ordem,
     ],
   },
@@ -253,7 +241,6 @@ export const SECOES: Secao[] = [
     maisSettings: [redeDeClientes(PREDIOS[1])],
   },
   { slug: "redes", titulo: "Redes sociais", descricao: "Redes de cada empresa", entity: "redes_bus" },
-  { slug: "ferramentas", titulo: "Sistemas e links", descricao: "Sistemas e links internos por setor", entity: "ferramentas" },
   { slug: "biblioteca", titulo: "Biblioteca", descricao: "Livros do time", entity: "livros" },
   { slug: "trilhas-g4", titulo: "Trilhas G4 Skills", descricao: "Trilhas e cursos do G4", entity: "trilhas_g4" },
   { slug: "trilhas-internas", titulo: "Trilhas Internas", descricao: "Treinamentos feitos pelo time", entity: "trilhas_interna" },

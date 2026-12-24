@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, useTransition, type ClipboardEvent, type FormEvent } from "react";
 import { inputClass } from "@/components/admin/input-class";
 import { normalize } from "@/components/explorer-kit";
-import { SETORES } from "@/config/ferramentas";
+import { SETORES } from "@/config/setores";
 import { htmlParaMarkdown, tituloDe } from "@/lib/markdown";
 import {
   adicionarPrompts,

@@ -18,6 +18,8 @@ export type DocumentoAdmin = {
   redatores: string[];
   areas: string[];
   alteracoes_recentes: string | null;
+  restrito: boolean;
+  texto_oculto: boolean;
   conteudo_md: string;
   html_tamanho: number;
 };
@@ -138,6 +140,16 @@ export default function FormDocumento({ item, areasExistentes }: { item?: Docume
         </label>
       </div>
 
+      <label className="flex items-start gap-3 rounded-lg border border-line bg-surface-2 p-3.5">
+        <input type="checkbox" name="restrito" defaultChecked={item?.restrito ?? false} className="mt-0.5 h-5 w-5 flex-none accent-[var(--accent)]" />
+        <span className="min-w-0">
+          <span className="block text-sm font-semibold text-ink">Documento restrito</span>
+          <span className="block text-xs text-soft">
+            Só quem entrou no painel (admin) vê, acha na busca e abre este documento. Quem entra só com a senha do site não vê nem a existência dele. Use para salários, comissões, acordos societários e similares.
+          </span>
+        </span>
+      </label>
+
       <div className="grid gap-3.5 sm:grid-cols-3">
         <label className="block">
           <span className={rotulo}>Status</span>
@@ -228,6 +240,13 @@ export default function FormDocumento({ item, areasExistentes }: { item?: Docume
         <p className="mt-1 text-xs text-muted">
           Escreva em Markdown (use a barra acima). Imagens e arquivos enviados ficam no sistema e só abrem para quem fez login.
         </p>
+        <label className="mt-3 flex items-start gap-3 text-sm text-soft">
+          <input type="checkbox" name="texto_oculto" defaultChecked={item?.texto_oculto ?? false} className="mt-0.5 h-5 w-5 flex-none accent-[var(--accent)]" />
+          <span>
+            <span className="font-semibold text-ink">Esconder o texto na página</span>
+            <span className="block text-xs text-muted">Use quando a página HTML já diz tudo. O texto não aparece para a equipe, mas continua valendo para a busca.</span>
+          </span>
+        </label>
       </div>
 
       <div className="rounded-xl border border-line bg-surface-2 p-4">

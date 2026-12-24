@@ -13,7 +13,8 @@ const MAX = 8;
  * Campo de busca da página inicial: enquanto se digita, sugere documentos pelo título e pela área.
  * Enter (ou o botão) pesquisa no texto de todos os documentos, no servidor.
  */
-export default function BuscaRegras({ itens, busca }: { itens: ItemBusca[]; busca: string }) {
+export default function BuscaRegras({ itens, busca, variante = "grande" }: { itens: ItemBusca[]; busca: string; variante?: "grande" | "compacta" }) {
+  const compacta = variante === "compacta";
   const [texto, setTexto] = useState(busca);
   const [digitou, setDigitou] = useState(false);
   const listaId = useId();
@@ -25,10 +26,10 @@ export default function BuscaRegras({ itens, busca }: { itens: ItemBusca[]; busc
 
   return (
     <form action="/regras-e-processos" role="search" className="relative">
-      <div className="flex gap-2">
+      <div className={`flex gap-2 ${compacta ? "" : "flex-col sm:flex-row"}`}>
         <label className="relative min-w-0 flex-1">
           <span className="sr-only">Pesquisar documentos</span>
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden />
+          <Search className={`pointer-events-none absolute top-1/2 -translate-y-1/2 text-muted ${compacta ? "left-3 h-4 w-4" : "left-3.5 h-5 w-5"}`} aria-hidden />
           <input
             type="search"
             name="q"
@@ -36,14 +37,14 @@ export default function BuscaRegras({ itens, busca }: { itens: ItemBusca[]; busc
             maxLength={80}
             autoComplete="off"
             enterKeyHint="search"
-            placeholder="Pesquise por documento, assunto ou palavra do texto"
+            placeholder={compacta ? "Pesquisar documentos" : "Pesquise por documento, assunto ou palavra do texto"}
             aria-controls={listaId}
             onChange={(e) => { setTexto(e.target.value); setDigitou(true); }}
             onKeyDown={(e) => { if (e.key === "Escape") { setTexto(""); setDigitou(false); } }}
-            className="min-h-12 w-full rounded-lg border border-line bg-surface py-2.5 pl-11 pr-3 text-base font-medium text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-light sm:text-sm"
+            className={`w-full rounded-lg border border-line bg-surface text-ink placeholder:text-muted focus:border-transparent focus:outline-none focus:ring-2 focus:ring-accent-light ${compacta ? "min-h-11 py-2 pl-9 pr-3 text-base sm:text-sm" : "min-h-12 py-2.5 pl-11 pr-3 text-base font-medium sm:text-sm"}`}
           />
         </label>
-        <button type="submit" className="accent-button ui-label inline-flex min-h-12 flex-none items-center rounded-lg px-5">
+        <button type="submit" className={`accent-button ui-label inline-flex min-h-12 flex-none items-center justify-center rounded-lg px-5 ${compacta ? "sr-only" : ""}`}>
           <span className="text-xs">Buscar</span>
         </button>
       </div>

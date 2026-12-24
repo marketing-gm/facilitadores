@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { inputClass } from "@/components/admin/input-class";
-import { CartaoRegra } from "@/components/regras/cartao-regra";
+import { CartaoRegra, ListaCaixa } from "@/components/regras/cartao-regra";
 import { RISCOS, STATUS, TIPOS, type RegraResumo } from "@/lib/regras";
 
 /** Lista de documentos com filtros de tipo, risco e status (valem na hora, no navegador). */
@@ -42,9 +42,11 @@ export default function ListaDocumentos({ docs, mostrarArea = false }: { docs: R
           </button>
         )}
       </p>
-      <div className="grid gap-2">
-        {filtrados.map((d) => <CartaoRegra key={d.id} doc={d} mostrarArea={mostrarArea} />)}
-      </div>
+      {filtrados.length > 0 && (
+        <ListaCaixa>
+          {filtrados.map((d) => <CartaoRegra key={d.id} doc={d} mostrarArea={mostrarArea} />)}
+        </ListaCaixa>
+      )}
       {filtrados.length === 0 && <p className="rounded-lg border border-dashed border-line-active p-6 text-center text-sm text-muted">Nenhum documento encontrado.</p>}
     </>
   );

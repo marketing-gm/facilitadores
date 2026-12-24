@@ -18,6 +18,7 @@ import {
   Lightbulb,
   Link2,
   MessageCircle,
+  Network,
   Presentation,
   Route,
   Scale,
@@ -28,10 +29,10 @@ import {
   Store,
   Trophy,
   Users,
+  Workflow,
   UtensilsCrossed,
   Wallet,
   Wifi,
-  Wrench,
 } from "lucide-react";
 
 // O Facilitadores, sistema da equipe. Cada ferramenta pertence a um GRUPO; o menu do topo (desktop),
@@ -74,7 +75,7 @@ export const GROUPS: Group[] = [
   {
     id: "geral",
     label: "Geral",
-    description: "Regras e processos, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
+    description: "Regras e processos, organograma, estrutura organizacional, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
     icon: <Users className={icon} />,
     tools: [
       {
@@ -83,6 +84,20 @@ export const GROUPS: Group[] = [
         title: "Regras e Processos",
         description: "Políticas, regras e processos da empresa reunidos em um só lugar",
         icon: <Scale className={icon} />,
+      },
+      {
+        href: "/organograma",
+        label: "Organograma",
+        title: "Organograma",
+        description: "Cargos de cada área do Grupo Mota, da governança à operação",
+        icon: <Workflow className={icon} />,
+      },
+      {
+        href: "/estrutura-organizacional",
+        label: "Estrutura Organizacional",
+        title: "Estrutura Organizacional",
+        description: "Quais áreas atuam em cada Unidade de Negócio (BU) do Grupo Mota",
+        icon: <Network className={icon} />,
       },
       {
         href: "/wifi",
@@ -295,21 +310,6 @@ export const GROUPS: Group[] = [
         description: "Rede de parceiros com benefícios e descontos para a equipe",
         icon: <Handshake className={icon} />,
         externo: true,
-      },
-    ],
-  },
-  {
-    id: "ferramentas",
-    label: "Ferramentas",
-    description: "Sistemas e links internos, por setor",
-    icon: <Wrench className={icon} />,
-    tools: [
-      {
-        href: "/ferramentas",
-        label: "Sistemas e links",
-        title: "Sistemas e links",
-        description: "Todos os sistemas e links internos, organizados por setor",
-        icon: <Wrench className={icon} />,
       },
     ],
   },

@@ -11,6 +11,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   if (!(await hasSession("site")) && !(await hasSession("admin"))) return new Response("Faça login para abrir.", { status: 401 });
   if (!UUID.test(id)) return new Response("Arquivo não encontrado.", { status: 404 });
 
+  // arquivo usado num documento restrito só abre para o painel (o id não é adivinhável, mas o link pode ser repassado)
+  if (!(await hasSession("admin"))) {
+    const [restrito] = await query("select 1 from rp_documentos where restrito and conteudo_md like '%' || $1 || '%' limit 1", [id]);
+    if (restrito) return new Response("Arquivo não encontrado.", { status: 404 });
+  }
+
   const [arq] = await query<{ nome: string; tipo: string; dados: Buffer }>("select nome, tipo, dados from rp_arquivos where id = $1", [id]);
   const tipo = arq && TIPOS_ARQUIVO[arq.tipo];
   if (!arq || !tipo) return new Response("Arquivo não encontrado.", { status: 404 });

@@ -11,7 +11,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 import { TourButton } from "@/components/tour";
 
 // No celular (abaixo de 640px) seis botões ficam espremidos: estes grupos vão juntos para o botão "Mais".
-const NO_MAIS = ["servicos", "ferramentas"];
+const NO_MAIS = ["servicos"];
 
 // Menu do sistema: topo com os grupos (a partir de 1024px), barra de baixo no celular/tablet e atalhos de IA.
 // Os grupos e abas vêm de config/tools.tsx; os data-tour marcam os alvos do tutorial (components/tour.tsx).

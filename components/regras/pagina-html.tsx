@@ -31,7 +31,7 @@ export default function PaginaHtml({ id, titulo, versao }: { id: string; titulo:
       ref={ref}
       title={titulo}
       src={`/regras-e-processos/${id}/pagina?v=${encodeURIComponent(versao)}`}
-      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"
+      sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"
       loading="lazy"
       onLoad={pedirAltura}
       style={{ height: altura }}

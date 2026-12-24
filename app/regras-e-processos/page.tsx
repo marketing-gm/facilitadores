@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageHeader } from "@/components/page-header";
+import { ArrowRight, ShieldAlert, Clock } from "lucide-react";
 import BuscaRegras from "@/components/regras/busca-regras";
-import { CartaoRegra } from "@/components/regras/cartao-regra";
+import { CartaoRegra, ListaCaixa } from "@/components/regras/cartao-regra";
 import { IconeArea } from "@/components/regras/icone-area";
 import ListaDocumentos from "@/components/regras/lista-documentos";
+import { Trilha } from "@/components/regras/trilha";
 import { buscarRegras, getRegrasLista } from "@/lib/data";
 import { agruparPorArea, descricaoArea, nomeArea, slugArea } from "@/lib/regras";
 
@@ -26,25 +26,33 @@ export default async function RegrasPage({ searchParams }: { searchParams: Promi
   const itens = docs.map((d) => ({ id: d.id, titulo: d.titulo, areas: d.areas, icone: d.icone }));
   const resultados = achados ? docs.filter((d) => achados.includes(d.id)) : [];
   const grupos = agruparPorArea(docs);
+  const porTitulo = (a: { titulo: string }, b: { titulo: string }) => a.titulo.localeCompare(b.titulo, "pt-BR");
   const recentes = docs
     .filter((d) => d.vigencia)
-    .sort((a, b) => (b.vigencia ?? "").localeCompare(a.vigencia ?? "") || a.titulo.localeCompare(b.titulo, "pt-BR"))
+    .sort((a, b) => (b.vigencia ?? "").localeCompare(a.vigencia ?? "") || porTitulo(a, b))
     .slice(0, 6);
+  const criticos = docs.filter((d) => d.risco === "Crítico" && d.status === "Vigente").sort(porTitulo).slice(0, 6);
 
   return (
-    <main className="mx-auto w-full max-w-5xl px-4 pb-4 pt-8 sm:px-6 sm:pb-12">
-      <PageHeader
-        crumb="Regras e Processos"
-        eyebrow="Geral · Grupo Mota"
-        title={<>Regras e <span className="text-accent-light">processos</span></>}
-      />
-      <p className="-mt-3 mb-6 max-w-2xl text-sm text-soft sm:-mt-4">
-        Políticas, regras e processos da empresa em um só lugar. Escolha uma área ou pesquise pelo assunto.
-      </p>
+    <main className="mx-auto w-full max-w-7xl px-4 pb-6 pt-6 sm:pb-12 sm:pt-8">
+      <Trilha itens={[{ rotulo: "Regras e Processos" }]} />
 
-      <div className="mb-10">
-        <BuscaRegras itens={itens} busca={busca} />
-      </div>
+      <section className="relative mb-10 rounded-2xl border border-line bg-surface px-5 py-10 text-center sm:px-10 sm:py-14" aria-labelledby="hero-titulo">
+        <div className="pointer-events-none absolute inset-0 rounded-2xl bg-[radial-gradient(60%_90%_at_50%_0%,color-mix(in_srgb,var(--accent-light)_14%,transparent),transparent)]" aria-hidden />
+        <div className="relative mx-auto max-w-2xl">
+          <p className="eyebrow justify-center">Geral · Grupo Mota</p>
+          <h1 id="hero-titulo" className="display-title mt-3">Regras e <span className="text-accent-light">processos</span></h1>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-soft sm:text-base">
+            Políticas, regras e processos da empresa em um só lugar. Pesquise pelo assunto ou escolha uma área.
+          </p>
+          <div className="mt-7 text-left">
+            <BuscaRegras itens={itens} busca={busca} />
+          </div>
+          <p className="mt-4 text-xs text-muted">
+            {docs.length} {docs.length === 1 ? "documento" : "documentos"} em {grupos.length} {grupos.length === 1 ? "área" : "áreas"}
+          </p>
+        </div>
+      </section>
 
       {achados ? (
         <section aria-labelledby="resultados-titulo">
@@ -59,23 +67,25 @@ export default async function RegrasPage({ searchParams }: { searchParams: Promi
       ) : (
         <>
           <section aria-labelledby="areas-titulo">
-            <h2 id="areas-titulo" className="sr-only">Áreas</h2>
+            <h2 id="areas-titulo" className="eyebrow mb-3">Áreas</h2>
             {grupos.length > 0 ? (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="flex flex-wrap justify-center gap-3">
                 {grupos.map((g) => (
                   <Link
                     key={g.area}
                     href={`/regras-e-processos/area/${slugArea(g.area)}`}
-                    className="group flex min-w-0 flex-col gap-3 rounded-xl border border-line bg-surface p-5 transition-colors hover:border-line-active hover:bg-surface-2"
+                    className="group flex w-full min-w-0 flex-col gap-2.5 rounded-xl border border-line bg-surface p-4 transition-colors hover:border-line-active hover:bg-surface-2 sm:w-[calc(50%-0.375rem)] lg:w-[calc(25%-0.5625rem)]"
                   >
-                    <span className="grid h-11 w-11 place-items-center rounded-lg border border-line bg-surface-2 text-icon">
-                      <IconeArea area={g.area} className="h-5 w-5" />
+                    <span className="flex items-center gap-3">
+                      <span className="grid h-10 w-10 flex-none place-items-center rounded-lg border border-line bg-surface-2 text-icon group-hover:bg-surface-3">
+                        <IconeArea area={g.area} className="h-5 w-5" />
+                      </span>
+                      <span className="min-w-0 font-display text-[15px] font-bold uppercase leading-tight tracking-tight text-ink">{nomeArea(g.area)}</span>
                     </span>
-                    <span className="font-display text-base font-bold uppercase leading-tight tracking-tight text-ink">{nomeArea(g.area)}</span>
-                    <span className="text-sm leading-relaxed text-soft">{descricaoArea(g.area)}</span>
-                    <span className="ui-label mt-auto inline-flex items-center gap-1.5 pt-1 text-xs text-accent-light">
+                    <span className="text-[13px] leading-relaxed text-soft">{descricaoArea(g.area)}</span>
+                    <span className="ui-label mt-auto inline-flex items-center gap-1.5 pt-1 text-[11px] text-accent-light">
                       {g.docs.length} {g.docs.length === 1 ? "documento" : "documentos"}
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
                     </span>
                   </Link>
                 ))}
@@ -85,13 +95,25 @@ export default async function RegrasPage({ searchParams }: { searchParams: Promi
             )}
           </section>
 
-          {recentes.length > 0 && (
-            <section className="mt-12" aria-labelledby="recentes-titulo">
-              <h2 id="recentes-titulo" className="eyebrow mb-3">Vigências mais recentes</h2>
-              <div className="grid gap-2">
-                {recentes.map((d) => <CartaoRegra key={d.id} doc={d} mostrarArea />)}
-              </div>
-            </section>
+          {(criticos.length > 0 || recentes.length > 0) && (
+            <div className="mt-12 grid gap-8 lg:grid-cols-2">
+              {criticos.length > 0 && (
+                <section aria-labelledby="criticos-titulo" className="min-w-0">
+                  <h2 id="criticos-titulo" className="eyebrow mb-3 flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-red-400" aria-hidden /> Leitura essencial (risco crítico)
+                  </h2>
+                  <ListaCaixa>{criticos.map((d) => <CartaoRegra key={d.id} doc={d} mostrarArea />)}</ListaCaixa>
+                </section>
+              )}
+              {recentes.length > 0 && (
+                <section aria-labelledby="recentes-titulo" className="min-w-0">
+                  <h2 id="recentes-titulo" className="eyebrow mb-3 flex items-center gap-2">
+                    <Clock className="h-4 w-4 text-accent-light" aria-hidden /> Vigências mais recentes
+                  </h2>
+                  <ListaCaixa>{recentes.map((d) => <CartaoRegra key={d.id} doc={d} mostrarArea />)}</ListaCaixa>
+                </section>
+              )}
+            </div>
           )}
         </>
       )}

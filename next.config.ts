@@ -17,10 +17,11 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // a aba "Acessos" mudou de nome; o endereço antigo continua funcionando
+  // a aba "Ferramentas" (antes "Acessos") foi removida: os endereços antigos levam à página inicial
   async redirects() {
     return [
-      { source: "/acessos", destination: "/ferramentas", permanent: true },
+      { source: "/acessos", destination: "/", permanent: true },
+      { source: "/ferramentas", destination: "/", permanent: true },
       // a aba Parceiros leva direto ao site oficial
       { source: "/parceiros", destination: "https://cppem.com.br/parceiros", permanent: false },
     ];
