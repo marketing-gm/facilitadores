@@ -115,7 +115,7 @@ export const GROUPS: Group[] = [
         href: "/slack",
         label: "Slack",
         title: "Slack",
-        description: "Vídeo das notificações, download do app e convite com QR Code para quem vai entrar",
+        description: "Vídeos de notificações e Google Agenda, download do app e convite com QR Code para quem vai entrar",
         icon: <SlackLogo className={icon} />,
       },
       {

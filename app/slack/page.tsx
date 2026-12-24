@@ -4,12 +4,12 @@ import { Download, ExternalLink } from "lucide-react";
 import { CopyButton } from "@/components/copy-button";
 import { PageHeader } from "@/components/page-header";
 import { SlackLogo } from "@/components/slack-logo";
-import { SLACK, TUTORIAL_NOTIFICACOES as TUTORIAL } from "@/config/slack";
+import { SLACK, TUTORIAL_AGENDA as AGENDA, TUTORIAL_NOTIFICACOES as TUTORIAL } from "@/config/slack";
 
-// Aba Slack (/slack, grupo Geral), nesta ordem: vídeo de notificações, baixar o app e convite (link + QR Code). Links em config/slack.ts.
+// Aba Slack (/slack, grupo Geral), nesta ordem: vídeo de notificações, vídeo do Google Agenda, baixar o app e convite (link + QR Code). Links em config/slack.ts.
 export const metadata: Metadata = {
   title: "Slack | Facilitadores Grupo Mota",
-  description: "Vídeo das notificações, download do app e convite para entrar no Slack do Grupo Mota.",
+  description: "Vídeos de notificações e do Google Agenda, download do app e convite para entrar no Slack do Grupo Mota.",
 };
 
 const botao = "ui-label inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4 text-xs";
@@ -41,6 +41,31 @@ export default async function SlackPage() {
               preload="metadata"
               aria-label="Tutorial: como configurar as notificações do Slack no celular"
               style={{ aspectRatio: `${TUTORIAL.largura} / ${TUTORIAL.altura}` }}
+              className="w-full rounded-xl border border-line bg-black object-contain"
+            />
+            <figcaption className="mt-2 text-center text-xs text-soft">Toque para assistir</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section aria-labelledby="agenda" className="mt-6 rounded-2xl border border-line bg-surface p-4 sm:p-6">
+        <div className="grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+          <div>
+            <h2 id="agenda" className="ui-label text-sm text-accent-light">Google Agenda no Slack</h2>
+            <p className="mt-2 text-sm text-ink-soft">
+              Vídeo de cerca de 2 minutos: como conectar o app Google Calendar ao Slack para ser avisado das reuniões,
+              ajustar os avisos (agenda do dia e status automático) e criar eventos pelo comando <code className="font-mono text-accent-pale">/gcal</code>.
+            </p>
+          </div>
+
+          <figure className="mx-auto w-full max-w-[340px] sm:mx-0">
+            <video
+              src={`${AGENDA.src}#t=0.1`}
+              controls
+              playsInline
+              preload="metadata"
+              aria-label="Tutorial: como configurar o Google Agenda no Slack para ser avisado das reuniões"
+              style={{ aspectRatio: `${AGENDA.largura} / ${AGENDA.altura}` }}
               className="w-full rounded-xl border border-line bg-black object-contain"
             />
             <figcaption className="mt-2 text-center text-xs text-soft">Toque para assistir</figcaption>
