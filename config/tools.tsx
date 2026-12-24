@@ -18,6 +18,7 @@ import {
   Lightbulb,
   Link2,
   MessageCircle,
+  Network,
   Presentation,
   Route,
   Scale,
@@ -74,7 +75,7 @@ export const GROUPS: Group[] = [
   {
     id: "geral",
     label: "Geral",
-    description: "Regras e processos, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
+    description: "Regras e processos, estrutura organizacional, Wi-Fi, Slack, dados da empresa, redes sociais, prompts e o Livro dos Recordes",
     icon: <Users className={icon} />,
     tools: [
       {
@@ -83,6 +84,13 @@ export const GROUPS: Group[] = [
         title: "Regras e Processos",
         description: "Políticas, regras e processos da empresa reunidos em um só lugar",
         icon: <Scale className={icon} />,
+      },
+      {
+        href: "/estrutura-organizacional",
+        label: "Estrutura Organizacional",
+        title: "Estrutura Organizacional",
+        description: "Quais áreas atuam em cada Unidade de Negócio (BU) do Grupo Mota",
+        icon: <Network className={icon} />,
       },
       {
         href: "/wifi",
