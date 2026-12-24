@@ -14,6 +14,7 @@ const PROPRIAS = [
   { slug: "apresentacoes", titulo: "Apresentações", descricao: "Slides de produtos, por link ou arquivo HTML" },
   { slug: "regras-e-processos", titulo: "Regras e Processos", descricao: "Políticas, regras e processos da empresa: texto, imagens, PDFs e páginas HTML" },
   { slug: "mural-atendimento", titulo: "Mural de Atendimento", descricao: "Melhores atendimentos do time (e os que mostram como não fazer), com prints da conversa" },
+  { slug: "cultura-squads", titulo: "Cultura e Squads", descricao: "Squads, canções coletivas e arquivos da cultura (fotos e links de vídeo)" },
 ];
 
 // Início do painel: uma entrada para cada aba editável. Food Service, Guru e calculadoras não são editadas aqui.

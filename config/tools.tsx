@@ -27,6 +27,7 @@ import {
   Share2,
   UserPlus,
   Sparkles,
+  Flame,
   Star,
   Store,
   Trophy,
@@ -151,6 +152,13 @@ export const GROUPS: Group[] = [
         title: "Mural de Atendimento",
         description: "Os melhores atendimentos do time, como exemplo do que replicar, e os que mostram como não fazer",
         icon: <Star className={icon} />,
+      },
+      {
+        href: "/cultura-e-squads",
+        label: "Cultura",
+        title: "Cultura e Squads",
+        description: "Os squads, as canções coletivas, o ritual de acolhimento pós-compra e os arquivos da nossa cultura",
+        icon: <Flame className={icon} />,
       },
       {
         href: "/links",
