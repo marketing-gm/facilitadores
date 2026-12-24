@@ -27,6 +27,7 @@ import {
   Share2,
   UserPlus,
   Sparkles,
+  Star,
   Store,
   Trophy,
   Users,
@@ -143,6 +144,13 @@ export const GROUPS: Group[] = [
         title: "Links de atendimento e suporte",
         description: "Todos os links de atendimento e suporte, por BU e por tipo (humano ou IA), prontos para copiar",
         icon: <MessageCircle className={icon} />,
+      },
+      {
+        href: "/mural-de-atendimento",
+        label: "Mural",
+        title: "Mural de Atendimento",
+        description: "Os melhores atendimentos do time, como exemplo do que replicar, e os que mostram como não fazer",
+        icon: <Star className={icon} />,
       },
       {
         href: "/links",
