@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidateTag, refresh } from "next/cache";
-import { SETORES } from "@/config/ferramentas";
+import { SETORES } from "@/config/setores";
 import { hasSession } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { limparMarkdown, tituloDe } from "@/lib/markdown";

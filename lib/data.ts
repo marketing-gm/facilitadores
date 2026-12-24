@@ -4,7 +4,6 @@ import { unstable_cache } from "next/cache";
 import type { Bu, Channel, Kind, ServiceLink } from "@/config/atendimento";
 import type { Livro } from "@/config/biblioteca";
 import { EMPRESA_VAZIA, type Empresa, type Telefone, CHAVE_LUIZ_GONZAGA, type Endereco } from "@/config/empresa";
-import type { Ferramenta, Tag } from "@/config/ferramentas";
 import type { BuRedes, SocialKey } from "@/config/redes";
 import type { Trilha } from "@/config/trilhas";
 import { predioAtual, PREDIOS, type Predio, type WifiInterna, type WifiVisitantes } from "@/config/wifi";
@@ -86,10 +85,6 @@ export const getRedes = cached(async (): Promise<BuRedes[]> => {
   }));
 }, "redes", TAGS.redes);
 
-export const getFerramentas = cached(async (): Promise<Ferramenta[]> => {
-  return query<Ferramenta>("select id, nome, descricao, url, tags::text[] as tags from ferramentas order by position, nome") as Promise<Ferramenta[]>;
-}, "ferramentas", TAGS.ferramentas);
-
 export const getLivros = cached(async (): Promise<{ livros: Livro[]; categorias: string[] }> => {
   const livros = await query<Livro>(
     "select slug, titulo, autor, categorias, objetivos, publico, notion, compra, preenchido, capa from livros order by position, titulo",
@@ -129,7 +124,6 @@ export function getTrilhas(tipo: TrilhaTipo) {
   }, `trilhas-${tipo}`, TAGS.trilhas)();
 }
 
-export type { Tag };
 
 export type PromptItem = { id: string; titulo: string; conteudo: string; setor: string; etiquetas: string[] };
 export type PromptsData = { etiquetas: { id: string; nome: string }[]; prompts: PromptItem[] };
