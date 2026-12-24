@@ -15,6 +15,7 @@ import {
   GraduationCap,
   Handshake,
   HeartPulse,
+  IdCard,
   Lightbulb,
   Link2,
   MessageCircle,
@@ -207,9 +208,17 @@ export const GROUPS: Group[] = [
   {
     id: "rh",
     label: "RH",
-    description: "Livro dos Recordes, como estudar, trilhas de cursos, treinamentos internos e a biblioteca do time",
+    description: "RH GM, Livro dos Recordes, como estudar, trilhas de cursos, treinamentos internos e a biblioteca do time",
     icon: <UsersRound className={icon} />,
     tools: [
+      {
+        href: "https://vagas.cppem.com.br/meu/entrar",
+        label: "RH GM",
+        title: "RH GM",
+        description: "Portal do colaborador no sistema oficial de RH da empresa: entre com a sua conta",
+        icon: <IdCard className={icon} />,
+        externo: true,
+      },
       {
         href: "https://links.cppem.com.br/recordes-equipe",
         label: "Livro dos Recordes",
