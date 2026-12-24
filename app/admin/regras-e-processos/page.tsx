@@ -15,7 +15,7 @@ export default async function RegrasAdminPage({ searchParams }: { searchParams: 
   await requireAdmin();
   const { ok, erro } = await searchParams;
   const itens = await query<LinhaRegra>(
-    `select id, numero, titulo, icone, areas, risco, restrito, status, vigencia::text as vigencia, (conteudo_html is not null and conteudo_html <> '') as tem_html
+    `select id, numero, titulo, icone, areas, tipos, risco, restrito, status, vigencia::text as vigencia, (conteudo_html is not null and conteudo_html <> '') as tem_html
      from rp_documentos order by numero nulls last, titulo`,
   );
 
