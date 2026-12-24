@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import type { Bu, Channel, Kind, ServiceLink } from "@/config/atendimento";
 import type { Livro } from "@/config/biblioteca";
+import type { ItemCultura } from "@/config/cultura-squads";
 import type { EntradaMural } from "@/config/mural-atendimento";
 import { EMPRESA_VAZIA, type Empresa, type Telefone, CHAVE_LUIZ_GONZAGA, type Endereco } from "@/config/empresa";
 import type { BuRedes, SocialKey } from "@/config/redes";
@@ -36,6 +37,14 @@ export const getMural = cached(async (): Promise<EntradaMural[]> => {
   );
   return rows.map((r) => ({ ...r, imagens: r.imagens ?? [] }));
 }, "mural", TAGS.mural);
+
+/** Itens ativos da página Cultura e Squads, na ordem do painel. */
+export const getCultura = cached(async (): Promise<ItemCultura[]> => {
+  return query<ItemCultura>(
+    `select id, secao, rotulo, titulo, texto, imagem, link_url, link_rotulo, position
+     from cultura_itens where ativo order by position, created_at`,
+  );
+}, "cultura", TAGS.cultura);
 
 const empresaEmCache = cached(async (): Promise<{ empresa: Empresa; luizGonzaga: Endereco | null; telefones: Telefone[] }> => {
   const empresa = { ...EMPRESA_VAZIA, ...((await getSetting<Empresa>("empresa")) ?? {}) };
