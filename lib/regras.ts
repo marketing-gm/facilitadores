@@ -97,6 +97,10 @@ export const TIPOS_ARQUIVO: Record<string, { mime: string; abre: boolean }> = {
   xlsx: { mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", abre: false },
   pptx: { mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", abre: false },
 };
+/** Vídeos só são servidos (nunca aceitos no envio do painel): entram pela importação, já comprimidos (página Cultura e Squads). */
+export const TIPOS_VIDEO: Record<string, { mime: string; abre: boolean }> = {
+  mp4: { mime: "video/mp4", abre: true },
+};
 export const MAX_ARQUIVO = 4 * 1024 * 1024;
 export const MAX_HTML = 3 * 1024 * 1024;
 

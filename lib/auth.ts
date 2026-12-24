@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { getSetting, query, setSetting } from "@/lib/db";
+import { sessaoConferida } from "@/lib/session-cache";
 
 // Senhas e sessões. Duas senhas: a do SITE (entrada de todo usuário, vale 24 horas) e a do PAINEL (/admin),
 // que também libera as senhas do Wi-Fi da equipe.
@@ -80,8 +81,11 @@ export async function login(kind: Kind, password: string): Promise<string | null
 export async function hasSession(kind: Kind): Promise<boolean> {
   const token = (await cookies()).get(COOKIE[kind])?.value;
   if (!token) return false;
-  const rows = await query("select 1 from sessions where token_hash = $1 and kind = $2 and expires_at > now()", [sha(token), kind]);
-  return rows.length > 0;
+  const hash = sha(token);
+  const consultar = async () => (await query("select 1 from sessions where token_hash = $1 and kind = $2 and expires_at > now()", [hash, kind])).length > 0;
+  // sessão do SITE: conferência guardada por 60 s por instância (a mesma do proxy), em vez de uma consulta por arquivo e por página.
+  // A do PAINEL protege escrita e segredos: sempre confere no banco.
+  return kind === "site" ? sessaoConferida(hash, consultar) : consultar();
 }
 
 /** Barra quem não abriu a sessão do painel. Chame no começo de toda página e ação do /admin. */

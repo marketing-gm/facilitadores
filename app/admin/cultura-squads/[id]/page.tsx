@@ -16,7 +16,7 @@ export default async function EditarItemPage({ params }: { params: Promise<{ id:
   const { id } = await params;
   if (!UUID.test(id)) notFound();
   const [item] = await query<ItemAdmin>(
-    "select id, secao, rotulo, titulo, texto, imagem, link_url, link_rotulo, ativo, position from cultura_itens where id = $1",
+    "select id, secao, rotulo, titulo, texto, imagem, video, link_url, link_rotulo, ativo, position from cultura_itens where id = $1",
     [id],
   );
   if (!item) notFound();

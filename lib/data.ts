@@ -41,10 +41,10 @@ export const getMural = cached(async (): Promise<EntradaMural[]> => {
 /** Itens ativos da página Cultura e Squads, na ordem do painel. */
 export const getCultura = cached(async (): Promise<ItemCultura[]> => {
   return query<ItemCultura>(
-    `select id, secao, rotulo, titulo, texto, imagem, link_url, link_rotulo, position
+    `select id, secao, rotulo, titulo, texto, imagem, video, link_url, link_rotulo, position
      from cultura_itens where ativo order by position, created_at`,
   );
-}, "cultura", TAGS.cultura);
+}, "cultura-v2", TAGS.cultura);
 
 const empresaEmCache = cached(async (): Promise<{ empresa: Empresa; luizGonzaga: Endereco | null; telefones: Telefone[] }> => {
   const empresa = { ...EMPRESA_VAZIA, ...((await getSetting<Empresa>("empresa")) ?? {}) };

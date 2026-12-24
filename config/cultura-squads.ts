@@ -27,6 +27,8 @@ export type ItemCultura = {
   titulo: string;
   texto: string;
   imagem: string | null;
+  /** Vídeo guardado no banco (rp_arquivos, mp4). */
+  video: string | null;
   link_url: string | null;
   link_rotulo: string | null;
   position: number;

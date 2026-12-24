@@ -98,7 +98,7 @@ export default async function CulturaPage() {
       {arquivos.length > 0 && (
         <section aria-labelledby="arquivos" className="mb-4">
           <h2 id="arquivos" className="display-title mb-4 text-2xl">Arquivos da nossa cultura</h2>
-          <Galeria itens={arquivos.map((a) => ({ id: a.id, titulo: a.titulo, imagem: a.imagem, link_url: a.link_url, link_rotulo: a.link_rotulo }))} />
+          <Galeria itens={arquivos.map((a) => ({ id: a.id, titulo: a.titulo, imagem: a.imagem, video: a.video, link_url: a.link_url, link_rotulo: a.link_rotulo }))} />
         </section>
       )}
     </main>
