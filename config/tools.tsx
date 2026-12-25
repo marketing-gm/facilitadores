@@ -3,6 +3,7 @@ import { SlackLogo } from "@/components/slack-logo";
 import {
   AtSign,
   Megaphone,
+  BookMarked,
   BookOpen,
   Briefcase,
   CarFront,
@@ -20,6 +21,7 @@ import {
   Link2,
   MessageCircle,
   Network,
+  Palette,
   Presentation,
   Route,
   Scale,
@@ -67,6 +69,11 @@ export type Group = {
 };
 
 const icon = "h-6 w-6";
+
+// Provisório: "Playbook de marketing" e "Manual das marcas" apontam para o mesmo documento do Notion.
+// Quando o manual das marcas tiver página própria, troque o href do card dele.
+const NOTION_PLAYBOOK_MARKETING =
+  "https://app.notion.com/p/cppem/PLAYBOOK-MARKETING-432bbae8074c80069806d472c8580232";
 
 const INDICACOES: Tool = {
   href: "/indicacoes",
@@ -202,7 +209,7 @@ export const GROUPS: Group[] = [
   {
     id: "marketing",
     label: "Marketing",
-    description: "Jornada do cliente, links para social media por marca, redes sociais de cada BU e plano de indicação",
+    description: "Jornada do cliente, playbook de marketing, manual das marcas, links para social media, redes sociais de cada BU e plano de indicação",
     icon: <Megaphone className={icon} />,
     tools: [
       {
@@ -211,6 +218,22 @@ export const GROUPS: Group[] = [
         title: "Jornada do cliente",
         description: "Mapas da jornada do cliente e do ciclo de LTV (documento interno)",
         icon: <Waypoints className={icon} />,
+        externo: true,
+      },
+      {
+        href: NOTION_PLAYBOOK_MARKETING,
+        label: "Playbook de marketing",
+        title: "Playbook de marketing",
+        description: "Como o marketing trabalha: processos, rotinas e padrões (documento no Notion)",
+        icon: <BookMarked className={icon} />,
+        externo: true,
+      },
+      {
+        href: NOTION_PLAYBOOK_MARKETING,
+        label: "Manual das marcas",
+        title: "Manual das marcas",
+        description: "Identidade, tom de voz e uso de cada marca do grupo (documento no Notion)",
+        icon: <Palette className={icon} />,
         externo: true,
       },
       {

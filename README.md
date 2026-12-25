@@ -31,6 +31,8 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Comercial | TON | `/calculadora-ton` | `components/CalculadoraTon.tsx` |
 | Comercial | Comissões | `/comissoes` | `config/comissoes.ts` (regras) + `lib/comissoes.ts` (cálculos) |
 | Marketing | Jornada do cliente | link externo | `config/tools.tsx` (mapas da jornada do cliente e do ciclo de LTV, hospedados à parte) |
+| Marketing | Playbook de marketing | link externo | `config/tools.tsx` (documento no Notion; mesmo link do Manual das marcas por enquanto) |
+| Marketing | Manual das marcas | link externo | `config/tools.tsx` (provisório: aponta para o mesmo documento do Playbook; trocar quando houver página própria) |
 | Marketing | Links para social media | `/social-media` | banco · `/admin/social-media` |
 | Marketing | Redes sociais | `/redes-sociais` | banco · `/admin/redes` |
 | RH | RH GM | link externo | `config/tools.tsx` (portal do colaborador no sistema oficial de RH) |
