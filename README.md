@@ -18,7 +18,7 @@ página inicial e os textos do tutorial guiado se montam sozinhos a partir dele.
 | Geral | Organograma | `/organograma` | `config/organograma.ts` (cargos, posições e conectores do desenho ORGANOGRAMA.drawio) e `components/organograma/diagrama.tsx` (desenho com zoom e arrastar) |
 | Geral | Estrutura Organizacional | `/estrutura-organizacional` | `app/estrutura-organizacional/page.tsx` (esqueleto do Grupo Mota e matriz de BUs x áreas, escritos direto no código) |
 | Geral | Wi-Fi | `/wifi` | banco · `/admin/wifi` (dividida por prédio: Luiz Gonzaga e Getúlio Vargas) |
-| Geral | Slack | `/slack` | `config/slack.ts` (ordem da página: vídeo de notificações, vídeo do Google Agenda, baixar o app e convite com QR Code gerado do link; os vídeos ficam em `public/slack/`, que só abre com a senha do site, e `/slack/app` leva à loja certa do aparelho) |
+| Geral | Slack | `/slack` | `config/slack.ts` (ordem da página: baixar o app, aviso de passos obrigatórios com os vídeos de notificações e do Google Agenda lado a lado no computador e convite com QR Code gerado do link; os vídeos ficam em `public/slack/`, que só abre com a senha do site, e `/slack/app` leva à loja certa do aparelho) |
 | Geral | Dados da empresa | `/empresa` | banco · `/admin/empresa` |
 | Geral | Galeria de Prompts | `/prompts` | banco · `/admin/prompts` (colar texto ou enviar .md, e etiquetas) |
 | Comercial | Atendimento | `/atendimento` | banco · `/admin/atendimento` |
